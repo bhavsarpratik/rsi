@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>SEAGym: An Evaluation Environment for Self-Evolving LLM Agents · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on SEAGym (Tsinghua), an evaluation environment that scores every harness update of a self-evolving agent on validation, held-out ID, OOD, replay, and cost.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>SEAGym: An Evaluation Environment for Self-Evolving LLM Agents</h1>
+    <p class="standfirst">A self-evolving agent is usually judged by one final score. SEAGym grades every harness update on held-out, shifted, and older tasks plus cost, and shows that the final score hides most of what happened.</p>
+    <div class="byline">
+      <span>Zheng, Xue et al. · Tsinghua University</span>
+      <span>arXiv:2606.17546v1</span>
+      <span>June 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Congjie Zheng, Chuanyi Xue (equal contribution), Bin Liang, Jun Yang, Changshui Zhang</dd>
+        <dt>Affiliations</dt><dd>Department of Automation, Tsinghua University; Beijing National Research Center for Information Science and Technology (BNRist)</dd>
+        <dt>Base model</dt><dd><code class="inline">DeepSeek-V4-Flash</code> for the main comparison; GLM-5.1 and GPT-5.4 for cross-model transfer</dd>
+        <dt>Tags</dt><dd>Evaluation · benchmarks · self-evolving agents · harness updates · forgetting · Terminal-Bench 2.0 · HLE</dd>
+      </dl>
+    </div>
+
+    <p class="lede">SEAGym is an evaluation environment, not a new self-improvement method. It wraps existing Harbor-compatible benchmarks (here Terminal-Bench 2.0 and Humanity's Last Exam) so that a self-evolving agent trains on batches of tasks, updates its own harness, and then has each frozen snapshot scored on four separate views: a frozen update-validation set, held-out in-distribution tests, out-of-distribution tests, and a replay of the tasks it already trained on. Token and runtime cost are recorded alongside.</p>
+
+    <p>Run against three published self-evolving methods (ACE, TF-GRPO, and Agentic Harness Engineering), the views disagree in ways a single number would hide. TF-GRPO gains 17.1 points on validation but loses 2.5 points out of distribution. AHE's replay score falls from 34/80 to 6/80 after its fourth epoch before recovering. Updating twice as often (batch size 10) drops validation by 14.3 points. The paper's case is that self-evolution has to be scored as a process, snapshot by snapshot, with transfer, retention, and cost kept apart.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Most agent benchmarks are built for static evaluation. Each task is an isolated episode, the agent's state is reset, and the score describes one fixed agent. That throws away the thing a self-evolving agent is supposed to use: persistent state carried from one task to the next. The authors define a self-evolving agent as one that uses task experience to update a persistent harness (prompts, memory, skills, tools, middleware, runtime configuration) and then reuses that harness on later tasks.</p>
+
+    <p>Sequential benchmarks such as SEA-Eval and LifelongAgentBench run agents over task streams, but the authors argue single-task and epoch-level evolution remain under-studied and forgetting and regression are not fully covered. Methods also update at different times (within a task, after a batch, over epochs), so gains are hard to compare without a shared protocol. An initial-versus-final table cannot tell you whether an update produced reusable improvement, overfit recent tasks, raised cost, or broke older behavior.</p>
+
+    <div class="callout">
+      <p>Evaluating self-evolution means measuring the update process itself: what evidence drove each update, when snapshots improved or regressed, whether gains held beyond the update source, and what cost or instability came with them.</p>
+    </div>
+
+    <h2>How SEAGym works</h2>
+
+    <p>The paper frames a self-evolution run as an MDP-style process. Each state holds the current agent snapshot, the schedule position, and the task context. A snapshot is <code class="inline">A_t = (M, H_t)</code>, where <code class="inline">M</code> is the fixed base model plus immutable runtime and <code class="inline">H_t</code> is the mutable harness. At each step the environment samples a train batch <code class="inline">B_t</code>, the agent solves it and produces trajectories <code class="inline">T_t</code>, receives feedback <code class="inline">F_t</code> under the benchmark's visibility policy, and applies its own update rule <code class="inline">H_t+1 = U(H_t, B_t, T_t, F_t)</code>. SEAGym owns the task distribution, feedback, schedule, and evaluation views. The agent owns its policy and its update rule.</p>
+
+    <p>Execution is delegated to Harbor, a framework for running agent evaluations in containers, which keeps task definitions, environments, verifiers, and parallel jobs. SEAGym adds train batches, frozen views, snapshot timing, and metrics on top, and stores task ids and metric records so every number can be recomputed without rerunning environments.</p>
+
+    <p>On the method side, SEAGym splits rollout from update. A rollout component runs tasks under the current harness and returns a trajectory batch. An update component hands that batch to the method's native self-evolution rule. Plugging in a new method only requires a thin wrapper that converts SEAGym trajectory batches into the method's native update input and saves the resulting harness state.</p>
+
+    <div class="fig" role="figure" aria-label="SEAGym system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    BENCH["Harbor benchmark<br/>Terminal-Bench 2.0 + HLE"] --> SPLIT["SEAGym data module<br/>train / val / test splits"]
+    SPLIT --> TRAIN["Train batches B_t"]
+    SPLIT --> VIEWS["Frozen views<br/>update-val, ID, OOD, replay"]
+    TRAIN --> ROLL["Rollout wrapper<br/>runs tasks under H_t"]
+    ROLL --> UPD["Update wrapper<br/>method-native rule U"]
+    UPD --> SNAP["Snapshot A_t+1<br/>harness diff + records"]
+    SNAP --> ROLL
+    SNAP --> VIEWS
+    VIEWS --> MET["Metric records<br/>UVG, IDG, OODG, FR, cost"]
+      </div>
+      <div class="caption">Harbor runs the tasks. SEAGym decides which tasks are update evidence and which are assessment only, and records every snapshot so metrics can be recomputed offline.</div>
+    </div>
+
+    <h3>Schedules as experimental variables</h3>
+
+    <p>Existing self-evolving methods do not share a natural update unit. Some revise state after every task, some aggregate a batch, others revisit the same pool for several epochs. Hard-coding one schedule would confound the method with an arbitrary exposure pattern, so SEAGym exposes seven schedule fields: state persistence, task reuse, train size, batch size, number of epochs, updates per batch, and assessment timing. Single-task adaptation, online transfer, and epoch-based batch learning are all settings of the same protocol. The main experiments use persistent state, tasks reused across epochs, one update after each train batch, and a frozen update-validation check at each epoch end.</p>
+
+    <div class="fig" role="figure" aria-label="SEAGym epoch and batch loop">
+      <div class="panel-eyebrow">The epoch/batch evaluation loop</div>
+      <div class="mermaid">
+flowchart TD
+    INIT["Record initial snapshot A_0 as E_0"] --> EPOCH{"Epochs left?"}
+    EPOCH -->|"Yes"| BATCH["Run episodes on train batch B_t"]
+    BATCH --> FEED["Collect trajectories and visible feedback"]
+    FEED --> UPDATE["Agent updates harness<br/>H_t+1 = U of H_t, B_t, T_t, F_t"]
+    UPDATE --> MORE{"More batches<br/>this epoch?"}
+    MORE -->|"Yes"| BATCH
+    MORE -->|"No"| FREEZE["Freeze snapshot E_i<br/>score on update-val"]
+    FREEZE --> EPOCH
+    EPOCH -->|"No"| FINAL["Score A_0 and A_T<br/>on ID, OOD, replay"]
+      </div>
+      <div class="caption">This is Algorithm 1. Validation and test views never feed back into the update rule; they only score frozen snapshots.</div>
+    </div>
+
+    <h2>Splits, views, and metrics</h2>
+
+    <p>SEAGym separates dataset splits from evaluation views. The base manifest keeps a conventional <code class="inline">D_train</code>, <code class="inline">D_val</code>, <code class="inline">D_test</code> structure, which controls what the agent is allowed to see. Views are then cut from those splits to ask different questions. The main protocol never lets validation or test examples into the update evidence, because a higher score could then reflect direct adaptation to the assessment set rather than transfer to future tasks.</p>
+
+    <div class="tablewrap" role="figure" aria-label="SEAGym evaluation views">
+      <div class="panel-eyebrow">Pools and views (Table 1)</div>
+      <table>
+        <thead><tr><th>Role</th><th>Pool / view</th><th>Question answered</th></tr></thead>
+        <tbody>
+          <tr><td>Update evidence</td><td class="mono">B_t ⊂ D_train</td><td>Which trajectories and visible feedback drive the next harness update?</td></tr>
+          <tr><td>Process assessment</td><td class="mono">V_update-val ⊂ D_val</td><td>Does a frozen intermediate snapshot improve without using validation tasks as evidence?</td></tr>
+          <tr><td>ID transfer</td><td class="mono">V_ID ⊂ D_test</td><td>Does the update transfer to unseen tasks from the source distribution?</td></tr>
+          <tr><td>OOD transfer</td><td class="mono">V_OOD ⊂ D_test</td><td>Does the update transfer to shifted or target-domain tasks?</td></tr>
+          <tr><td>Replay / retention</td><td class="mono">V_replay</td><td>Does the updated harness preserve or recover earlier behavior?</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Given a verifier score <code class="inline">r(A, x)</code> in [0, 1], SEAGym reports average performance and strict success rate over a task set. From those it derives update-validation gain against the previous evaluation point and against the initial snapshot, final in-distribution gain <code class="inline">IDG</code>, final out-of-distribution gain <code class="inline">OODG</code>, and a forgetting rate <code class="inline">FR = max(0, Perf(A_0, D_R) - Perf(A_T, D_R))</code> on the replay set. Tokens, tool calls, time, and cost are reported when available, and tables use domain-level macro averages. Trajectory references and harness diffs are saved for offline diagnosis, explicitly secondary to the verified metrics.</p>
+
+    <h2>Experimental setup</h2>
+
+    <p>The source pool combines Terminal-Bench 2.0 (executable command-line and software-engineering tasks) with text-only Math and Physics questions from HLE: 80 train tasks, 35 validation tasks, and 55 in-distribution test tasks. The OOD view is 80 held-out HLE text-only CS/AI and Engineering tasks, used only for testing. Default runs use five epochs and batch size 20, one SEAGym update per train batch, a 1,800-second task timeout, and concurrency 16. Validation and final views use single-attempt evaluation.</p>
+
+    <p>Three methods are compared under <code class="inline">DeepSeek-V4-Flash</code>. <strong>ACE</strong> (Agentic Context Engineering) evolves a persistent skillbook from task traces. <strong>TF-GRPO</strong> (Training-free GRPO) uses grouped rollout evidence to update an experience store, with no weight training. <strong>AHE</strong> (<a href="agentic-harness-engineering.html">Agentic Harness Engineering</a>) edits the broader harness, including prompts, middleware, memory, tools, and project files, using observability from earlier rollouts. AHE is then used for three ablations: batch size, source diversity, and cross-model transfer with GLM-5.1 and GPT-5.4.</p>
+
+    <h2>Results</h2>
+
+    <p>All methods report their best-validation snapshot; for AHE that is also the final snapshot. Success rates are percentages and gains are percentage points.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Baseline results">
+      <div class="panel-eyebrow">Main comparison, DeepSeek-V4-Flash (Table 2)</div>
+      <table>
+        <thead><tr><th>Method</th><th>V_0 → V*</th><th>UVG</th><th>ID_0 → ID*</th><th>IDG</th><th>OOD_0 → OOD*</th><th>OODG</th><th>Rollout tok./task</th><th>Update tok./update</th></tr></thead>
+        <tbody>
+          <tr><td class="best">AHE</td><td class="mono">40.0 → 57.1</td><td class="mono best">+17.1</td><td class="mono">40.0 → 49.1</td><td class="mono best">+9.1</td><td class="mono">22.5 → 28.8</td><td class="mono best">+6.3</td><td class="mono">1.46M</td><td class="mono">3.91M</td></tr>
+          <tr><td>ACE</td><td class="mono">37.1 → 40.0</td><td class="mono">+2.9</td><td class="mono">30.9 → 34.5</td><td class="mono">+3.6</td><td class="mono">22.5 → 25.0</td><td class="mono">+2.5</td><td class="mono">1.93M</td><td class="mono">n/a</td></tr>
+          <tr><td>TF-GRPO</td><td class="mono">31.4 → 48.6</td><td class="mono best">+17.1</td><td class="mono">30.9 → 34.5</td><td class="mono">+3.6</td><td class="mono">26.3 → 23.8</td><td class="mono">-2.5</td><td class="mono">2.33M</td><td class="mono">1.60M</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>AHE is the only method that improves validation, ID, and OOD together. TF-GRPO matches its validation gain exactly but turns into a small ID gain and an OOD loss, at the highest rollout cost of the three. ACE moves every view a little in the right direction.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">+17.1 / -2.5</div><div class="label">TF-GRPO validation gain vs its OOD change: the same validation jump as AHE, with no transfer to shifted tasks</div></div>
+      <div class="receipt"><div class="num">6/80</div><div class="label">AHE train-replay success after epoch 4, down from 34/80 at the start, before the final epoch recovers to 43/80</div></div>
+      <div class="receipt"><div class="num">-14.3</div><div class="label">validation points lost by AHE at batch size 10, which ran twice as many harness updates as batch 20</div></div>
+    </div>
+
+    <h3>Why the three methods diverge</h3>
+    <p>The saved artifacts show the methods change different things. ACE's selected snapshot holds 13 active skills, mostly transferable habits: read back an output file and check its exact format, enumerate every explicit constraint before finalizing, write a candidate answer before the budget runs out, install a missing dependency before abandoning an approach. These are prompt-visible reminders that do not change tools or the completion protocol, so they often stop short of the verifier condition: one failed trace cross-checked its Rust and C++ builds correctly, then left temporary build artifacts in the submission directory.</p>
+    <p>TF-GRPO stores more task-family specific experiences, such as using QMP sockets for QEMU input, running round-trip checks in data pipelines, and using unsigned reads in binary parsers. That explains the large source-validation gain and the weak transfer: the priors are concrete to the source distribution and still work only through prompt-time retrieval. AHE's update manifests add file, web, and session tools, context compaction, HLE completion enforcement, and message-contract alignment for middleware. It rewrites the execution path itself, which is why it transfers best, and also why one bad edit can break many unrelated tasks.</p>
+
+    <h3>Training fix and forgetting</h3>
+    <p>Replaying the 80 source train tasks with AHE at initialization, after each epoch, and at the end gives a non-monotonic curve. The final agent solves 43/80 against 34/80 for the initial agent, fixing 13 initially failed tasks and forgetting 4 initially solved ones, a net gain of 9. But after epoch 4 replay drops to 6/80 with many rollout errors. The cause was an evolved message-construction regression in the middleware/runtime contract. The final epoch restored that path and many tasks recovered at once. An initial-versus-final table would show a clean +9 and miss the collapse entirely.</p>
+
+    <h3>Batch size: more updates did not help</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Effect of batch size">
+      <div class="panel-eyebrow">AHE batch-size sweep (Table 3)</div>
+      <table>
+        <thead><tr><th>Batch</th><th>Validation</th><th>ID test</th><th>Update tok.</th><th>Updates</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">10</td><td class="mono">37.1 → 22.9 (-14.3)</td><td class="mono">38.2 → 23.6 (-14.5)</td><td class="mono">3.13M</td><td class="mono">39/40</td></tr>
+          <tr><td class="mono best">20</td><td class="mono best">40.0 → 57.1 (+17.1)</td><td class="mono best">40.0 → 49.1 (+9.1)</td><td class="mono">3.91M</td><td class="mono">20/20</td></tr>
+          <tr><td class="mono">40</td><td class="mono">37.1 → 40.0 (+2.9)</td><td class="mono">41.8 → 43.6 (+1.8)</td><td class="mono">3.36M</td><td class="mono">10/10</td></tr>
+          <tr><td class="mono">80</td><td class="mono">42.9 → 25.7 (-17.1)</td><td class="mono">41.8 → 25.5 (-16.4)</td><td class="mono">3.57M</td><td class="mono">5/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The relationship is non-monotonic. Only batch 20 produces large positive gains; batches 10 and 80 both regress. Update cost stays at roughly 3 to 4M tokens per update regardless of batch size, so a bigger batch does not buy proportionally more analysis. At batch 80 one update inspects too many trajectories and makes broad, brittle middleware changes. At batch 10 each update sees too little evidence, and twice as many updates give runtime regressions more chances to pile up. Update frequency is not a free lever.</p>
+
+    <h3>Source diversity</h3>
+    <p>An HLE-only AHE run of the same train size reaches a useful snapshot at epoch 3 (ID 47.3, +7.3; OOD 25.0, +3.8), then collapses to 0.0 on validation, ID, and OOD at the final snapshot (ID -22.0, OOD -21.2). The mixed-source run also passes through a bad intermediate state, so diversity does not prevent harmful updates. What it buys is recovery. Terminal-Bench surfaces tool, environment, and execution failures while HLE surfaces reasoning failures, giving later updates varied evidence for repairing a broken harness.</p>
+
+    <h3>Cross-model transfer</h3>
+    <p>Swapping evolved AHE harnesses across rollout backends gives positive same-backend ID gains for all three models (+9.1 DeepSeek, +3.6 GLM, +5.5 GPT-5.4), but transfer is asymmetric. The DeepSeek-evolved harness helps GLM's ID score by 7.3 points and hurts GPT-5.4's by 3.6. The GPT-5.4-evolved harness lifts GPT-5.4 ID by 5.5 points but drops GPT-5.4 OOD by 7.5, and most cross-backend OOD cells are neutral or negative. Each backend's failures steered AHE toward different subsystems (DeepSeek toward verification and message contracts, GLM toward text-only reasoning, GPT-5.4 toward artifact constraints), and an edit transfers only when the new backend fails in the same places.</p>
+
+    <h2>What each view catches</h2>
+
+    <p>The conceptual payload is that each view exposes a failure the others miss. Update-validation catches whether a snapshot is getting better on the source distribution at all. The ID view separates real generalization from validation fitting (TF-GRPO's +17.1 shrinking to +3.6). The OOD view catches source-specific priors that look like progress in-distribution (TF-GRPO's -2.5, GPT-5.4's -7.5). Replay catches transient regressions and churn (AHE's drop to 6/80). Cost records catch methods that buy gains with rollout volume (TF-GRPO's 2,615M recorded rollout tokens against AHE's 1,054M for the main runs). What a method edits predicts its failure mode: skill memories are safe but shallow, harness editors reach further and break harder.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with related evaluation work">
+      <div class="panel-eyebrow">Evaluation setups compared</div>
+      <table>
+        <thead><tr><th>Setup</th><th>Persistent state</th><th>Configurable schedule</th><th>Held-out ID + OOD</th><th>Replay / forgetting</th><th>Reuses existing benchmarks</th></tr></thead>
+        <tbody>
+          <tr><td>Static agent benchmarks (SWE-bench, WebArena, GAIA)</td><td>No</td><td>No</td><td>n/a</td><td>No</td><td>n/a</td></tr>
+          <tr><td>SEA-Eval</td><td>Yes</td><td>Sequential streams</td><td>Partial</td><td>Partial</td><td>No, constructed streams</td></tr>
+          <tr><td>LifelongAgentBench</td><td>Yes</td><td>Sequential streams</td><td>Partial</td><td>Partial</td><td>No, purpose-built tasks</td></tr>
+          <tr><td class="best">SEAGym</td><td>Yes</td><td>Yes, seven fields</td><td>Yes</td><td>Yes</td><td>Yes, via Harbor</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The "Partial" cells reflect the paper's own claim that prior lifelong benchmarks do not fully cover forgetting and regression; they are not measured comparisons. Within this book, SEAGym is the measurement layer for methods like <a href="agentic-harness-engineering.html">AHE</a> and <a href="meta-harness.html">Meta-Harness</a>, and its findings echo the overfitting concerns in <a href="harness-delta.html">the harness-delta note</a> and the selection effects in <a href="winners-curse.html">the winner's curse note</a>. The <a href="trusting-trust.html">trusting-trust paper</a> is the security mirror of the same point: if the benchmark is the update signal, the benchmark is part of the system under test.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Only Terminal-Bench 2.0 and HLE are covered; web, desktop, long-horizon engineering, multi-agent, and online-stream settings are untested, as are weight updates. The multi-view design is expensive, since every snapshot is re-evaluated on several views. Each configuration is a single run with no variance reported, so a 2.9-point gain on a 35-task validation set amounts to one task. Several cost fields are missing (ACE update tokens, TF-GRPO runtime), and recorded runtime counts Harbor task jobs only, not end-to-end wall clock. The initial validation scores also differ across methods under the same model (40.0, 37.1, 31.4), which the paper does not explain and which makes raw gains less comparable than they look.</p>
+
+    <h2>Future work</h2>
+    <p>The authors propose more agentic domains; weight-update, online RL, and hybrid methods so harness-level and parameter-level learning can be compared directly; cheaper snapshot selection and adaptive replay; and more domain pairs, backends, and longer horizons.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>A validation curve is not evidence of self-improvement.</strong> TF-GRPO and AHE post the same +17.1 validation gain; only the ID and OOD views tell them apart.</li>
+      <li><strong>Score every snapshot, not just the ends.</strong> AHE's net +9 replay gain hides a collapse to 6/80. Any RSI loop that picks "the latest" agent without a per-snapshot check can ship the broken one.</li>
+      <li><strong>Update frequency and batch size are hyperparameters of the improver, and they can hurt.</strong> Twice the updates at batch 10 meant a 14.3-point validation loss. The analysis budget per update, not the update count, looked like the binding constraint.</li>
+      <li><strong>Wider editable scope means wider blast radius.</strong> Harness editors transfer best and break hardest. A runtime contract regression took out most tasks at once.</li>
+      <li><strong>Evolved harnesses are fitted to the backend that produced them.</strong> Treat a harness evolved on one model as untested on another.</li>
+      <li><strong>Source diversity buys recoverability, not immunity.</strong> Mixed sources still hit bad states but gave later updates the evidence to repair them; a single source collapsed for good.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Clean split between update evidence and assessment views, enforced by the protocol rather than by convention.</li>
+          <li>Reuses existing Harbor benchmarks and wraps methods without changing their native update rules.</li>
+          <li>Replay grid and fix/forget accounting expose regressions a final score would hide.</li>
+          <li>Saved records make every metric recomputable without rerunning environments.</li>
+          <li>Artifact-level case studies tie each method's numbers to what it actually edited.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Single runs per configuration on small views (35 validation, 55 ID tasks); no variance or significance analysis.</li>
+          <li>Only three methods and two benchmark sources; weight-level self-improvement not covered.</li>
+          <li>Different initial scores across methods under one model are not explained.</li>
+          <li>Ablations run on AHE only, so the batch-size and diversity findings may not hold for memory-style methods.</li>
+          <li>Cost records are incomplete for some runs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Harbor</td><td>Framework for running agent evaluations and RL environments in containers; SEAGym's task runner</td></tr>
+          <tr><td class="mono">Snapshot</td><td>A frozen copy of the agent, base model plus harness state, at one evaluation point</td></tr>
+          <tr><td class="mono">UVG</td><td>Update-validation gain, the change in success rate on the frozen validation view between evaluation points</td></tr>
+          <tr><td class="mono">IDG / OODG</td><td>Final minus initial success on held-out in-distribution and out-of-distribution test views</td></tr>
+          <tr><td class="mono">FR</td><td>Forgetting rate, the drop in replay performance from the initial to the final snapshot, floored at zero</td></tr>
+          <tr><td class="mono">Task churn</td><td>Tasks newly fixed or newly forgotten between consecutive snapshots</td></tr>
+          <tr><td class="mono">HLE</td><td>Humanity's Last Exam, an expert-level question-answering benchmark</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Zheng, Xue, Liang, Yang, Zhang, SEAGym: An Evaluation Environment for Self-Evolving LLM Agents, Tsinghua University (2026) · arXiv:2606.17546v1</li>
+        <li>Local copy · <code class="inline">papers/SEAGym.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div></a>
+      <span class="spacer"></span>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

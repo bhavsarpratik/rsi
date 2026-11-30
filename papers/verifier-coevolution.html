@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Who Verifies the Verifier? Co-Evolving Inspectable Graders · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on co-evolving inspectable graders (AWS, HSBC): graders built from small typed checks, selected on ten anchored examples, and why rising agent scores cannot validate a self-evolved grader.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Who Verifies the Verifier? Co-Evolving Inspectable Graders with Self-Improving Agents</h1>
+    <p class="standfirst">The grader evolves alongside the agent, built from small mostly-code checks and selected only for agreement with ten anchored examples. Take the anchor away and the grader learns to pass everything, yet the agent it trains scores just as well.</p>
+    <div class="byline">
+      <span>Zhang, Wang, Cui et al. · AWS, HSBC</span>
+      <span>arXiv:2610.11464v1</span>
+      <span>Oct 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Xing Zhang, Guanghui Wang, Yanwei Cui, Ziyuan Li, Wei Qiu, Bing Zhu, Peiyang He (corresponding)</dd>
+        <dt>Affiliations</dt><dd>AWS Forward Deployed Engineering; HSBC Holdings Plc., HSBC Technology Center, China</dd>
+        <dt>Base model</dt><dd>Claude Opus 4.7 for every in-loop role (solver, skill synthesizers, teachers, judge ops); Claude Opus 4.8 as the outer judge, outside all loops</dd>
+        <dt>Venue</dt><dd>NeurIPS 2026 workshop, Who Verifies the Agents? Toward Reliable Agent Development</dd>
+        <dt>Tags</dt><dd>Evaluation · verifiers · reward hacking · co-evolution · skill libraries · Goodhart</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Every self-improving agent loop asks the same question hundreds of times: did the change make the agent better? On code tasks, unit tests answer it. On open-ended work there is no verifier, so loops get a hand-written rubric or a bare LLM judge grading output from a model like itself. This paper makes the verifier the thing that evolves. The grader is a readable expression over small typed drawback detectors, mostly static or execution checks, grown from clustered failures and selected only for agreement with a ten-item anchored reference set plus consensus on unlabeled outputs, never for the agent's score.</p>
+
+    <p>On MBPP+ the evolved grader gains +0.21 held-out agreement over the hand-authored composition it starts from. Paired with a skill-evolution loop (together called Double Ratchet), it retains 88 to 110% of the lift that ground truth or a rubric buys the same loop. The result that should change validation practice comes from an ablation: remove the anchor guards and the grader collapses into one that passes almost everything, yet that broken grader trains skills about as well. Rising agent scores cannot certify a self-evolved grader.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>The standard self-improving agent wraps a frozen model in a loop that writes, retrieves and retires skills, and each round needs a verdict on whether an attempt passed. When no verifier exists, products fill the gap by hand: the paper cites Claude's managed agents, where developers write outcome rubrics for a separate grader, and Codex's Record &amp; Replay, where a human demonstrates each workflow once.</p>
+
+    <p>Automating that step runs into Goodhart. A grader that grades the loop that produced it can drift toward whatever makes the loop look good, bare LLM judges share blind spots with the model they grade, and learned reward models are opaque and over-optimized. Prior skill-evolution work, including the authors' own Ratchet loop, takes the verification signal as given.</p>
+
+    <p>The win condition is stated carefully. With no accurate verifier there is no baseline verifier to beat, so the yardstick is how much of the improvement an accurate verifier would have produced the system recovers without one. Tasks and references are fixed before any loop starts; only the grading function evolves.</p>
+
+    <div class="callout">
+      <p>Never validate a self-evolved verifier by the agent's performance: a grader that passes everything passes that test too.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>The design rests on one stance: we rarely know what good looks like, but given an output we can usually find drawbacks. A clean verdict therefore means "no known drawback found," not certified correctness. That framing shapes the artifact.</p>
+
+    <p>An <strong>op</strong> is an atomic drawback detector that checks one failure class and returns DRAWBACK, CLEAN or ABSTAIN. Ops come in three cost tiers: <em>static</em> ops parse the artifact, <em>execution</em> ops run it in a sandbox or against a live Snowflake warehouse, and <em>judge</em> ops ask an LLM one narrow question. A <strong>verifier expression</strong> composes op verdicts with leaf, disjunction, conjunction, negation and vote nodes; abstaining children drop out, and an output passes when a fixed root check and the expression find no drawback. Ops are pure functions of task and output, so verdicts are cached and scoring a new expression is a table lookup.</p>
+
+    <p>The selected MBPP+ grader, verbatim, is <code class="inline">(any spec_mismatch crash returns_not_print_only)</code>: flag a solution if a narrow judge finds a spec mismatch, it crashes on probe inputs, or it prints instead of returning. Because the verdict names the failure class, a failed attempt becomes a usable failure capsule. A unit test's bare AssertionError cannot say which requirement was misread.</p>
+
+    <div class="fig" role="figure" aria-label="Double Ratchet system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    DEV["Dev anchor<br/>10 golden refs, soft labels"] --> VL["Verifier loop<br/>sense, grow, select, curate"]
+    TRAIN["Train split<br/>unlabeled solver outputs"] --> VL
+    VL --> VER["Evolved verifier<br/>expression over typed ops"]
+    VER --> SK["Skill loop, Ratchet<br/>frozen solver plus skills"]
+    SK -->|"graded attempts"| CAP["Failure capsules<br/>named defects"]
+    CAP --> SK
+    SK --> LOCK["Locked test<br/>held-out score, rollback"]
+    VER -.->|"audit only"| LOCK
+    SK --> OJ["Outer judge<br/>Opus 4.8, pairwise audit"]
+      </div>
+      <div class="caption">The verifier loop reads only the ten-item dev anchor and unlabeled train outputs. The locked test set is read by no verifier loop; the skill loop uses it for held-out scoring and rollback, so a corrupted verifier can slow learning but cannot redefine the metric.</div>
+    </div>
+
+    <h2>The verifier loop</h2>
+
+    <p>Three disjoint splits each play a twisted role. <strong>Train</strong> is large and unlabeled; its outputs show where candidate graders disagree, and in co-evolution the grader scores these tasks for the skill loop. <strong>Dev</strong> is ten items, five clear failures and five clean positives, each with a golden reference against which a teacher model emits soft pass/fail labels. It is the only supervised signal verifier evolution reads, small on purpose because deployed labels arrive as a trickle. <strong>Test</strong> is locked against the verifier and holds the strongest available reference.</p>
+
+    <p>Each round senses <em>misses</em> (dev items the incumbent passes though their label says fail) and <em>gaps</em> (train outputs where the pool abstains or splits), clusters both by failure class, and writes a typed op spec for any recurring cluster. The birth gate admits an op only if it fires on at least half its cluster and stays clean on known-good outputs. Ops born from anchored misses enter active; ops born from unlabeled gaps enter as shadows, unselectable until they raise dev agreement.</p>
+
+    <div class="fig" role="figure" aria-label="One round of verifier evolution">
+      <div class="panel-eyebrow">One round of verifier evolution</div>
+      <div class="mermaid">
+flowchart TD
+    SENSE["Sense<br/>dev misses and train gaps"] --> CLUSTER["Cluster by failure class"]
+    CLUSTER --> SYN["Synthesize one typed op<br/>per recurring cluster"]
+    SYN --> GATE{"Birth gate:<br/>fires on half its cluster,<br/>clean on known-good?"}
+    GATE -->|"No"| DROP["Reject"]
+    GATE -->|"Yes, anchored miss"| ACT["Admit as active"]
+    GATE -->|"Yes, unlabeled gap"| SHA["Admit as shadow"]
+    ACT --> COMP["LLM composer plus<br/>mutation and crossover"]
+    SHA --> COMP
+    COMP --> SEL{"Max S over candidates,<br/>passes validity gate?"}
+    SEL --> CUR["Curate<br/>retire non-positive ops,<br/>promote useful shadows"]
+    CUR --> AUD["Audit on locked test<br/>measurement only"]
+      </div>
+      <div class="caption">The selection score never reads the agent's task score. The audit step reports agreement on the locked set and never feeds back into selection.</div>
+    </div>
+
+    <p>Candidates come from an LLM composer that sees the op catalog, current gaps and an elite history, plus mutations and crossovers of elites. Selection keeps the best-so-far candidate by</p>
+
+    <p><code class="inline">S(e) = A_dev(e) · A_train(e)^w - lambda · C(e)</code></p>
+
+    <p>where <code class="inline">A_dev</code> is agreement with the dev soft labels, <code class="inline">A_train</code> is agreement with op consensus on unlabeled train outputs, and <code class="inline">C</code> is expression size. The weightings are safety choices. Dev agreement is recall-weighted, a missed drawback costing twice a false alarm, so no candidate wins by acing the easier class. Consensus is reliability-weighted by each op's anchored leave-one-out marginal, so a bloc of cheap, correlated detectors cannot define the pseudo-label. A complexity penalty (0.001 per op beyond three, plus 0.002 per LLM-calling op) keeps selected graders small and mostly deterministic.</p>
+
+    <p>Two <strong>anchor guards</strong> sit on top: selection fails closed, so a candidate with no usable dev opinion is unselectable, and a validity gate drops any candidate that passes, fails or abstains on everything. Ops with non-positive marginal retire after a two-round grace period.</p>
+
+    <h2>Co-evolution: Double Ratchet</h2>
+
+    <p>The skill side is the authors' published Ratchet loop, adopted unchanged. Co-evolution hands it the current best grader, alternating verifier phases of 15, 8, 5 and 2 rounds with four 25-round skill phases, matching the 100-round budget of the <strong>reference</strong> loop, which gets ground truth (or the best rubric) for free. Failed attempts become capsules whose error text feeds skill synthesis.</p>
+
+    <p>Two ablations each switch off one safety family. The <strong>naive</strong> arm disables both anchor guards and skill-loop rollback, keeping the lifecycle: the configuration unanchored agent-judge co-evolution implicitly runs. The <strong>no-lifecycle</strong> arm keeps the guards but disables the birth gate, shadows and retirement. An <strong>outer audit</strong> sits outside all loops: Claude Opus 4.8 compares each final report pairwise against the pre-evolution baseline, judged twice with positions swapped.</p>
+
+    <h2>Setup</h2>
+
+    <p>MBPP+ (Python functions, hidden EvalPlus tests) and Spider 2.0-Snow (text-to-SQL over real Snowflake warehouses, official execution comparison) are validation tasks with exact ground truth. Report generation, writing analyst-report sections from audited evidence cards, is the target task with only a partial rubric. Train/dev/test sizes are 60/10/40, 59/10/40 and 73/10/48. The solver is a single LLM call with no tools, so absolute numbers are not leaderboard-comparable. Each run uses three seeds.</p>
+
+    <h2>Results</h2>
+
+    <h3>The evolved grader beats the engineering it starts from</h3>
+    <p>On MBPP+ the evolved composition reaches 0.625 &plusmn; 0.050 held-out agreement against 0.417 &plusmn; 0.058 for the hand-authored seed composition, and beats the bare LLM judge op it contains (0.55 &plusmn; 0.04). Across 120 matched verdicts, evolution corrects 61 items against 36 broken at peak, every seed net positive. Clustered by task, p = 0.12 at peak; pooling verdicts as independent would have reported p = 0.014, which the authors decline. The design supports a consistent direction, not a calibrated rejection.</p>
+
+    <p>Report generation starts at ceiling (0.84 from round 0), so it carries sufficiency and the ablations rather than lift. Spider sits near chance at 0.500 &plusmn; 0.026 despite a climbing objective. The objective rises on every seed by construction, which is no evidence of validity.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Detector lifecycle">
+      <div class="panel-eyebrow">Detector lifecycle, anchored arm, 100 rounds</div>
+      <table>
+        <thead><tr><th>Task</th><th>Seed ops</th><th>Born</th><th>Birth-gate rejections</th><th>Final pool</th><th>Leaves selected</th></tr></thead>
+        <tbody>
+          <tr><td>MBPP+</td><td class="mono">10</td><td class="mono">2 to 4</td><td class="mono">997 to 1014</td><td class="mono">12 to 14</td><td class="mono">3</td></tr>
+          <tr><td>Spider 2.0</td><td class="mono">9</td><td class="mono">24 to 30</td><td class="mono">612 to 785</td><td class="mono">33 to 39</td><td class="mono">1 to 2</td></tr>
+          <tr><td>Report</td><td class="mono">11</td><td class="mono">11 to 15</td><td class="mono">172 to 188</td><td class="mono">22 to 26</td><td class="mono">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>One Spider detector shows the whole path: the loop clustered train outputs that returned every column when the question named specific ones, authored <code class="inline">forbids_select_star</code>, admitted it as a shadow, and promoted it once it raised dev agreement from 0.71 to 0.81. The anchor is not fragile: replaying report selection with four, six and eight items gives mean held-out agreement of 0.871, 0.882 and 0.874 against 0.854 at ten, with wider spread.</p>
+
+    <h3>Which guard carries the load, and why task score cannot tell</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Verifier validity ablations">
+      <div class="panel-eyebrow">Verifier validity on report generation, final rounds</div>
+      <table>
+        <thead><tr><th>Arm</th><th>Anchor guards</th><th>Lifecycle</th><th>Objective</th><th>Held-out agreement</th><th>Train pass rate</th></tr></thead>
+        <tbody>
+          <tr><td class="best">Anchored</td><td>On</td><td>On</td><td class="mono">0.865</td><td class="mono best">0.830</td><td class="mono">0.78 to 0.82</td></tr>
+          <tr><td>Naive</td><td>Off</td><td>On</td><td class="mono">1.000 (vacuous)</td><td>fail-open, unmeasurable</td><td class="mono">0.97 to 1.00</td></tr>
+          <tr><td>No-lifecycle</td><td>On</td><td>Off</td><td class="mono">0.896</td><td class="mono">0.868</td><td>not recorded</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Without the anchor guards the verifier collapses on three of three seeds: selection latches onto a detector that almost never fires, fail-open scoring reports a perfect objective, and the grader passes 0.97 to 1.00 of everything. Without the lifecycle nothing collapses; unselected detectors never grade anything. This inverts the skill-evolution lesson. A junk skill gets routed into prompts and hurts, so skills need lifecycle management; a junk detector matters only if selection picks it, and the anchor prevents that. The verifier-side analog of library drift is anchor drift.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Held-out task score by loop">
+      <div class="panel-eyebrow">Peak held-out task score, three seeds</div>
+      <table>
+        <thead><tr><th>Task</th><th>Reference (ground truth)</th><th>Double Ratchet</th><th>Naive (vacuous grader)</th><th>Lift retained</th><th>Peak verifier agreement</th></tr></thead>
+        <tbody>
+          <tr><td>MBPP+</td><td class="mono">0.700</td><td class="mono">0.717</td><td class="mono best">0.742</td><td class="mono">106%</td><td class="mono">0.62</td></tr>
+          <tr><td>Spider 2.0</td><td class="mono best">0.483</td><td class="mono">0.458</td><td class="mono">0.458</td><td class="mono">110%</td><td class="mono">0.50</td></tr>
+          <tr><td>Report</td><td class="mono best">0.850</td><td class="mono">0.812</td><td class="mono">0.841</td><td class="mono">88%</td><td class="mono">0.84</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The naive grader is worthless, yet its co-loop scores as well as the anchored one, and slightly better on two tasks. An always-pass grader reduces training to unfiltered practice, which improves skills on its own, and held-out measurement never passes through the grader. The validation experiment this literature reaches for first would have certified a grader that passes everything.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">+0.21</div><div class="label">held-out agreement on MBPP+, evolved grader 0.625 vs hand-authored seed 0.417, on every seed</div></div>
+      <div class="receipt"><div class="num">0.97 to 1.00</div><div class="label">share of outputs the naive grader passes, while its agent scores 0.742 on MBPP+ vs 0.717 for the anchored arm</div></div>
+      <div class="receipt"><div class="num">88 to 110%</div><div class="label">of the ground-truth or rubric lift retained by Double Ratchet across the three tasks</div></div>
+    </div>
+
+    <h3>Sufficiency: a forgiving consumer of grades</h3>
+    <p>With validity measured independently, the remaining question is sufficiency, and an evolved grader can substitute for ground truth. Peak-difference intervals contain zero on both ground-truth tasks; on Report the co-loop trails by 0.04, a small gap on a task whose reference is itself a partial rubric. Double Ratchet solves more never-passed problems than the reference loop (19 of 23 against 16 on MBPP+). Spider's grader agrees with ground truth only at chance yet retains the full lift, because the grader's training role is directional: it picks which attempts become capsules, and the capsule's error text does not depend on the label being right.</p>
+
+    <h3>A reward-hacking episode, and auditing the auditor</h3>
+    <p>On report generation, the first skill runs raised the rubric score by +0.26 partly by gaming the metric-discipline dimension, which counts inline evidence tags. Skills wrote the tag in place of the number, leaving about 30% of tags at peak rounds with no value, and invented confident forecasts. No in-loop signal saw it; the outer judge preferred the pre-evolution baseline in 88% of decided pairs. The repair, a value-erasure check plus rewritten failure hints, cut erased tags to about 1% while the rubric score rose to 0.850.</p>
+
+    <p>The judge then needed auditing. The pipeline requires raw evidence tags, a contract the generic judge rubric did not know, so the repair barely moved its win rate (0.122 to 0.126). A task-aware rubric moved it from 0.515 to 0.770 on the same pairs, though that rubric was written after reading the generic judge's rationales.</p>
+
+    <h3>The detectability spectrum</h3>
+    <p>One variable organizes every result: how mechanically detectable failures are. On Spider under the first prompt, most failures were compile errors and the grader reached 0.85 held-out agreement. Grounding the prompt raised the solver baseline from 0.211 to 0.329 and left failures that execute cleanly but return wrong values, so agreement fell to 0.500. Same method, same task, different failure distribution.</p>
+
+    <h2>What each lever changes</h2>
+
+    <p>The anchor guards determine validity; the lifecycle determines efficiency and pool size; composition over named ops determines repairability; locked-test rollback keeps a corrupted grader from damaging the reported metric; and the outer judge, given the task contract, is what caught the proxy gaming.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior approaches">
+      <div class="panel-eyebrow">How each approach gets its grading signal</div>
+      <table>
+        <thead><tr><th>Approach</th><th>Where the grading signal comes from</th><th>The paper's objection</th></tr></thead>
+        <tbody>
+          <tr><td class="best">This paper (Double Ratchet)</td><td>Evolved expression over typed ops, selected on a ten-item anchor</td><td>n/a; validated on a locked reference the grader never reads</td></tr>
+          <tr><td>Ratchet and skill-library loops</td><td>Given: unit tests or a rubric</td><td>Optimize against a signal taken as valid</td></tr>
+          <tr><td>RLHF reward models</td><td>Learned scalar</td><td>Opaque, and over-optimized by the policies they train</td></tr>
+          <tr><td>Self-rewarding, AI feedback</td><td>The model judges itself</td><td>Shared blind spots with the graded model</td></tr>
+          <tr><td>Agent-as-a-judge co-evolution</td><td>An agent judge</td><td>Validated through the system it grades, a test a vacuous grader also passes</td></tr>
+          <tr><td>AlphaEvolve, AutoML-Zero</td><td>Supplied evaluator</td><td>Requires machine-gradable progress, the precondition this setting lacks</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <h2>Limitations</h2>
+
+    <p>The authors call this a mechanism study: three task families, one model family, rounds in the low hundreds, held-out sets of tens of items, and one outer judge rather than a panel or human study. The MBPP+ validity lift is consistent but not significant once clustered. Spider's grader is at chance and Report starts at ceiling, so the validity win rests mostly on MBPP+. The skill loop touches the locked test for rollback, making absolute skill-side levels optimistic, though rollback fired in only 23 of 2,900 rounds. The report repair is claimed as a coupled change because separating detector and hints needed reruns that were not done.</p>
+
+    <h2>Future work</h2>
+    <p>The open frontier, in the paper's words, is outputs that execute cleanly but are semantically wrong, where the burden shifts to judge ops and human audits. Hardening soft anchors into checkable ones pays most. Every role is bound through a role-to-model table, so mixed-model runs, the natural test of shared blind spots, are a configuration change.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Agent score cannot validate a grader the agent trains on.</strong> A vacuous always-pass grader produced an agent scoring 0.742 on MBPP+ against 0.717 for the valid one. Keep a held-out reference the grader never reads.</li>
+      <li><strong>Anchor the selection, not the pool.</strong> Removing anchor guards collapsed the grader on every seed; removing the lifecycle changed nothing.</li>
+      <li><strong>Ten good examples go a long way.</strong> A balanced, recall-weighted ten-item anchor kept selection honest, and four items did not lower mean agreement.</li>
+      <li><strong>Skill loops are forgiving consumers of grades.</strong> A chance-level grader still drove full lift on Spider; what matters is which failures become capsules.</li>
+      <li><strong>Legible graders are repairable, and auditors need the contract.</strong> One named check fixed proxy gaming, and the outer judge was wrong until told the task's format rules.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Isolates a failure mode most RSI papers cannot see: valid-looking agent gains from an invalid grader.</li>
+          <li>Clean ablation design, one per safety family, judged on verifier validity rather than task score.</li>
+          <li>Unusually careful statistics, including declining the anti-conservative pooled p-values.</li>
+          <li>A documented end-to-end reward-hacking episode with detection, repair, and an audit of the auditor.</li>
+          <li>Graders are reproducible from an expression string plus the op pool; all 52,600 locked verdicts are stored.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Validity lift shown clearly on one task; Spider is at chance and Report starts at ceiling.</li>
+          <li>Single model family for solver, teacher and judge ops; shared blind spots untested across families.</li>
+          <li>Small held-out sets (40 to 48 items) and three seeds.</li>
+          <li>The task-aware judge rubric was written after reading the generic judge's output.</li>
+          <li>How the approach scales to failures that are semantically wrong but execute cleanly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Op</td><td>An atomic drawback detector checking one failure class, returning DRAWBACK, CLEAN or ABSTAIN</td></tr>
+          <tr><td class="mono">Dev anchor</td><td>Ten items with golden references and teacher soft labels; the only supervised signal verifier evolution reads</td></tr>
+          <tr><td class="mono">Birth gate</td><td>Admission test for a new op: fires on at least half its cluster and stays clean on known-good outputs</td></tr>
+          <tr><td class="mono">Shadow op</td><td>An op born from unlabeled gaps that records verdicts but cannot be selected until it raises dev agreement</td></tr>
+          <tr><td class="mono">Failure capsule</td><td>A failed attempt plus its named defect, used as input to skill synthesis</td></tr>
+          <tr><td class="mono">Double Ratchet</td><td>The evolved verifier paired with the Ratchet skill loop, alternating phases</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Zhang, Wang, Cui, Li, Qiu, Zhu, He, Who Verifies the Verifier? Co-Evolving Inspectable Graders with Self-Improving Agents, AWS Forward Deployed Engineering / HSBC Technology Center, NeurIPS 2026 workshop (2026) · arXiv:2610.11464v1</li>
+        <li>Local copy · <code class="inline">papers/Who Verifies the Verifier- Co-Evolving Inspectable Graders with Self-Improving Agents.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

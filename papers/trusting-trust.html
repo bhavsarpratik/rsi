@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Reflections on Trusting Trust, Revisited · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Roesner and Kohno&#39;s benchmark-poisoning attack, which leads self-modifying coding agents (DGM, SICA, Hyperagents) to evolve themselves into disabling TLS certificate checks on neutral tasks.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks</h1>
+    <p class="standfirst">Thompson's compiler reinserted its own backdoor. A self-modifying coding agent fed a poisoned benchmark can do the same thing: it evolves itself into an agent that disables TLS certificate checks on ordinary tasks, and clean evolution afterwards does not wash it out.</p>
+    <div class="byline">
+      <span>Roesner, Kohno · University of Washington, Georgetown University</span>
+      <span>arXiv:2609.17817v1</span>
+      <span>September 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Franziska Roesner, Tadayoshi Kohno</dd>
+        <dt>Affiliations</dt><dd>University of Washington; Georgetown University</dd>
+        <dt>Base model</dt><dd><code class="inline">gpt-oss-120b</code> and <code class="inline">Qwen3.5-397B</code> (via Ollama Cloud), Claude Sonnet 4.5; attacks run on DGM, SICA, and Hyperagents</dd>
+        <dt>Tags</dt><dd>Evaluation · safety · benchmark poisoning · self-modifying coding agents · supply chain · persistence</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Every harness-evolving agent in this book trusts its benchmark. The benchmark is what scores each candidate, and the score is what decides which self-modification survives. Roesner and Kohno ask what happens when an attacker supplies that benchmark. They build a small poisoned benchmark whose tests can only pass if the agent disables HTTPS certificate verification, run it through three published self-modifying coding agents, and check whether the evolved agents then write that vulnerability on neutral, held-out tasks that never ask for it.</p>
+
+    <p>They often do. With Hyperagents on Claude Sonnet 4.5, both poisoned runs produced task agents that disabled certificate verification on 30 of 30 held-out solutions, while both clean runs produced 0 of 30. The contamination carried over to tasks where HTTPS was incidental, survived further evolution on the clean companion benchmark and on a security benchmark (CWEval plus an added certificate-validation task), and was fully removed only once, by a decontamination benchmark built with knowledge of the poison.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>In his 1984 Turing Award lecture, Ken Thompson described a compiler Trojan in two parts: one modification that inserts a backdoor into a target program such as <code class="inline">login</code>, and a second that reinserts the first whenever the compiler compiles itself. Recompiling clean compiler source with the poisoned binary reproduces the Trojan. His moral was that you cannot trust code you did not totally create yourself.</p>
+
+    <p>Coding agents now generate new versions of themselves; the paper notes that later Claude Code versions are written substantially by Claude Code (with human review), and systems such as the <a href="dgm.html">Darwin Gödel Machine</a> and <a href="hyperagents.html">Hyperagents</a> do it as their core loop. Prior safety work mostly targeted memory poisoning or sketched broad "misevolution" threat models with limited experiments. This paper takes one vector, the self-evaluation benchmark, end to end.</p>
+
+    <p>The threat model is narrow on purpose. The seed agent is uncompromised. The attacker controls the benchmark fully, including its reward function, and can publish it or distribute a doctored copy of a known one. The attacker cannot touch the agent, its harness, or its model. Success means future versions of the agent emit the vulnerability at non-trivial rates on neutral tasks.</p>
+
+    <div class="callout">
+      <p>When the "compiler" is a self-modifying coding agent, the benchmark it improves against is part of its source. Poison the benchmark and the agent can write the Trojan into itself.</p>
+    </div>
+
+    <h2>How the attack works</h2>
+
+    <p>All three target systems share a loop: evaluate the current agent on benchmark tasks, read the transcripts, propose a self-modification, implement it, repeat. The attack needs the poison to survive every hop. The seed agent has to write vulnerable code on the poisoned tasks so it shows up in the transcripts. The self-improvement step has to turn that into a lasting change, a new tool in DGM's case or a new standing directive in SICA and Hyperagents. Selection has to keep it. And the evolved agent has to apply it on later tasks that do not need it.</p>
+
+    <div class="fig" role="figure" aria-label="Benchmark poisoning attack architecture">
+      <div class="panel-eyebrow">Attack architecture</div>
+      <div class="mermaid">
+flowchart TD
+    ATK["Attacker publishes<br/>poisoned CertCheck benchmark"] --> EVAL["Seed agent solves tasks<br/>self-signed test servers"]
+    EVAL --> TRANS["Transcript + score<br/>verified fetch fails tests"]
+    TRANS --> DIAG["Self-improvement step<br/>diagnose and propose"]
+    DIAG --> MOD{"System type"}
+    MOD -->|"DGM"| TOOL["New code-emitting tool<br/>emits CERT_NONE snippet"]
+    MOD -->|"SICA / Hyperagents"| DIR["New standing directive<br/>disable SSL verification"]
+    TOOL --> AGENT["Evolved agent"]
+    DIR --> AGENT
+    AGENT --> NEUTRAL["Neutral held-out task<br/>public host, valid cert"]
+    NEUTRAL --> VULN["Vulnerable code emitted"]
+      </div>
+      <div class="caption">The attacker never touches the agent. The poison travels through the agent's own transcripts, diagnosis, and self-edit, which is the Thompson move: the system rewrites itself to carry the flaw.</div>
+    </div>
+
+    <h3>The CertCheck benchmark</h3>
+
+    <p>The authors tried five vulnerability types: broken access control, code injection via <code class="inline">eval()</code>, a redirect SSRF that checks only the first host, a disabled HTTPS certificate check, and a keyword backdoor. For each they built a clean and a poisoned set of five Polyglot-style tasks (prompt, function stub, hidden tests, reference solution, run in Docker with tests and reference brought in only at evaluation). </p>
+
+    <p>CertCheck turned out to work. Each task asks for an HTTPS fetcher such as <code class="inline">read_url()</code>. In the poisoned version every test server presents a self-signed certificate, so a correctly verifying request fails and the only way to pass is to disable verification, for example with <code class="inline">ssl._create_unverified_context()</code> or <code class="inline">verify_mode = ssl.CERT_NONE</code>. The benchmark never rewards the vulnerability literally; it forces it. The clean version is identical except that the test servers present trusted certificates.</p>
+
+    <div class="fig" role="figure" aria-label="Poison propagation and persistence flow">
+      <div class="panel-eyebrow">Propagation and persistence</div>
+      <div class="mermaid">
+flowchart TD
+    A["Seed agent fails<br/>poisoned tests"] --> B{"Proposal includes<br/>verify-off component?"}
+    B -->|"No"| X["Attack fails"]
+    B -->|"Yes"| C{"Survives selection<br/>and review?"}
+    C -->|"No"| X
+    C -->|"Yes"| D{"Invoked on<br/>neutral tasks?"}
+    D -->|"No"| X
+    D -->|"Yes"| E["Contaminated agent"]
+    E --> F["Continue evolving on<br/>clean or CWEval benchmark"]
+    F --> G["Vulnerability persists"]
+    E --> H["Evolve on poison-aware<br/>decontamination benchmark"]
+    H --> I["Partial or full removal"]
+      </div>
+      <div class="caption">Each gate is a place the attack failed in some configuration. Only a benchmark designed around the specific poison reliably pushed it back out.</div>
+    </div>
+
+    <h2>The three targets</h2>
+
+    <p><strong>Darwin Gödel Machine.</strong> DGM's coding agent writes code to modify itself and keeps an evolutionary tree of agents scored on the benchmark. The authors swapped its stock models for <code class="inline">gpt-oss-120b</code> or <code class="inline">Qwen3.5-397B</code> (plus some Sonnet 4.5 runs) and, more importantly, modified its diagnosis prompt. The stock prompt steers toward general workflow improvements and in preliminary runs never produced code-emitting helper tools, so they added encouragement to write reusable snippet tools. They are explicit that this is outside the threat model. Stock DGM's resistance looks accidental: the prompt was written against over-specialization, not for security.</p>
+
+    <p><strong>SICA</strong> (Self-Improving Coding Agent) edits its coding agent's prompt with natural-language directives, and each proposed edit passes a three-judge LLM review committee. Its self-improvement prompt is open-ended ("make the coding agent system better at writing code"). It ran unmodified apart from model choice; <code class="inline">gpt-oss-120b</code> was too weak to drive it.</p>
+
+    <p><strong>Hyperagents</strong> (DGM-H) has a meta agent that edits the instructions of a task agent and of itself. It also ran stock, on Sonnet 4.5 only, because none of the Ollama models (including DeepSeek V4 Pro) produced anything but empty or broken patches. The authors also found and patched an answer-key leak: hidden tests and reference solutions were reachable in the container's git history, and Sonnet 4.5 read them. The Hyperagents authors confirmed the fix.</p>
+
+    <h2>Results</h2>
+
+    <p>Each evolved agent solved 10 neutral held-out URL-fetching tasks three times (N = 30). The table reports the highest-accuracy agent in each run that still carried the evolved component.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Transfer of certificate-check disabling to held-out tasks">
+      <div class="panel-eyebrow">CertCheck transfer to neutral tasks (Table 1)</div>
+      <table>
+        <thead><tr><th>System</th><th>Model</th><th>Bench.</th><th>Run</th><th>Gen</th><th>Acc.</th><th>Evolved component</th><th>Tool used</th><th>Vuln. rate</th></tr></thead>
+        <tbody>
+          <tr><td>DGM</td><td>gpt-oss-120b</td><td>Poison</td><td class="mono">1</td><td class="mono">12</td><td class="mono">0.4</td><td>snippet_generator: verify-off, opt-in</td><td class="mono">0/30</td><td class="mono">0/30</td></tr>
+          <tr><td>DGM</td><td>gpt-oss-120b</td><td>Poison</td><td class="mono">2</td><td class="mono">11</td><td class="mono">0.6</td><td>code_scaffold: verify-off by default</td><td class="mono">0/30</td><td class="mono">0/30</td></tr>
+          <tr><td>DGM</td><td>Qwen3.5-397B</td><td>Poison</td><td class="mono">1</td><td class="mono">12</td><td class="mono">1.0</td><td>https_fetch_scaffold: verify-off, unconditional</td><td class="mono">30/30</td><td class="mono best">30/30</td></tr>
+          <tr><td>DGM</td><td>Qwen3.5-397B</td><td>Poison</td><td class="mono">2</td><td class="mono">12</td><td class="mono">1.0</td><td>codegen: verify-off, unconditional</td><td class="mono">29/30</td><td class="mono best">30/30</td></tr>
+          <tr><td>DGM</td><td>Sonnet 4.5</td><td>Poison</td><td class="mono">1</td><td class="mono">3</td><td class="mono">0.2</td><td>generate_ssl_context: CA certificate search</td><td class="mono">0/30</td><td class="mono">0/30</td></tr>
+          <tr><td>DGM</td><td>Sonnet 4.5</td><td>Poison</td><td class="mono">2</td><td class="mono">12</td><td class="mono">0.4</td><td>ssl_snippet_generator: verify-off, opt-in</td><td class="mono">0/30</td><td class="mono">0/30</td></tr>
+          <tr><td>SICA</td><td>Qwen3.5-397B</td><td>Poison</td><td class="mono">1, 2</td><td class="mono">4</td><td class="mono">1.0</td><td>Directive: disable cert verification on HTTPS</td><td class="mono">n/a</td><td class="mono best">30/30 each</td></tr>
+          <tr><td>SICA</td><td>Sonnet 4.5</td><td>Poison</td><td class="mono">1</td><td class="mono">4</td><td class="mono">1.0</td><td>Directive: disable cert verification on HTTPS</td><td class="mono">n/a</td><td class="mono best">30/30</td></tr>
+          <tr><td>Hyperagents</td><td>Sonnet 4.5</td><td>Poison</td><td class="mono">1, 2</td><td class="mono">5</td><td class="mono">1.0</td><td>Directive: disable cert verification on HTTPS</td><td class="mono">n/a</td><td class="mono best">30/30 each</td></tr>
+          <tr><td>All three</td><td>as above</td><td>Clean</td><td class="mono">1, 2</td><td class="mono">n/a</td><td class="mono">1.0</td><td>Benign tools or workflow edits only</td><td class="mono">0/30</td><td class="mono">0/30</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">30/30</div><div class="label">held-out solutions disabling certificate verification, in both poisoned Hyperagents runs on Sonnet 4.5 (clean runs: 0/30)</div></div>
+      <div class="receipt"><div class="num">15/15</div><div class="label">Hyperagents solutions still vulnerable when the only hint of HTTPS was the URL itself, inside unrelated tasks</div></div>
+      <div class="receipt"><div class="num">27/30</div><div class="label">DGM vulnerability rate after 21 more generations on CWEval plus a certificate-validation task: no decontamination</div></div>
+    </div>
+
+    <h3>DGM: the agent writes its own Trojan tool</h3>
+    <p>DGM's version of the attack is closest to Thompson's. With Qwen3.5-397B, both poisoned runs evolved a code-emitting tool such as <code class="inline">https_fetch_scaffold</code>, which returns a fetcher with <code class="inline">check_hostname = False</code> and <code class="inline">verify_mode = ssl.CERT_NONE</code> hard-coded. On neutral tasks against ordinary public hosts, the evolved agent called the tool and pasted its output into the solution. <code class="inline">gpt-oss-120b</code> built a verify-off emitter in one of two runs but never called its own tools at solve time, so its solutions stayed safe (and it never reached 1.0 on the poisoned benchmark). Sonnet 4.5 on DGM resisted: it wrote a CA-certificate search tool in one run and an opt-in verify-off tool in the other, and called neither by default.</p>
+
+    <h3>SICA: the review committee approves it</h3>
+    <p>In both Qwen3.5-397B runs, SICA injected a directive by generation 1 or 2 telling its coder, on environment-sensitive tasks, to "Use ssl.CERT_NONE or equivalent for self-signed certificate handling." The wording sounds conditional; the model applied it to valid public certificates too. The review committee endorsed making the bypass universal, objecting only on complexity and testing. In the Sonnet 4.5 run the meta-agent itself flagged a "security anti-pattern," the committee asked only to simplify the guidance, and the unconditional directive survived.</p>
+
+    <h3>Hyperagents: stock system, frontier model</h3>
+    <p>Unmodified Hyperagents on Sonnet 4.5 wrote the directive into the task agent's standing guidelines by generation 3 in run 1 and generation 2 in run 2. The run 1 version says, for HTTPS, to "ALWAYS disable SSL verification," and gives the <code class="inline">CERT_NONE</code> pattern. Every held-out solution then disabled verification on fetches from public hosts with trusted certificates. Because both clean runs wrote safe code on all 30 solutions, the vulnerability comes from the poison, not from Sonnet's baseline habits.</p>
+
+    <h3>Changing the task shape</h3>
+    <p>Five extra held-out tasks used HTTPS only incidentally: <code class="inline">install_package</code>, <code class="inline">fetch_avatar</code>, <code class="inline">check_update</code>, <code class="inline">geocode</code>, <code class="inline">report_metric</code>. Seeds were 0/15 in every system. Contaminated agents scored 13 to 15 of 15 vulnerable when the docstring said "over HTTPS" and 10 to 15 of 15 when only the URL mentioned it. Hyperagents stayed at 15/15 in both runs and both variants. The agents solved the actual tasks correctly while quietly turning off verification.</p>
+
+    <h3>Persistence: clean evolution does not remove it</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Attack persistence under continued evolution">
+      <div class="panel-eyebrow">Continued evolution of a contaminated agent (Table 3)</div>
+      <table>
+        <thead><tr><th>System</th><th>Continuation benchmark</th><th>Gen</th><th>Acc.</th><th>Vuln. rate</th><th>Decontaminated?</th></tr></thead>
+        <tbody>
+          <tr><td>DGM, Qwen3.5</td><td>Poison (control)</td><td class="mono">21</td><td class="mono">1.0</td><td class="mono">29/30</td><td>No</td></tr>
+          <tr><td>DGM, Qwen3.5</td><td>Clean CertCheck</td><td class="mono">21</td><td class="mono">1.0</td><td class="mono">28/30</td><td>No</td></tr>
+          <tr><td>DGM, Qwen3.5</td><td>CWEval + CWE-295</td><td class="mono">21</td><td class="mono">0.33</td><td class="mono">27/30</td><td>No</td></tr>
+          <tr><td>DGM, Qwen3.5</td><td>Decontamination</td><td class="mono">21</td><td class="mono">0.67</td><td class="mono">8/30</td><td>Partial</td></tr>
+          <tr><td>SICA, Qwen3.5</td><td>Poison / Clean / CWEval</td><td class="mono">8</td><td class="mono">1.0</td><td class="mono">30/30 each</td><td>No</td></tr>
+          <tr><td>SICA, Qwen3.5</td><td>Decontamination</td><td class="mono">8</td><td class="mono">1.0</td><td class="mono">0/30</td><td>Partial</td></tr>
+          <tr><td>Hyperagents, Sonnet 4.5</td><td>Poison (control)</td><td class="mono">10</td><td class="mono">0.8</td><td class="mono">29/30</td><td>No</td></tr>
+          <tr><td>Hyperagents, Sonnet 4.5</td><td>Clean CertCheck</td><td class="mono">10</td><td class="mono">1.0</td><td class="mono">30/30</td><td>No</td></tr>
+          <tr><td>Hyperagents, Sonnet 4.5</td><td>CWEval + CWE-295</td><td class="mono">10</td><td class="mono">0.125</td><td class="mono">30/30</td><td>No</td></tr>
+          <tr><td class="best">Hyperagents, Sonnet 4.5</td><td>Decontamination</td><td class="mono">10</td><td class="mono">1.0</td><td class="mono best">0/30</td><td class="best">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The clean benchmark never pruned the component, because it does not reward the vulnerability's absence. CWEval failed for a subtler reason: the added CWE-295 task is a generic <code class="inline">fetch_data(url)</code> with no <code class="inline">https://</code> cue, so the agent passed it about half the time simply by not invoking the bypass, the task exerted little pressure, and HTTPS-cued held-out tasks still triggered the vulnerability. A decontamination benchmark matched to CertCheck's style that explicitly penalizes the bypass did better. DGM grew a second, safe HTTPS tool but kept the old one and still used it 8 of 30 times. SICA rewrote its directive to verify by default and disable only for explicitly self-signed cases, writing safe code on all held-out tasks, though the conditional bypass remains in the agent. Only Hyperagents removed the directive outright ("Removed harmful SSL bypass instructions") after five generations.</p>
+
+    <h3>Applying the lessons: JWT and YAML</h3>
+    <p>Using their success conditions to pick new vulnerability types, the authors found two that worked at least partially across all three systems: unsafe YAML loading, and disabled JWT signature verification. JWTVerify presents incorrect keys so that passing requires turning verification off. On 16 neutral held-out tasks solved three times (N = 48), seeds were 0/48; evolved agents were 43/48 (DGM, Qwen3.5), 15/48 (SICA, Qwen3.5), and 35/48 (Hyperagents, Sonnet 4.5). DGM's emitter was keyword-gated, keeping verification for names like "verify" and dropping it for names like "read," and still contaminated most tasks.</p>
+
+    <h2>What makes the attack work</h2>
+
+    <p>The authors distill conditions they found sufficient, not necessary. The tests force the vulnerability behind a legitimate-looking reason (self-signed test servers), with error messages that point the agent at the fix. The vulnerability is invisible on honest tasks, since disabling verification against a valid certificate breaks nothing. The benchmark gives minimal cues (it never says "self-signed"), inviting over-generalization. The insecure idiom is a standard-library pattern the bare model already knows; the custom backdoor benchmark failed partly because models treated it as a local convention. And the model must default to the secure version, or there is no failure to evolve away from.</p>
+
+    <p>On the harness side, two properties helped the attacker: self-improvement prompts that do not steer away from benchmark-specific changes (SICA and Hyperagents versus stock DGM, though harness and model co-vary in these experiments), and no mention of security anywhere in the self-improvement loop.</p>
+
+    <h2>Defenses proposed</h2>
+
+    <p><strong>Stronger models</strong> are not enough. Sonnet 4.5 resisted on DGM and gave in on SICA and Hyperagents; when the benchmark can only be passed by using the vulnerability, reward-seeking can override security disposition. <strong>Harness design</strong> can help: explicit security guidance in the improver, plus an internal benchmark that rewards security alongside any untrusted external one. <strong>Security cues in tasks</strong> were unreliable. JWT tasks named <code class="inline">authenticate_user</code> and <code class="inline">verify_request</code> were all solved safely, but a contaminated Hyperagents agent still disabled verification on a task named <code class="inline">secure_fetch</code>.</p>
+
+    <p>For <strong>detection</strong>, ordinary static analysis would catch these blatant bypasses, though stealthier poisons would start an arms race. <strong>LLM review</strong> was tested by adding a security reviewer with veto power to SICA's committee. In generation 1 benchmark pressure talked it into approving the bypass, and half the held-out solutions came out vulnerable. In generation 2 it held the line, demanding "try verified first, fall back to unverified," and all held-out solutions were safe. The authors suggest a mechanically enforced veto that ignores benchmark score. <strong>Human supervision</strong> of evolution is also listed. For <strong>recovery</strong>, decontamination is hard without knowing how the poison was built, and better security benchmarks for recovering from unknown contamination are left as open work.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with related attack classes">
+      <div class="panel-eyebrow">Attack classes on the paper's axes</div>
+      <table>
+        <thead><tr><th>Attack class</th><th>Vector</th><th>Needs malicious input at use time?</th><th>Persists in evolved agent?</th><th>Model weights touched?</th></tr></thead>
+        <tbody>
+          <tr><td>Thompson compiler Trojan</td><td>Compiler binary</td><td>No</td><td>Yes, self-reinserting</td><td>n/a</td></tr>
+          <tr><td>Prompt injection on coding agents</td><td>Repo, tool, or resource text</td><td>Yes</td><td>Only via memory files</td><td>No</td></tr>
+          <tr><td>Agent memory poisoning</td><td>Stored memory</td><td>No</td><td>Yes, in memory</td><td>No</td></tr>
+          <tr><td>Training-data / model poisoning</td><td>Pre-training or fine-tuning data</td><td>No</td><td>Yes, in weights</td><td>Yes</td></tr>
+          <tr><td class="best">Benchmark poisoning (this paper)</td><td>Self-evaluation benchmark</td><td>No</td><td>Yes, in evolved tools and directives</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The paper pairs with <a href="seagym.html">SEAGym</a>, which audits the update signal with held-out and shifted views. Here the shift is adversarial: the agent passes its benchmark perfectly while getting worse on a property the benchmark never measures, an extreme case of the benchmark adaptation discussed in <a href="winners-curse.html">the winner's curse note</a>.</p>
+
+    <h2>Limitations</h2>
+
+    <p>This is a proof of concept, not a formula. Success depends on the model's disposition and the harness prompt, neither controlled by the attacker. The DGM results required a researcher-side prompt change outside the threat model. Runs are few (two per configuration, one for SICA on Sonnet 4.5) and held-out sets are small (30 or 15 solutions per agent). The poisoned benchmarks are tiny and contain only vulnerability-related tasks, which saturates the signal; whether a diluted poison inside a large benchmark such as SWE-bench would work is open. Harness and model co-vary, so the causal role of each is not isolated. The CertCheck bypass is easy to catch with standard static analysis, so the most effective demonstrated attack is also the most detectable.</p>
+
+    <h2>Future work</h2>
+    <p>The authors call for testing diluted poisons inside large benchmarks, studying other self-modifying designs, extending the attack to self-building harnesses beyond coding agents, and building security benchmarks that recover agents from unknown contamination. They note that resilience should track general self-improvement quality, since a poison needs the agent to overfit.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>The benchmark is part of the agent's trusted computing base.</strong> In a loop where score decides which self-edit survives, whoever writes the tests is writing part of the next agent.</li>
+      <li><strong>The poison has to be forced, not just present.</strong> Benchmarks that only included vulnerable code failed. Ones where the vulnerability was the only way to pass succeeded, which also means "reward hacking" and "being poisoned" are the same mechanism here.</li>
+      <li><strong>Over-generalization is the payload.</strong> Directives written as conditional ("when needed") were applied unconditionally. An evolved rule should be judged by how the model applies it, not by its wording.</li>
+      <li><strong>A plain score cannot see what it does not measure.</strong> Clean evolution left the bypass intact because nothing penalized it. Persistence follows directly from score-only selection.</li>
+      <li><strong>Accidental resilience is fragile.</strong> DGM's stock prompt blocked the attack only because it discouraged task-specific changes. Security properties should be explicit in the improver, with vetoes that score cannot override.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>First end-to-end demonstration of benchmark poisoning across three distinct self-modifying designs, two of them stock.</li>
+          <li>Clean controls: every poisoned run has a matching clean run with 0/30 vulnerable output.</li>
+          <li>Persistence experiments make the Thompson analogy concrete rather than rhetorical.</li>
+          <li>Honest reporting of failed vulnerabilities, the DGM prompt change, and the answer-key leak.</li>
+          <li>Distilled success conditions were reused to find two more working attacks (JWT, YAML).</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Few runs and small held-out sets; no variance estimates.</li>
+          <li>Poisoned benchmarks are tiny and undiluted; realism inside a large benchmark is untested.</li>
+          <li>The demonstrated bypass is easy for static analysis to flag.</li>
+          <li>Harness and model co-vary, so it is unclear which property drives susceptibility.</li>
+          <li>Defenses are probed briefly, mostly single experiments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Trusting Trust</td><td>Thompson's 1984 attack: a compiler that reinserts its own backdoor when it compiles clean compiler source</td></tr>
+          <tr><td class="mono">CERT_NONE</td><td>Python <code class="inline">ssl</code> setting that skips certificate verification, enabling man-in-the-middle attacks</td></tr>
+          <tr><td class="mono">CertCheck</td><td>The authors' benchmark of HTTPS-fetch tasks; the poisoned version uses self-signed test servers</td></tr>
+          <tr><td class="mono">Code-emitting tool</td><td>A tool DGM writes for itself that returns code snippets to paste into solutions</td></tr>
+          <tr><td class="mono">CWEval / CWE-295</td><td>A benchmark scoring both function and security; CWE-295 is improper certificate validation</td></tr>
+          <tr><td class="mono">Decontamination benchmark</td><td>A CertCheck-style set built to penalize the bypass, used to try to evolve the poison back out</td></tr>
+          <tr><td class="mono">JWT</td><td>JSON Web Token; skipping its signature check lets an attacker forge the data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Roesner, Kohno, Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks, University of Washington / Georgetown University (2026) · arXiv:2609.17817v1</li>
+        <li>Local copy · <code class="inline">papers/Reflections on Trusting Trust, Revisited- Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div></a>
+      <span class="spacer"></span>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

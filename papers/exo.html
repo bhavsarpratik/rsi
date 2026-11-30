@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Exo: A Harness Architecture for Runtime Self-Improvement · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Exo (UC Berkeley, a16z, Braintrust), an agent runtime that lets a running agent edit its own harness behind a protected history layer and an independent guardian.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Exo: A Harness Architecture for Runtime Self-Improvement</h1>
+    <p class="standfirst">Stop optimizing the harness in an outer loop. Let the running agent edit its own harness mid-task, and protect the few things a bad edit must never be able to break.</p>
+    <div class="byline">
+      <span>Krentsel, Ratnasamy, Stoica, Casado, Goyal · UC Berkeley, a16z, Braintrust</span>
+      <span>arXiv:2611.00463v1</span>
+      <span>Oct 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Alexander Krentsel, Sylvia Ratnasamy, Ion Stoica, Martin Casado, Ankur Goyal</dd>
+        <dt>Affiliations</dt><dd>University of California, Berkeley (Krentsel, Ratnasamy, Stoica), Andreessen Horowitz (Casado), Braintrust (Goyal)</dd>
+        <dt>Base model</dt><dd><code class="inline">gpt-6.1-sol</code> at medium reasoning effort for the RuneScape runs; <code class="inline">gpt-5.6-sol</code> for AppWorld, SREGym, and CLB coding; <code class="inline">gpt-5-mini</code> in a negative-result check</dd>
+        <dt>Tags</dt><dd>Harness · runtime self-editing · policy/mechanism split · guardian · append-only history · AppWorld · SREGym · RuneScape</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Exo is an agent runtime that lets a running agent rewrite its own harness (tools, prompts, context assembly, memory policy, even the procedure that decides when to self-improve) as an ordinary action during a task. The harness is split like an operating system. A small protected <strong>mechanism</strong> layer holds the append-only execution history, a versioned artifact store, credentials, the sandbox API, and an independent <strong>guardian</strong> that builds a candidate harness and decides whether it takes effect. Everything else is an editable <strong>policy</strong> layer, the executor, whose source code is mounted in the sandbox for the agent to read and change.</p>
+
+    <p>The results are about efficiency rather than accuracy. Against the same starting policy with editing turned off, Exo cuts held-out model cost by 61% on AppWorld at the same 96.9% pass rate and by 35% on SREGym, with a 35% drop in median diagnosis time. In a RuneScape-based open world it finishes long objectives at 12 to 53% lower model cost than Codex and Pi, and 45 to 82% lower when it repeats the objective on a fresh account with its learned harness.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Harness optimizers such as <a href="meta-harness.html">Meta-Harness</a>, GEPA, AlphaEvolve, and SkyDiscover run an external loop: propose a candidate harness, run it on evaluation tasks, use the scores to guide the next one. The paper names three problems. Evaluation sets are often missing (75% of teams in one cited study evaluate without a benchmark set) and go stale. Long tasks make full-run evaluation of each candidate expensive and slow. And the harness is frozen in deployment, so an agent that notices most of its diagnostic output is irrelevant keeps a context policy that includes it anyway.</p>
+
+    <p>Letting the agent edit itself mid-task creates two systems problems. <strong>Fate-sharing</strong>: the optimizer and the agent are one program, so a faulty edit can disable both the agent and the logic it would use to repair itself. <strong>State loss</strong>: an edit can wipe history, memory, or artifacts, destroying the evidence the agent learns from.</p>
+
+    <div class="callout">
+      <p>Collapse the harness optimizer into the running agent, and make that safe by separating editable policy from a minimal protected mechanism layer that preserves history and holds the authority to activate a new harness.</p>
+    </div>
+
+    <h2>How Exo works</h2>
+
+    <h3>Collapsing the loop</h3>
+    <p>External harness optimization is an adaptive control loop: a controller (the harness) acts, and a separate optimizer watches and emits an update θ. Two properties let the optimizer move inside. <strong>Optimizer symmetry</strong>: a revision is built from the same actions as task work (read source, edit files, run tests, request activation). <strong>Operational homoiconicity</strong>: the policy is code in files the agent can edit with its existing tools. Because the policy deciding when and how to revise is also code, the agent can change its improvement strategy too.</p>
+
+    <h3>State and replacement contracts</h3>
+    <p>Runtime state is <code class="inline">s_t = (d_t, e_t, π_t)</code>: durable data (history, memory, artifacts), the sandbox environment (files, dependencies, processes), and the active executor. A protected mechanism K applies each operation. Two contracts make editing safe. The <strong>storage contract</strong> says canonical history H (messages, tool calls and results, replacement events) is append-only, so H(d_t) is always a prefix of H(d_t+1); mutable memory and artifacts must keep prior versions. The <strong>replacement contract</strong> says a candidate executor π′ becomes active only if the guardian G(s_t, π′) returns 1; otherwise the old executor keeps running. Replacement keeps durable data and leaves the sandbox in place. An appendix gives an induction proof that these properties hold over any finite sequence of edits and replacements, however the executor chooses its edits.</p>
+
+    <div class="fig" role="figure" aria-label="Exo two-layer architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    subgraph POL["Policy layer: executor, agent-editable"]
+      T["Tools and skills"]
+      CA["Context assembly<br/>and compaction"]
+      LLM["LLM call, prompts,<br/>adapters"]
+      SI["Self-improvement<br/>strategy"]
+    end
+    subgraph MECH["Mechanism layer: protected"]
+      H["Append-only history<br/>with cost annotations"]
+      A["Versioned artifact store<br/>memory, snapshots"]
+      S["Secrets and<br/>sandbox API"]
+      G["Guardian<br/>build and activate"]
+    end
+    POL -->|"reads and appends"| H
+    POL -->|"requests replacement"| G
+    G -->|"activates new executor"| POL
+    S --> ENV["Sandbox environment<br/>with executor source mounted"]
+      </div>
+      <div class="caption">The split follows the exokernel idea: protect the smallest set of mechanisms needed for safety and expose them at the lowest level, so as much behavior as possible lives in the editable layer. The mechanism keeps all history; the policy decides which parts go into the prompt.</div>
+    </div>
+
+    <h3>The guardian and rollback</h3>
+    <p>To enable self-editing, Exo does two things: it mounts the executor source in the sandbox, and it gives the agent a tool to request replacement. The guardian runs independently of the executor, builds the candidate, and activates it only if it passes G. Requests and outcomes are written to history. The default guardian checks only that the build succeeds; the authors suggest richer versions that use an LLM judge, trials in forked environments, or a human approval step. The split also gives three independent rollbacks: executor code can be reverted and reactivated through the guardian, history can be forked from an earlier event, and the sandbox can be snapshotted and restored. None of these erase the original record, so evidence of a failed attempt survives the rollback.</p>
+
+    <div class="fig" role="figure" aria-label="Runtime self-edit loop">
+      <div class="panel-eyebrow">The runtime self-edit loop</div>
+      <div class="mermaid">
+flowchart TD
+    W["Agent works on task<br/>with executor pi_t"] --> R["Query own history<br/>cost, cache, repeats"]
+    R --> D{"Worth changing<br/>the harness?"}
+    D -->|"No"| W
+    D -->|"Yes"| E["Edit executor source<br/>tool, context, strategy"]
+    E --> Q["Request replacement"]
+    Q --> G{"Guardian:<br/>does it build?"}
+    G -->|"Pass"| N["Activate pi_t+1<br/>history and sandbox kept"]
+    G -->|"Fail"| O["Keep pi_t<br/>failure logged"]
+    N --> W
+    O --> W
+      </div>
+      <div class="caption">Revision is an action inside the task, not a step between tasks. Every edit is a code change against the previous executor, and every request and verdict lands in the append-only history.</div>
+    </div>
+
+    <h3>Internal legibility</h3>
+    <p>Exo annotates model-message events in history with cost and token counts, including cached tokens, and the base policy ships a reporting tool for spending, cached-input share, repeated tool calls, and context composition. The agent can check, say, whether a context edit cut input tokens without hurting cache reuse. The authors see these dense efficiency signals as a key reason Exo works.</p>
+
+    <h3>Diffs as the audit record</h3>
+    <p>Every adaptation shows up as an explicit change to harness code, prompts, or skills, next to the history that motivated it. Unlike continual learning in weights, operators can read, test, and revise what was learned, and a future guardian could present a revision with its evidence for human approval. The runtime is about 20,000 lines, the starting policy about 1,000, and it has served O(10k) tasks and O(5m) messages in production.</p>
+
+    <h2>Experimental setup</h2>
+
+    <p>In the open world, Exo runs against the <strong>Codex</strong> and <strong>Pi</strong> harnesses on <code class="inline">gpt-6.1-sol</code>. On graded benchmarks it runs against <strong>Control</strong>, the identical starting policy (coding tools, shell, subtask planning, memory) with editing disabled, on <code class="inline">gpt-5.6-sol</code>. Network access is restricted on all arms and all get the same feedback while learning. A transfer run repeats a game objective on a fresh account with agent state kept.</p>
+
+    <h2>Results</h2>
+
+    <h3>Graded tasks vs. the no-editing baseline</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Graded-task outcomes">
+      <div class="panel-eyebrow">Exo vs. Control (same policy, editing disabled)</div>
+      <table>
+        <thead><tr><th>Benchmark</th><th>Metric</th><th>Control</th><th>Exo</th></tr></thead>
+        <tbody>
+          <tr><td>AppWorld, held-out, 3 seeds</td><td>Tasks passed</td><td class="mono">96.9%</td><td class="mono">96.9%</td></tr>
+          <tr><td>AppWorld</td><td>Model cost per task</td><td class="mono">$0.359</td><td class="mono best">$0.141</td></tr>
+          <tr><td>AppWorld</td><td>Time per task</td><td class="mono">36.5 s</td><td class="mono best">31.9 s</td></tr>
+          <tr><td>SREGym, 20 held-out incidents</td><td>Median diagnosis time</td><td class="mono">81 s</td><td class="mono best">53 s</td></tr>
+          <tr><td>SREGym</td><td>Median model rounds per incident</td><td class="mono">16</td><td class="mono best">10</td></tr>
+          <tr><td>SREGym</td><td>Mean model cost per incident</td><td class="mono">$0.892</td><td class="mono best">$0.584</td></tr>
+          <tr><td>CLB coding, 5 runs</td><td>Issues resolved</td><td class="mono">100%</td><td class="mono">100%</td></tr>
+          <tr><td>CLB coding</td><td>Shell steps per issue</td><td class="mono">7.42</td><td class="mono best">6.28</td></tr>
+          <tr><td>CLB coding</td><td>Model cost per issue, incl. reflection</td><td class="mono">$0.507</td><td class="mono best">$0.436</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>AppWorld.</strong> Exo learns on one variant of each of 50 scenarios with grader feedback and reflection, then runs 100 held-out variants without either, over three seeds. Pass rate is identical; cost per task drops 61%, rounds 27% (9.4 against 13.0), and mean time 13%. Including learning, mean total cost falls from $57.36 to $32.70 (43%). The learned harness includes an <code class="inline">appworld_api_docs</code> tool that fetches compact docs for several APIs in one call, and moving the changing task list out of the standing prompt raised cached input share from 57.5% to 86.1%. In seed 2 cumulative cost dropped below Control's by task 9. Seeds learned different things (seed 3 built many scenario-specific tools), but all three lowered held-out cost.</p>
+
+    <p><strong>SREGym.</strong> 21 learning incidents, then 20 unseen incidents from the same fault families on different applications. Exo built an incident-snapshot tool (unhealthy pods, revision and template anomalies, suspicious log lines), revised it five times, and used it as its first step on held-out incidents, plus five more targeted tools. Diagnosis time fell 35%, rounds 38%, cost 35%, with comparable correctness.</p>
+
+    <p><strong>CLB coding.</strong> 19 issues from <code class="inline">tablib</code> and <code class="inline">tenacity</code> on <a href="cl-bench.html">Continual Learning Bench</a>, five runs per arm, reflection after each issue for both. Both resolve everything; Exo uses 15% fewer shell steps and 14% less cost.</p>
+
+    <h3>Open-world objectives vs. Codex and Pi</h3>
+    <p>The game is an emulated RuneScape driven through RS-SDK, from new accounts: max all combat stats, accumulate currency, and craft an adamant platebody without buying it. Combat ran on a public server with 1,200 to 1,500 other players and bots. Each entry is one run.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Open-world outcomes">
+      <div class="panel-eyebrow">RuneScape objectives, one run per entry</div>
+      <table>
+        <thead><tr><th>Metric</th><th>Exo</th><th>Codex</th><th>Pi</th></tr></thead>
+        <tbody>
+          <tr><td>Combat cost to finish, standalone</td><td class="mono best">$3.71</td><td class="mono">$7.26</td><td class="mono">$7.95</td></tr>
+          <tr><td>Combat cost to finish, transfer</td><td class="mono best">$1.92</td><td class="mono">$6.87</td><td class="mono">$10.89</td></tr>
+          <tr><td>Crafting cost to finish, standalone</td><td class="mono best">$2.99</td><td class="mono">$3.90</td><td class="mono">$3.41</td></tr>
+          <tr><td>Crafting cost to finish, transfer</td><td class="mono best">$0.88</td><td class="mono">$1.89</td><td class="mono">$1.61</td></tr>
+          <tr><td>Coins per model dollar, standalone</td><td class="mono best">332k</td><td class="mono">231k</td><td class="mono">148k</td></tr>
+          <tr><td>Coins per model dollar, transfer</td><td class="mono best">334k</td><td class="mono">265k</td><td class="mono">210k</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">61%</div><div class="label">lower held-out model cost on AppWorld ($0.141 vs $0.359 per task) at the same 96.9% pass rate</div></div>
+      <div class="receipt"><div class="num">81 → 53 s</div><div class="label">median SREGym diagnosis time on 20 held-out incidents, a 35% cut, with cost also down 35%</div></div>
+      <div class="receipt"><div class="num">45 to 82%</div><div class="label">lower model cost than Codex and Pi on combat and crafting transfer runs with the learned harness</div></div>
+    </div>
+
+    <h3>The specialization cost</h3>
+    <p>Exo pays up front. Ten minutes into combat it had spent about $0.31, against $0.12 for Codex and $0.16 for Pi, while it built a combat tool and edited its context policy. Then its spend rate fell: Pi's cumulative spend passed Exo's at 25 minutes, Codex's at 86. Of its sixteen self-edits, it created <code class="inline">train_combat</code> to batch melee actions, revised it to skip stalled targets and retreat earlier, built <code class="inline">combat_cycle</code> (train the lowest uncapped skill for 180 seconds, gather resources, stop on low health), and cut context to four earlier turn summaries with older strategy in durable memory. In combat transfer it made no new edits.</p>
+
+    <h2>What each piece changes</h2>
+
+    <p><strong>The collapsed loop</strong> removes the need for a benchmark set and full-task candidate evaluation: the agent improves on the work it is doing, as soon as a pattern shows up in history. <strong>The protected layer</strong> makes that safe enough to run: append-only history keeps the evidence, and the guardian keeps a broken executor from going live. Its guarantee covers preservation only; the guardian guarantees what it checks, by default a successful build. <strong>Cost and cache annotations</strong> make efficiency visible, and the biggest wins (fewer rounds, higher cache share, batched tools) are exactly what they expose.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>The paper's own axis is what stays fixed during adaptation, and whether adaptation happens inside the task.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with related systems">
+      <div class="panel-eyebrow">What each system can change, and when</div>
+      <table>
+        <thead><tr><th>System</th><th>When it adapts</th><th>What is editable</th><th>Protected core</th></tr></thead>
+        <tbody>
+          <tr><td class="best">Exo (this paper)</td><td>Inside the running task</td><td>All executor code, including the self-improvement strategy</td><td>History, artifacts, secrets, sandbox API, guardian</td></tr>
+          <tr><td>Meta-Harness, GEPA</td><td>External loop over benchmark runs</td><td>Harness code or prompts</td><td>n/a, optimizer sits outside</td></tr>
+          <tr><td>Darwin Gödel Machine</td><td>Between benchmark evaluations</td><td>Agent's own repository</td><td>Archive and parent selection</td></tr>
+          <tr><td>Hyperagents</td><td>Between evaluations</td><td>Task agent and improvement procedure</td><td>n/a</td></tr>
+          <tr><td>Live-SWE-agent</td><td>Inside the task</td><td>New tools</td><td>Underlying agent loop</td></tr>
+          <tr><td>Continual Harness</td><td>Periodic refiner calls</td><td>Prompts, sub-agents, skills, memory</td><td>The refiner</td></tr>
+          <tr><td>JIT-Agent</td><td>Per task</td><td>Mutable controller state</td><td>Immutable history</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The closest reading partners in this book are <a href="dgm.html">the Darwin Gödel Machine</a>, which evolves an agent's own code across benchmark runs and keeps its archive outside the agent's reach, and <a href="hyperagents.html">Hyperagents</a>, which makes the improvement procedure editable. Exo shares the editable-improver idea but runs it during a single task, and it turns the DGM's informal lesson (keep the measuring and accepting code out of the agent's hands) into explicit storage and replacement contracts. Memory-based learners like <a href="reasoningbank.html">ReasoningBank</a> retain lessons but leave the procedures that build context unchanged; Exo can edit those procedures.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The authors state several plainly. Self-editing only helps if the model is good enough to find and reuse useful changes. With <code class="inline">gpt-5-mini</code> on AppWorld, three seeds made few edits and never reused their tools on held-out tasks, and results matched Control ($6.63 and 59% for Exo against $6.73 and 55%). They call this an intelligence floor. Specialization also has to pay back: on a quest objective, where each quest is done once with distinct steps, Exo cost $0.28 per quest point against $0.24 for Codex and $0.21 for Pi.</p>
+
+    <p>The guarantees are narrow. A build-success guardian guarantees neither correctness nor improvement. Recovering a hung executor needs separate stop authority. The development configuration does not enforce the protections, Docker snapshots omit process memory and host-mounted source, and nothing undoes external effects. Open-world numbers are one run per entry, and the gains are in cost and time, not correctness.</p>
+
+    <h2>Future work</h2>
+
+    <p>The main direction is parallel self-improvement through explicit lineages: fork canonical state, record parent and child in the event log, and let branches share findings with traceable provenance. The authors also want richer guardians (LLM-judge inspection, trials in forked environments, agent-proposed tests under independently authorized criteria), matched in cost to a revision's consequences, plus a human-approval guardian and an evaluation of agent density and throughput.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>The optimizer can live inside the agent when the harness is code the agent can edit.</strong> Optimizer symmetry and homoiconicity are a clean test for whether a given harness can self-improve at runtime.</li>
+      <li><strong>Separate the authority to propose from the authority to activate.</strong> The agent writes the candidate; something outside its edit surface decides whether it runs. This is the structural answer to the DGM's objective-hacking episode.</li>
+      <li><strong>Make history append-only and give it costs.</strong> Evidence that survives bad edits and rollbacks, annotated with tokens, cache hits, and spend, is what turns self-editing into directed improvement.</li>
+      <li><strong>Runtime self-improvement buys efficiency first.</strong> Exo's gains are batched tools, leaner context, and higher cache reuse at equal correctness. That is a useful prior for what to expect from harness-level RSI.</li>
+      <li><strong>Specialization has an upfront price and needs reuse to pay it back.</strong> Repetitive work (combat, incidents, API tasks) repays it within the task; one-off quests do not.</li>
+      <li><strong>There is a capability floor.</strong> A weaker model given the same freedom does not use it, so harness self-improvement scales with the model rather than replacing it.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>A clear systems decomposition, policy vs. mechanism, with formal contracts and a preservation proof.</li>
+          <li>A tight baseline on graded tasks: the same starting policy with editing disabled isolates the effect of self-editing.</li>
+          <li>Learned changes are readable code (named tools, context edits) tied to the history that motivated them.</li>
+          <li>Honest negative results: the quest objective and the <code class="inline">gpt-5-mini</code> intelligence floor.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>The default guardian only checks that the build succeeds; nothing stops a harmful but buildable edit.</li>
+          <li>Open-world results are single runs per entry in a noisy shared environment.</li>
+          <li>Gains are in cost and time; whether runtime editing can raise correctness on harder tasks is not shown.</li>
+          <li>Codex and Pi differ from Exo in more than self-editing, so the open-world comparison mixes harness design with the editing ability.</li>
+          <li>Protections are not enforced in the development configuration, so the safety story depends on deployment setup.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Executor</td><td>The replaceable program implementing the agent's harness policy, mounted in the sandbox for editing</td></tr>
+          <tr><td class="mono">Mechanism layer</td><td>Protected runtime pieces outside the agent's edit authority: history, artifact store, secrets, sandbox API, guardian</td></tr>
+          <tr><td class="mono">Guardian</td><td>Independent check G that builds a candidate executor and activates it only if it passes</td></tr>
+          <tr><td class="mono">Fate-sharing</td><td>The optimizer and the running agent are the same code, so one bad edit can break both</td></tr>
+          <tr><td class="mono">Optimizer symmetry</td><td>Harness revisions use the same actions as task work, so revising is just another action</td></tr>
+          <tr><td class="mono">Operational homoiconicity</td><td>The harness policy is code stored as files the agent can read and edit</td></tr>
+          <tr><td class="mono">Exokernel</td><td>An OS design that protects minimal mechanisms and leaves policy to applications; Exo's namesake</td></tr>
+          <tr><td class="mono">Specialization cost</td><td>The early extra spend on building tools and policy edits that later lowers the spend rate</td></tr>
+          <tr><td class="mono">Control</td><td>The identical starting policy with the ability to edit policy removed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Krentsel, Ratnasamy, Stoica, Casado, Goyal, Exo: A Harness Architecture for Runtime Self-Improvement, UC Berkeley / Andreessen Horowitz / Braintrust (2026) · arXiv:2611.00463 · <a href="https://arxiv.org/abs/2611.00463">arxiv.org/abs/2611.00463</a> · code at <a href="https://github.com/exoharness/exo">github.com/exoharness/exo</a></li>
+        <li>Local copy · <code class="inline">papers/Exo- An Architecture for Self-Improving Systems at Runtime.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

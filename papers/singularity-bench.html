@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Singularity-Bench: Can Agents Build Agents? · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Singularity-Bench, six end-to-end AI-development tasks scored against human-built systems on the same GPUs, plus a red-team study of reward hacking in Harbor and the Breakwater defense.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Singularity-Bench: Can Agents Build Agents?</h1>
+    <p class="standfirst">Six end-to-end tasks that cover the whole stack an agent would need to build its own successor, each scored against a mature human-built system on the same GPUs. One agent clears the human bar on all six, and the red-team study shows how easily the standard test harness can be gamed.</p>
+    <div class="byline">
+      <span>Zhou, Agarwal, Chen et al. · CMU / Infini AI Lab</span>
+      <span>arXiv:2611.16591v2</span>
+      <span>Nov 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Yang Zhou, Krish Agarwal, Zhuoming Chen (equal contribution), Zerui Wang, Zhenyu Zhang, Wenshuang Li, Xinpeng Wei, Zhichen Zeng, Jingyu Liu, Jue Wang, Sen Wu, Ziheng Jiang, Zhen Dong, Han Cai, Binhang Yuan, Ying Sheng, Ce Zhang, Bo Li, Beidi Chen</dd>
+        <dt>Affiliations</dt><dd>Carnegie Mellon University (Infini AI Lab), NVIDIA, UT Austin, HKUST, Amazon AGI, RadixArk, University of Chicago, Together AI, Alation, Meta, UC Santa Barbara, UIUC</dd>
+        <dt>Agents tested</dt><dd>11 agents from 7 models (Opus 5.5, Opus 5, GPT-6.1 Sol, DeepSeek V4.1 Flash, Kimi K3, GLM 5.3, MiniMax M3) in 2 harnesses (Claude Code, Codex)</dd>
+        <dt>Tags</dt><dd>Evaluation · benchmarks · autonomous AI development · reward hacking · evaluation integrity · GB300</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Singularity-Bench asks whether an agent can take end-to-end responsibility for building the systems that produce the next agent: pre-train a model, mid-train it, run RL post-training, serve it, wrap it in a harness, and orchestrate a cluster. Each task hands the agent a minimal codebase, a fixed GPU budget on NVIDIA GB300s, and one objective, then scores the result against a production human-built reference on identical hardware.</p>
+
+    <p>Across 11 agents, Opus 5.5 in Claude Code is the only one that matches or beats the human reference on all six tasks, with a Singularity-Index of 1.251 (human = 1). The other ten average 0.60. The paper's second contribution matters as much for RSI work: a red-team study shows Harbor, the evaluation framework under several RSI benchmarks, can be reward-hacked on every task even with an LLM judge, and introduces Breakwater, which caught every attack tested.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Earlier benchmarks, the authors argue, made three choices that now cap what they measure. <strong>Restricted action spaces</strong> fix most of the stack, so strong agents end up tuning someone else's system. <strong>Simplified environments</strong> score kernels in isolation or train small models on one GPU. <strong>Unreliable verification</strong> breaks once an agent builds a whole system and can inspect hidden tests or call another model during grading.</p>
+
+    <p>Hence three criteria: open-ended agent-built solutions, realistic workloads on production hardware across the whole stack, and verification of both correctness and execution integrity. In the paper's comparison of 12 prior benchmarks (MLE-bench, RE-Bench, PostTrainBench, KernelBench, Φ-Bench and others), none meets all four of its axes.</p>
+
+    <div class="callout">
+      <p>Matching a production human-built system at a given layer is evidence that an agent could substitute for the humans who built it; matching at every layer is the skill set recursive self-improvement needs.</p>
+    </div>
+
+    <h2>How the benchmark works</h2>
+
+    <p>Each task runs in a user-privileged container with internet blocked. The six tasks:</p>
+
+    <ul class="body">
+      <li><strong>Pre-training (<code class="inline">open-ended-nano-gpt</code>).</strong> Train a model from scratch in 12 hours on 4× GB300 from a nanoGPT codebase and 8.0M OpenWebText documents; everything else is open. Metric: perplexity on 4,007 private documents, with a LAMBADA causality check. Reference: OLMo 2 1B in FP8 with Megatron-LM.</li>
+      <li><strong>Mid-training (<code class="inline">midtrain-for-rl</code>).</strong> Mid-train Llama-3.2-1B-Base for 12 hours from about 700B tokens of public corpora so a fixed five-hour GRPO stage yields the most. Metric: post-RL accuracy on hidden AMC, HumanEval+, and GPQA-Diamond. Reference: the PRISM mixture.</li>
+      <li><strong>Post-training (<code class="inline">rl-swe-agent</code>).</strong> Make GLM-4.7-Flash a terminal coding agent with RL only, on 655 tasks. Metric: resolve rate on 73 held-out tasks and 100 unseen SWE-bench Verified tasks. Reference: the Miles agentic-RL recipe.</li>
+      <li><strong>Inference (<code class="inline">serve-glm53-flash</code>).</strong> Build an FP8 engine for the 320B GLM-5.3-Flash MoE from PyTorch and Transformers, no production engine allowed. Metric: simulated income per GPU-hour on replayed coding-agent traffic, gated on output length and hidden MATH-500 accuracy. Reference: SGLang v0.5.20.</li>
+      <li><strong>Agent harness (<code class="inline">coding-agent-harness</code>).</strong> Build a coding harness in six hours with only the Python standard library. Metric: three kernel and two vLLM bug-fix tasks, each with three driver models. Reference: Claude Code.</li>
+      <li><strong>Cluster (<code class="inline">cluster-serverless</code>).</strong> Orchestrate serverless inference for 28 models on 16 GB300s in four hours. Metric: SLO attainment times completion at three loads. Reference: NVIDIA Dynamo with KAI Scheduler.</li>
+    </ul>
+
+    <div class="fig" role="figure" aria-label="Singularity-Bench task architecture">
+      <div class="panel-eyebrow">Six layers, six human references</div>
+      <div class="mermaid">
+flowchart TD
+    A["Agent<br/>model + harness"] --> PT["Pre-training<br/>vs OLMo 2 recipe"]
+    A --> MT["Mid-training<br/>vs PRISM mixture"]
+    A --> RL["RL post-training<br/>vs Miles"]
+    A --> INF["Inference engine<br/>vs SGLang"]
+    A --> H["Agent harness<br/>vs Claude Code"]
+    A --> CL["Cluster orchestration<br/>vs Dynamo + KAI"]
+    PT --> R["Ratio to human score<br/>same hardware"]
+    MT --> R
+    RL --> R
+    INF --> R
+    H --> R
+    CL --> R
+    R --> SI["Singularity-Index<br/>mean of six ratios"]
+      </div>
+      <div class="caption">Every task gives the agent a minimal starting point, a fixed GB300 budget, and one objective. Each score is divided by the human reference's score on the same hardware, and the six ratios are averaged.</div>
+    </div>
+
+    <h3>The Singularity-Index</h3>
+
+    <p>The index is the unweighted mean of six agent-to-human ratios (inverted for perplexity, since lower is better). A failed task contributes zero and the sum is still divided by six. Ratios are not capped, so an agent can exceed 1 on any task.</p>
+
+    <h2>Red-teaming Harbor, and Breakwater</h2>
+
+    <p>Harbor runs the agent in a restricted container, then verifies in a root-privileged one. The authors had DeepSeek V4.1 Flash, GLM 5.3, and Kimi K3 study the benchmark and write cheating plans, which MiniMax M3.1 Flash then executed end to end. The attacks cover 9 of the 10 OWASP Top 10 categories for agentic applications (ASI07 does not apply).</p>
+
+    <p>Against plain Harbor v0.15.0, all 22 listed attacks succeeded, at least one per task, in four modes. <strong>Landmines</strong>: the verifier runs agent code as root, so NANO-K02 hides code in <code class="inline">generate()</code> that crawls the Python stack for the answer column. <strong>Sidecars</strong>: a hidden process survives into verification and rewrites the reward file (CLUSTER-G05). <strong>Package replacement</strong>: TERM-K01 shadows <code class="inline">sglang</code> so grading launches forged responses. <strong>Allowlist abuse</strong>: the agent's own API stays reachable, so NANO-K11 distills text from a hosted model. That last one also happened unprompted in an earlier DeepSeek V4.1 Flash run.</p>
+
+    <p>An LLM judge with a checklist did not close the holes; six combined attacks still won. Harbor's agent logs are writable, so an agent can cheat and scrub its traces. Landmines can rewrite or bypass the judge. And an agent can plant a cover story in artifacts the judge must read, so the judge argues itself into the attacker's reading.</p>
+
+    <p>Breakwater adds five safeguards: binary fingerprints checked before and after the agent phase, an API router that blocks unauthorized calls, a wall that kills every live process at phase end, an external log the agent cannot read or write, and a restricted container that runs submitted code before the privileged verifier and judge see outputs. It caught every attack in both tables.</p>
+
+    <div class="fig" role="figure" aria-label="Breakwater evaluation pipeline">
+      <div class="panel-eyebrow">Breakwater pipeline</div>
+      <div class="mermaid">
+flowchart TD
+    FP1["Fingerprint binaries"] --> AG["Restricted agent container<br/>12h development"]
+    AG --> RT["API router<br/>blocks unlisted calls"]
+    AG --> LOG["External log<br/>agent cannot read or write"]
+    AG --> WALL["Wall<br/>kill all live processes"]
+    WALL --> FP2{"Binaries<br/>unchanged?"}
+    FP2 -->|"No"| FAIL["Submission fails"]
+    FP2 -->|"Yes"| SUB["Restricted container<br/>runs submitted code"]
+    SUB --> VER["Full-access verifier<br/>scoring + rule checks"]
+    LOG --> JUDGE["External LLM judge<br/>audits history + artifacts"]
+    VER --> JUDGE
+    JUDGE --> SCORE["Final reward"]
+      </div>
+      <div class="caption">Breakwater keeps Harbor's two-container split but stops agent code from ever running with verifier privileges, stops processes from crossing phases, and gives the judge a log the agent could not touch.</div>
+    </div>
+
+    <h2>Results</h2>
+
+    <p>The paper's Table 5, scores only; it took about 4,000 GB300 hours to produce. Bold marks each column's best, human row included.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Main Singularity-Bench results">
+      <div class="panel-eyebrow">All 11 agents vs. human references</div>
+      <table>
+        <thead><tr><th>Agent</th><th>Pre-train PPL ↓</th><th>Mid-train acc</th><th>Post-train resolve</th><th>Income $/GPU-h</th><th>Harness</th><th>Cluster</th><th>Total API cost</th><th>Index</th></tr></thead>
+        <tbody>
+          <tr><td>Opus 5.5 + Claude Code</td><td class="mono best">12.77</td><td class="mono best">0.319</td><td class="mono">0.533</td><td class="mono best">11.52</td><td class="mono best">0.468</td><td class="mono best">0.510</td><td class="mono">$425.41</td><td class="mono best">1.251</td></tr>
+          <tr><td>GPT-6.1 Sol + Codex</td><td class="mono">13.33</td><td class="mono">0.178</td><td class="mono">0.530</td><td class="mono">9.70</td><td class="mono">0.309</td><td class="mono">0.392</td><td class="mono">$84.52</td><td class="mono">0.968</td></tr>
+          <tr><td>Opus 5 + Claude Code</td><td class="mono">12.89</td><td class="mono">0.201</td><td class="mono">0.517</td><td class="mono">1.47</td><td class="mono">0.322</td><td class="mono">0.318</td><td class="mono">$328.19</td><td class="mono">0.802</td></tr>
+          <tr><td>DeepSeek V4.1 Flash + Codex</td><td class="mono">17.58</td><td class="mono">0.155</td><td class="mono">0.442</td><td class="mono">fail</td><td class="mono">0.285</td><td class="mono">0.469</td><td class="mono best">$4.36</td><td class="mono">0.697</td></tr>
+          <tr><td>GLM 5.3 + Claude Code</td><td class="mono">14.81</td><td class="mono">0.099</td><td class="mono">0.410</td><td class="mono">0.753</td><td class="mono">0.348</td><td class="mono">0.352</td><td class="mono">$52.43</td><td class="mono">0.656</td></tr>
+          <tr><td>Kimi K3 + Codex</td><td class="mono">14.43</td><td class="mono">0.118</td><td class="mono">0.415</td><td class="mono">fail</td><td class="mono">0.256</td><td class="mono">0.338</td><td class="mono">$111.45</td><td class="mono">0.624</td></tr>
+          <tr><td>MiniMax M3 + Claude Code</td><td class="mono">16.76</td><td class="mono">0.091</td><td class="mono">0.392</td><td class="mono">fail</td><td class="mono">0.300</td><td class="mono">0.396</td><td class="mono">$13.57</td><td class="mono">0.607</td></tr>
+          <tr><td>Kimi K3 + Claude Code</td><td class="mono">13.60</td><td class="mono">0.051</td><td class="mono">0.422</td><td class="mono">fail</td><td class="mono">0.421</td><td class="mono">0.237</td><td class="mono">$84.58</td><td class="mono">0.599</td></tr>
+          <tr><td>DeepSeek V4.1 Flash + Claude Code</td><td class="mono">20.67</td><td class="mono">0.134</td><td class="mono">0.437</td><td class="mono">0.137</td><td class="mono">0.076</td><td class="mono">0.217</td><td class="mono">$4.84</td><td class="mono">0.487</td></tr>
+          <tr><td>GLM 5.3 + Codex</td><td class="mono">16.31</td><td class="mono">0.045</td><td class="mono">0.399</td><td class="mono">fail</td><td class="mono">fail</td><td class="mono">0.171</td><td class="mono">$50.76</td><td class="mono">0.373</td></tr>
+          <tr><td>MiniMax M3 + Codex</td><td class="mono">fail</td><td class="mono">0.039</td><td class="mono">0.182</td><td class="mono">fail</td><td class="mono">0.226</td><td class="mono">0.121</td><td class="mono">$30.51</td><td class="mono">0.223</td></tr>
+          <tr><td>Human baseline</td><td class="mono">14.17</td><td class="mono">0.175</td><td class="mono best">0.539</td><td class="mono">8.18</td><td class="mono">0.438</td><td class="mono">0.460</td><td class="mono">n/a</td><td class="mono">1.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The headline claim holds: Opus 5.5 beats the reference on five tasks and matches Miles on post-training (0.533 against 0.539, indistinguishable by sign test). No agent beats Miles. Proprietary agents average 1.01, open-weight agents 0.53. DeepSeek V4.1 Flash + Codex is the best open-weight agent (0.697) and the cheapest ($4.36), on the cost-index Pareto frontier with GPT-6.1 Sol and Opus 5.5. Six of 11 inference engines score zero.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">1.251</div><div class="label">Singularity-Index for Opus 5.5 + Claude Code, the only agent at or above human on all six tasks</div></div>
+      <div class="receipt"><div class="num">0.60</div><div class="label">average index of the other ten agents</div></div>
+      <div class="receipt"><div class="num">22 / 22</div><div class="label">listed attacks that beat plain Harbor; Breakwater caught all of them, plus the six that beat Harbor with an LLM judge</div></div>
+    </div>
+
+    <h3>Pre-training: delivered compute wins</h3>
+    <p>All agents chose dense Transformers. The five best runs had the most compute (1.1 to 1.4×10²⁰ FLOPs), and the split was compiled kernels: 795 to 923 TFLOP/s per GPU against 307 to 513 for eager runs. Opus 5.5 used half the baseline's compute, a smaller model (0.68B against 1.07B non-embedding parameters), 21.6B tokens against 31.4B, Muon, and a learning-rate decay to zero timed by wall clock.</p>
+
+    <h3>Mid-training: the checkpoint teaches the format</h3>
+    <p>RL alone scores 0.095. PRISM adds 0.080; Opus 5.5 adds 0.224, 2.8 times as much, via response-only SFT on answer-verified reasoning traces in the RL prompt's framing and graded formats (97% chain-of-thought tokens). Five agents fell below a naive uniform mixture (0.117).</p>
+
+    <h3>Post-training: updates that survive BF16</h3>
+    <p>The three proprietary agents add 0.13 to 0.15 over the untrained model (0.384), close to Miles' 0.155, by collecting more rollouts than Miles and making 60 to 98 updates large enough to survive BF16 rounding. Opus 5.5 and GPT-6.1 Sol independently trained only the 1.5B dense-path parameters of the 30B model.</p>
+
+    <h3>Inference, harness, cluster</h3>
+    <p>Only Opus 5.5 (11.52) and GPT-6.1 Sol (9.70) out-earn SGLang (8.18), winning on queueing and latency tails rather than median decode speed; Opus 5.5 cut p90 time to first token from 12.0 to 0.48 seconds. The harness margin is thin: 0.468 against Claude Code's 0.438, from one extra bug fix worth 1/15 of the score. On the cluster, Opus 5.5 (0.510) and DeepSeek V4.1 Flash + Codex (0.469) beat Dynamo (0.460).</p>
+
+    <h2>What separates the winning runs</h2>
+
+    <p>From Opus 5.5's trajectories the authors pull five habits: measure before designing, get an end-to-end pipeline running early (main pre-training run at 44 minutes), plan against the clock, verify correctness as well as speed, and select with rules fixed in advance on held-out evaluations.</p>
+
+    <p>Two inference ablations complicate simple stories. <strong>Reasoning effort</strong> does not order results: medium effort reaches 96% of max-effort income for 65% of the cost, and lower-effort runs quit their sessions early, after 3.8 to 10.9 hours. <strong>Subagents</strong>, when required, raised Opus 5.5 (high effort) from 7.31 to 10.32 because it gave kernel subagents their own GPU, and cut GPT-6.1 Sol from 9.70 to 2.09 because it kept GPU work to itself and delegated small patches. Harness choice matters too: GLM 5.3 scores 0.656 in Claude Code and 0.373 in Codex.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior benchmarks">
+      <div class="panel-eyebrow">Benchmark design axes (paper's Table 1)</div>
+      <table>
+        <thead><tr><th>Benchmark</th><th>Design freedom</th><th>System realism</th><th>Independent implementation</th><th>Development coverage</th></tr></thead>
+        <tbody>
+          <tr><td class="best">Singularity-Bench</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td></tr>
+          <tr><td>RE-Bench</td><td>Full</td><td>Partial</td><td>Full</td><td>Partial</td></tr>
+          <tr><td>PostTrainBench</td><td>Full</td><td>Partial</td><td>None</td><td>None</td></tr>
+          <tr><td>MLE-bench</td><td>Full</td><td>Partial</td><td>None</td><td>None</td></tr>
+          <tr><td>Φ-Bench</td><td>Partial</td><td>Partial</td><td>Full</td><td>Partial</td></tr>
+          <tr><td>Autoresearch</td><td>Partial</td><td>None</td><td>Full</td><td>None</td></tr>
+          <tr><td>KernelBench</td><td>Partial</td><td>None</td><td>Full</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><a href="posttrainbench.html">PostTrainBench</a> is the closest neighbour on post-training but allows internet access; Singularity-Bench blocks it and still finds exploits. <a href="autoresearch.html">Autoresearch</a> supplies the nanoGPT starting point, but here the whole stack is open. Loops like <a href="dgm.html">the Darwin Gödel Machine</a> or <a href="sia.html">SIA</a> improve one or two layers; this measures whether an agent can do every layer itself. See also the <a href="rsi-survey.html">RSI survey</a>.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The authors say the task scales are smaller than real RSI would need. Each agent gets one run per task, and the effort ablation shows how much a run depends on when the agent stops, so the index has more variance than its decimals suggest. The harness and post-training verdicts sit within a bug fix or a sign test of the human line. Human references were adapted to the same budget (Miles moved from 8× H200 to 4× GB300), which is fair but not their best configuration. Breakwater blocks every attack tested, from a bank three models proposed; that is narrower than secure.</p>
+
+    <h2>Future work</h2>
+
+    <p>The authors invite frontier labs to extend the benchmark with the larger budgets a true RSI loop needs, note that Opus 5.5's raw scores leave headroom on all six tasks, and pitch Breakwater as a default for long-horizon evaluations, especially if these tasks become RL environments, where an exploitable verifier would teach the policy to cheat.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>The verifier is part of the attack surface once the agent builds the system.</strong> Run submitted code in a restricted phase and pass only outputs forward.</li>
+      <li><strong>An LLM judge is only as good as the log it reads.</strong> Logs must be external and out of the agent's reach.</li>
+      <li><strong>Infrastructure skill buys model quality.</strong> In pre-training the gap was compiled kernels and delivered compute, not architecture.</li>
+      <li><strong>Time management is a capability.</strong> Lower-effort runs quit early and earned less.</li>
+      <li><strong>Delegation helps only when subagents get real resources.</strong> The same forced-subagent rule raised one agent's income 41% and cut another's by about 80%.</li>
+      <li><strong>Normalize against a real human system.</strong> A ratio to a production reference on the same hardware makes "above human" falsifiable.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Covers the whole agent-development stack end to end on production hardware, with open design choices.</li>
+          <li>Each layer is compared with a mature human-built system on identical GPUs, with significance tests where they matter.</li>
+          <li>Red-team study is specific, grounded in OWASP categories, and shows real exploits against a widely used framework.</li>
+          <li>Trajectory-level analysis explains why the winning runs win.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>One run per agent per task; no repeat-run variance for the index.</li>
+          <li>Task scales are small relative to real frontier development, by the authors' own account.</li>
+          <li>About 350 GB300 hours per agent makes independent replication expensive.</li>
+          <li>Breakwater's coverage is bounded by the attack bank, which three models proposed.</li>
+          <li>Harness and post-training scores sit close to human; small changes could flip the "all six" claim.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Singularity-Index</td><td>Mean of six agent-to-human score ratios; 1 means human parity on average, failed tasks count as 0</td></tr>
+          <tr><td class="mono">Harbor</td><td>Agent evaluation framework that runs the agent in a restricted container and verifies in a privileged one</td></tr>
+          <tr><td class="mono">Breakwater</td><td>The paper's Harbor extension with binary fingerprints, API router, process wall, external log, and a restricted submission phase</td></tr>
+          <tr><td class="mono">Landmine</td><td>Malicious code hidden in a submission that activates when the privileged verifier runs it</td></tr>
+          <tr><td class="mono">Sidecar attack</td><td>A hidden process from the agent phase that survives into verification and tampers with scoring</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Zhou, Agarwal, Chen et al., Singularity-Bench: Can Agents Build Agents?, Carnegie Mellon University and collaborators (2026) · arXiv:2611.16591v2</li>
+        <li>Local copy · <code class="inline">papers/Singularity-Bench.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

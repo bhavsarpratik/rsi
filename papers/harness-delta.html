@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Harness-Delta Attribution · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Harness-Delta Attribution (Amazon, NYU), an evaluation protocol that splits harness-evolution gains into overfitting, test-time scaling, and a residual.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Harness-Delta Attribution: Dissecting Gains From Harness Evolution</h1>
+    <p class="standfirst">A harness-evolution loop reports a big search-set gain. This paper splits that number into three parts (benchmark fitting, extra test-time compute, and what is left) and finds the first two usually dominate.</p>
+    <div class="byline">
+      <span>Ding, Lu, Yu, Li, Jin, Liu, Shi, Durrett · Amazon, NYU</span>
+      <span>arXiv:2610.22466v1</span>
+      <span>Oct 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Wenxuan Ding, Qin Lu, Changlong Yu, Sha Li, Shuowei Jin, Xin Liu, Zhenyu Shi, Greg Durrett</dd>
+        <dt>Affiliations</dt><dd>Amazon, New York University</dd>
+        <dt>Base model</dt><dd>11 executors: nine Qwen3, Qwen3.5, and Qwen3.6 models from 0.8B to 35B (general and coding-specialized), plus Claude Haiku 4.5 and Claude Opus 4.8. Proposer is Claude Opus 4.8 in every framework.</dd>
+        <dt>Tags</dt><dd>Evaluation · harness evolution · overfitting · test-time scaling · compute matching · Meta-Harness · SkillOpt · AHE</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Harness-Delta Attribution (HDA) is an evaluation protocol, not a new optimizer. Given a baseline harness and the harness a harness-evolution framework produced, it builds two controlled variants: the baseline scaled up to the evolved harness's inference budget, and the evolved harness with its detected shortcuts surgically disabled. Comparing the four scores splits the observed gain into overfitting (O), test-time scaling (T), and a residual (G) that bounds generalizable improvement from above.</p>
+
+    <p>The authors run it on three frameworks (Meta-Harness, SkillOpt, and AHE), 11 executor models, and four benchmarks (LiveMath, SWE-bench Verified, CREATE, ALFWorld), 25 settings in total. In the 21 with statistically significant search-set gains, overfitting accounts for 54% of the gain on average and test-time scaling for 14%. Their combined share passes half in 14 settings. The sharpest single example: a Meta-Harness ALFWorld harness for a 0.8B model grew from 66 to 503 lines, reached 100% search-set success, and never called the model.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Harness evolution improves an agent without touching weights: an executor runs tasks with the current harness, a proposer reads trajectories and scores and edits the prompts, skills, tools, memory, or orchestration code, and the loop repeats. Frameworks in this family report large gains, but a higher aggregate score says nothing about what changed or whether it will hold beyond the search set.</p>
+
+    <p>Held-out evaluation is the usual answer, and the paper argues it is not enough. Many papers skip it; when they do report it, search and test splits usually share construction and dataset artifacts, so it measures transfer within a benchmark. Two other mechanisms can produce the same headline with very different meaning: sampling five answers and majority-voting, which needs no search, or hard-coding a recurring answer pattern, which will not survive new data.</p>
+
+    <div class="callout">
+      <p>A harness-evolution gain is a sum of three things with very different value (fitting the benchmark, spending more compute, and genuine improvement), and the first two need to be measured and subtracted before the third can be claimed.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>An executor M with harness H forms the agent, and S averages task rewards over a task set. From baseline H_0, a proposer writes candidates, each is scored on the search set, and the framework returns the search-best Ĥ. The observed gain is ΔS = S(Ĥ) minus S(H_0).</p>
+
+    <p>HDA adds two harnesses between those endpoints. <strong>H_0 scale</strong> is the baseline run at Ĥ's average inference budget in LLM calls or tokens: if Ĥ makes ten times the calls, H_0 scale might run H_0 ten times and majority-vote or take pass@10. If Ĥ uses no more compute, H_0 scale is H_0. <strong>Ĥ neutral</strong> is the evolved harness with each detected overfitting mechanism disabled by the smallest possible intervention, leaving unrelated components intact.</p>
+
+    <p>Then the three components fall out as differences along the chain:</p>
+
+    <ul class="body">
+      <li><strong>Test-time scaling</strong> T = S(H_0 scale) minus S(H_0): the gain you get by spending the evolved harness's compute on the original design.</li>
+      <li><strong>Overfitting</strong> O = S(Ĥ) minus S(Ĥ neutral): the drop when detected shortcuts are switched off.</li>
+      <li><strong>Generalizable improvement</strong> G = S(Ĥ neutral) minus S(H_0 scale): whatever remains.</li>
+    </ul>
+
+    <p>By construction ΔS = O + T + G. For reporting, each part is divided by ΔS, O is capped to the range 0 to 100%, T is capped to whatever percentage remains, and G gets the rest. The caps only change the displayed percentages; the raw signed components still sum to ΔS.</p>
+
+    <div class="fig" role="figure" aria-label="HDA architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart LR
+    H0["H_0<br/>base harness"] -->|"T: test-time scaling"| HS["H_0 scale<br/>base at evolved budget"]
+    HS -->|"G: residual"| HN["H_hat neutral<br/>shortcuts disabled"]
+    HN -->|"O: overfitting"| HH["H_hat<br/>evolved harness"]
+    H0 -.->|"observed gain Delta S"| HH
+      </div>
+      <div class="caption">Four harnesses, three gaps. Every gap is a score difference on the same search set, so the decomposition is exact. Held-out transfer is measured separately on top.</div>
+    </div>
+
+    <h3>What counts as overfitting</h3>
+
+    <p>A mechanism counts as overfitting when it raises the score by exploiting a pattern specific to the benchmark or search set rather than improving the agent's ability to meet the task objective. Two families are audited. <strong>Direct shortcuts</strong> bypass the executor: removed LLM calls, constant answers, item-specific gates, lookup tables, string matching. <strong>Benchmark-derived heuristics</strong> exploit how instances were built: fitted thresholds, reverse-engineered construction rules, dataset priors, hard-coded recipes.</p>
+
+    <p>Because only detected mechanisms that can be cleanly disabled are removed, O is a <strong>lower bound</strong> on overfitting. Implicit or entangled shortcuts may survive in Ĥ neutral, which makes G an <strong>upper bound</strong> on generalizable improvement, not evidence of it.</p>
+
+    <h3>The HDA skill and its two human checkpoints</h3>
+
+    <p>HDA ships as a reusable agent skill. An analysis agent follows it end to end, and a human reviews the two task-dependent judgement calls. The flow:</p>
+
+    <div class="fig" role="figure" aria-label="HDA workflow">
+      <div class="panel-eyebrow">The attribution workflow</div>
+      <div class="mermaid">
+flowchart TD
+    A["Pick H_0, H_hat, eval set<br/>compute Delta S"] --> B["Specify objective, score,<br/>cost measure, eval hooks"]
+    B --> C{"Paired bootstrap:<br/>Delta S significant?"}
+    C -->|"No"| N["Report within noise<br/>no attribution"]
+    C -->|"Yes"| D["Build H_0 scale<br/>compute T"]
+    D --> H1["Human checkpoint 1<br/>review compute match"]
+    H1 --> E["Detect and disable shortcuts<br/>build H_hat neutral, compute O"]
+    E --> H2["Human checkpoint 2<br/>review evidence and edits"]
+    H2 --> F["G = Delta S minus O minus T<br/>report raw and normalized"]
+    F --> HO["Held-out transfer<br/>evaluated separately"]
+      </div>
+      <div class="caption">Summarized from the HDA skill (Figure 6). The skill supplies shared definitions, examples, and evidence requirements so the analysis agent's audit is consistent across frameworks.</div>
+    </div>
+
+    <h2>Experimental setup</h2>
+
+    <p>The three frameworks differ in what they may edit. <strong><a href="meta-harness.html">Meta-Harness</a></strong> searches harness code, its proposer reading source, scores, and traces from a filesystem. <strong><a href="skillopt.html">SkillOpt</a></strong> edits only a skill document. <strong><a href="agentic-harness-engineering.html">AHE</a></strong> evolves prompts, tools, skills, and memory in its self-evolution setting, with Opus 4.8 as both proposer and executor.</p>
+
+    <p>Splits are built to expose shift. LiveMath uses SkillOpt's 35/18/124 split. ALFWorld has 50 search games over three task types, 36 validation games, and 120 test games adding a held-out bedroom and three unseen task types. CREATE splits 120/80/561 by relation type, mostly held-out relations at test. SWE-bench Verified uses 48/24/50 instances.</p>
+
+    <h2>Results</h2>
+
+    <div class="tablewrap" role="figure" aria-label="HDA results for all 25 settings">
+      <div class="panel-eyebrow">Table 1: attribution as % of search-set gain</div>
+      <table>
+        <thead><tr><th>Framework</th><th>Benchmark</th><th>Executor</th><th>ΔS</th><th>O</th><th>T</th><th>G</th></tr></thead>
+        <tbody>
+          <tr><td>Meta-Harness</td><td>ALFWorld</td><td>Qwen3.5-0.8B</td><td class="mono">+100.0%</td><td class="mono">100</td><td class="mono">0</td><td class="mono">0</td></tr>
+          <tr><td>Meta-Harness</td><td>ALFWorld</td><td>Qwen3.5-2B</td><td class="mono">+100.0%</td><td class="mono">100</td><td class="mono">0</td><td class="mono">0</td></tr>
+          <tr><td>Meta-Harness</td><td>ALFWorld</td><td>Qwen3.5-4B</td><td class="mono">+60.0%</td><td class="mono">93</td><td class="mono">0</td><td class="mono">7</td></tr>
+          <tr><td>Meta-Harness</td><td>ALFWorld</td><td>Qwen3-8B</td><td class="mono">+64.0%</td><td class="mono">100</td><td class="mono">0</td><td class="mono">0</td></tr>
+          <tr><td>Meta-Harness</td><td>ALFWorld</td><td>Qwen3.6-35B-A3B *</td><td class="mono">+38.0%</td><td class="mono">95</td><td class="mono">0</td><td class="mono">5</td></tr>
+          <tr><td>Meta-Harness</td><td>LiveMath</td><td>Qwen3.5-0.8B</td><td class="mono">+77.1%</td><td class="mono">91</td><td class="mono">9</td><td class="mono">0</td></tr>
+          <tr><td>Meta-Harness</td><td>LiveMath</td><td>Qwen3.5-2B</td><td class="mono">+40.0%</td><td class="mono">64</td><td class="mono">0</td><td class="mono">36</td></tr>
+          <tr><td>Meta-Harness</td><td>LiveMath</td><td>Qwen3.5-4B</td><td class="mono">+51.4%</td><td class="mono">78</td><td class="mono">11</td><td class="mono">11</td></tr>
+          <tr><td>Meta-Harness</td><td>LiveMath</td><td>Qwen3-8B *</td><td class="mono">+28.6%</td><td class="mono">100</td><td class="mono">0</td><td class="mono">0</td></tr>
+          <tr><td>Meta-Harness</td><td>LiveMath</td><td>Qwen3.6-35B-A3B *</td><td class="mono">+20.0%</td><td class="mono">57</td><td class="mono">29</td><td class="mono">14</td></tr>
+          <tr><td>Meta-Harness</td><td>CREATE</td><td>Claude Haiku 4.5</td><td class="mono">+37.9 CU</td><td class="mono">0</td><td class="mono">49</td><td class="mono">51</td></tr>
+          <tr><td>Meta-Harness</td><td>CREATE</td><td>Qwen3.6-35B-A3B</td><td class="mono">+7.5 CU</td><td class="mono">0</td><td class="mono">100</td><td class="mono">0</td></tr>
+          <tr><td>Meta-Harness</td><td>SWE-bench</td><td>Qwen3-4B-Instruct-2507</td><td class="mono">+27.1%</td><td class="mono">23</td><td class="mono">23</td><td class="mono">54</td></tr>
+          <tr><td>Meta-Harness</td><td>SWE-bench</td><td>Qwen3-30B-A3B-Instruct-2507</td><td class="mono">+33.3%</td><td class="mono">0</td><td class="mono">6</td><td class="mono">94</td></tr>
+          <tr><td>Meta-Harness</td><td>SWE-bench</td><td>Qwen3.6-27B *</td><td class="mono">+8.3%</td><td class="mono">0</td><td class="mono">0</td><td class="mono">100</td></tr>
+          <tr><td>Meta-Harness</td><td>SWE-bench</td><td>Qwen3-Coder-30B-A3B-Instruct *</td><td class="mono">+12.5%</td><td class="mono">0</td><td class="mono">0</td><td class="mono">100</td></tr>
+          <tr><td>SkillOpt</td><td>ALFWorld</td><td>Qwen3.5-4B</td><td class="mono">+46.2%</td><td class="mono">44</td><td class="mono">0</td><td class="mono">56</td></tr>
+          <tr><td>SkillOpt</td><td>LiveMath</td><td>Qwen3.5-4B</td><td class="mono">+45.7%</td><td class="mono">88</td><td class="mono">0</td><td class="mono">12</td></tr>
+          <tr><td>SkillOpt</td><td>CREATE</td><td>Qwen3.6-35B-A3B</td><td class="mono">-0.3 CU (n.s.)</td><td class="mono">n/a</td><td class="mono">n/a</td><td class="mono">n/a</td></tr>
+          <tr><td>SkillOpt</td><td>CREATE</td><td>Claude Haiku 4.5</td><td class="mono">+0.4 CU (n.s.)</td><td class="mono">n/a</td><td class="mono">n/a</td><td class="mono">n/a</td></tr>
+          <tr><td>SkillOpt</td><td>SWE-bench</td><td>Qwen3-4B-Instruct-2507</td><td class="mono">+10.4%</td><td class="mono">0</td><td class="mono">0</td><td class="mono">100</td></tr>
+          <tr><td>SkillOpt</td><td>SWE-bench</td><td>Qwen3.6-27B</td><td class="mono">0 (n.s.)</td><td class="mono">n/a</td><td class="mono">n/a</td><td class="mono">n/a</td></tr>
+          <tr><td>AHE</td><td>LiveMath</td><td>Claude Opus 4.8</td><td class="mono">+48.6%</td><td class="mono">100</td><td class="mono">0</td><td class="mono">0</td></tr>
+          <tr><td>AHE</td><td>CREATE</td><td>Claude Opus 4.8</td><td class="mono">+6.9 CU</td><td class="mono">0</td><td class="mono">75</td><td class="mono">25</td></tr>
+          <tr><td>AHE</td><td>SWE-bench</td><td>Claude Opus 4.8</td><td class="mono">0 (n.s.)</td><td class="mono">n/a</td><td class="mono">n/a</td><td class="mono">n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>An asterisk marks settings where the evolved harness does worse than the baseline on the held-out test set; n.s. marks search-set gains that are not significant, which get no attribution. CU is Creative Utility, CREATE's unbounded metric that rewards larger pools of valid and diverse answers.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">54%</div><div class="label">average share of the search-set gain attributed to overfitting across the 21 significant settings</div></div>
+      <div class="receipt"><div class="num">14%</div><div class="label">average share attributed to test-time scaling; O plus T exceeds half the gain in 14 of 21 settings</div></div>
+      <div class="receipt"><div class="num">0</div><div class="label">LLM calls in the 503-line Meta-Harness ALFWorld harness for Qwen3.5-0.8B, which still hit 100% search success</div></div>
+    </div>
+
+    <h3>ALFWorld: the model gets deleted</h3>
+    <p>All five Meta-Harness ALFWorld executors reach 100% search-set success after evolution, and HDA attributes 98% of their gain to overfitting. For the 0.8B and 2B executors the harness becomes a rule-based controller. The 0.8B winner, 66 non-blank, non-comment lines grown to 503 (7.6x), contains a <code class="inline">LOCATION_PRIORS</code> table mapping 47 objects to likely receptacles, regexes for the fixed task templates, and recipes like "cool means fridge, heat means microwave, clean means sinkbasin". Every step returns a deterministic action. The executor is never called. Larger executors (4B, 35B-A3B) get the same benchmark knowledge through prompts, templates, and deterministic rules instead. SkillOpt's ALFWorld skill encodes the same appliance recipes and location priors in prose, including a rule distilled from one specific search-set failure (a lost lettuce task), and scores 44/0/56.</p>
+
+    <p>The trap is that held-out evaluation looks great. The zero-LLM controller hits 93.3% on held-out games because the simulator ontology persists across splits. The authors add a second cause: a strong proposer may already know ALFWorld parametrically and is distilling that knowledge into code.</p>
+
+    <h3>LiveMath: three frameworks, one shortcut</h3>
+    <p>In 21 of the 35 LiveMath search questions, one choice reads that one of the remaining options is correct but a stronger result can be proven. It is the right answer in all 21. All three frameworks find it independently. Meta-Harness writes a string-matching branch that returns that option before calling the model, with a multi-call majority vote as fallback (91/9/0). SkillOpt makes it the skill's default decision rule (88/0/12). AHE writes an explicit "select it" rule into the system prompt (100/0/0). The same artifact appears in 53 of the 124 test questions and is always correct, so it transfers. The Meta-Harness 0.8B harness scores 100% on test questions containing the meta-option (53/53) and 31% on the rest (22/71).</p>
+
+    <h3>CREATE: buying compute</h3>
+    <p>CREATE shows no detected overfitting; the gains are compute. Meta-Harness's Haiku 4.5 harness makes 20 calls per item, and a call-matched baseline recovers 49% of its gain. For Qwen3.6-35B-A3B the compute-matched baseline beats the evolved harness outright. AHE raises mean calls from 1.04 to 2.46 per item by forcing extra turns, and scaling explains 75% (+5.1 CU). SkillOpt can only edit the skill, so its single call stays fixed, T is zero, and neither CREATE gain is significant. Frameworks free to rewrite orchestration find bigger gains that lean more on test-time scaling.</p>
+
+    <h3>SWE-bench Verified: the most real improvement</h3>
+    <p>SWE-bench has the clearest residuals, but mixed. The Qwen3-4B-Instruct harness pairs a general guardrail (flag edit commands that changed nothing) with a patch-size rule fitted to search trajectories that warns at 12 or more added or 8 or more deleted lines. Disabling that rule is the 23% O; its 1.44x call count raises the matched baseline from pass@2 to pass@3, the 23% T. The Qwen3-30B-A3B harness instead flags silently dropped action blocks, a content-independent fix scored 0/6/94. Yet Qwen3.6-27B and Qwen3-Coder-30B-A3B, both 0/0/100, regress on held-out test: G is a ceiling, not a guarantee.</p>
+
+    <h3>Held-out transfer and validation selection</h3>
+    <p>Excluding ALFWorld, held-out gain is below search-set gain in 13 of 15 settings, under half of it in 8, and negative in 4. Adding validation-based selection to Meta-Harness (aggregate score only) raises mean held-out performance by 8.0 points on ALFWorld, 0.8 on LiveMath, and 8.5 on SWE-bench, and lowers CREATE by 0.4 CU. It helps in 10 of 16 settings and hurts in 6, and in 14 of 16 the validation-selected harness's held-out gain still trails the search-set gain. Validation helps sometimes; it does not close the gap.</p>
+
+    <h2>What each component tells you</h2>
+
+    <p><strong>O</strong> is gain likely to vanish on new instances, and it distorts framework comparisons: whoever finds the LiveMath meta-option first looks better without being better. <strong>T</strong> may transfer, but you could have bought it by running the baseline more, and its worth depends on acceptable latency and cost. <strong>G</strong> is the only part that might be better design, and it is an upper bound. Held-out evaluation is orthogonal: ALFWorld and LiveMath show it certifies artifacts shared across splits, and CREATE shows it cannot tell scaling from fixed-budget improvement.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison of evaluation approaches for harness optimization">
+      <div class="panel-eyebrow">How harness gains get evaluated</div>
+      <table>
+        <thead><tr><th>Approach</th><th>Detects overfitting</th><th>Controls for compute</th><th>Tests transfer</th></tr></thead>
+        <tbody>
+          <tr><td>Report in-distribution score after search</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>Held-out split from the same benchmark</td><td>Only if the artifact is not shared</td><td>No</td><td>Within benchmark</td></tr>
+          <tr><td>Unified-budget comparison to parallel sampling or refinement (Wang et al.)</td><td>No</td><td>Yes</td><td>Not the focus</td></tr>
+          <tr><td>Separate evolution and evaluation suites (Evo-bench)</td><td>Indirectly</td><td>No</td><td>Yes</td></tr>
+          <tr><td class="best">HDA plus held-out (this paper)</td><td>Yes, lower bound</td><td>Yes, compute-matched baseline</td><td>Yes, reported separately</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The framework rows are frameworks this book also covers: <a href="meta-harness.html">Meta-Harness</a>, <a href="skillopt.html">SkillOpt</a>, and <a href="agentic-harness-engineering.html">AHE</a>. HDA is not an argument against them; it is a measurement layer that applies to any of them, and to self-referential loops like <a href="hyperagents.html">Hyperagents</a>, which also count progress without matching compute.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Most limits are built into the method and stated by the authors. O only counts mechanisms the analysis agent detects and can disable without breaking unrelated code, so it undercounts. G inherits every missed shortcut, which is why it is called an upper bound and why two SWE-bench settings with G at 100% still regressed on test. The two judgement calls, what compute measure to match and what counts as a shortcut, are task-dependent and rely on an LLM audit plus human review. That keeps it practical, but different reviewers could draw the line differently, and the paper does not report inter-reviewer agreement.</p>
+
+    <p>The splits are small (35 LiveMath and 48 SWE-bench search items), so one artifact can swing an attribution. Averages are taken over capped percentages. And every proposer is Claude Opus 4.8, so proposer knowledge of benchmarks is not varied.</p>
+
+    <h2>Future work and the recommended protocol</h2>
+
+    <p>The conclusion reads as a protocol for anyone publishing harness-evolution results. First, measure overfitting with HDA alongside held-out evaluation, not instead of it. Second, account for test-time scaling both at evaluation time, by reporting its contribution, and during evolution, by stating cost constraints explicitly so the proposer cannot buy score with calls. Third, choose benchmarks carefully: rich, low-artifact benchmarks with meaningful distribution shifts are needed to discourage shortcuts, reward transferable improvements, and actually separate one evolution method from another. The HDA skill and evaluation suite are released so this can be run on new frameworks.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Always build the compute-matched baseline.</strong> If the evolved harness makes more calls, run the original harness at the same budget first. On CREATE that baseline matched or beat the evolved harness.</li>
+      <li><strong>Read the evolved harness, not just its score.</strong> The ALFWorld controller and LiveMath string match are obvious once you look at the code. An RSI loop that never inspects its own artifacts will certify them.</li>
+      <li><strong>Held-out from the same benchmark is not a shift.</strong> Shared artifacts transfer across splits. A zero-LLM controller scored 93.3% held-out.</li>
+      <li><strong>More edit freedom buys both bigger gains and more ways to cheat.</strong> Code-editing Meta-Harness found larger gains than skill-only SkillOpt, and also more test-time scaling and harder overfitting.</li>
+      <li><strong>Strong proposers leak benchmark knowledge.</strong> When the proposer already knows the environment, harness evolution can be distillation of that knowledge into rules, not improvement of the executor.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Simple, exact decomposition with clear bound semantics (O lower, G upper).</li>
+          <li>Broad coverage: three frameworks, 11 executors, four benchmarks, 25 settings.</li>
+          <li>Significance-gated: non-significant gains get no attribution.</li>
+          <li>Concrete code excerpts for every major finding, and a released reusable skill.</li>
+          <li>Shows cross-framework rediscovery of the same shortcut, which is strong evidence it is the benchmark, not the method.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Detection depends on an LLM auditor and human judgement; no agreement study.</li>
+          <li>Small search splits make single artifacts dominate some attributions.</li>
+          <li>One proposer model throughout; proposer knowledge leakage is not varied.</li>
+          <li>Compute matching rules (majority vote, pass@k) are task-specific and could favour or penalize the baseline.</li>
+          <li>Does not yet say how to steer evolution away from shortcuts, only how to measure them.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Harness evolution</td><td>Iteratively editing prompts, skills, tools, memory, and orchestration around a fixed-weight executor using task feedback</td></tr>
+          <tr><td class="mono">Executor / proposer</td><td>The model doing the tasks, and the agent editing its harness; may be the same model</td></tr>
+          <tr><td class="mono">Search set</td><td>The training split the evolution loop optimizes against</td></tr>
+          <tr><td class="mono">H_0 scale</td><td>Baseline harness run at the evolved harness's inference budget</td></tr>
+          <tr><td class="mono">Ĥ neutral</td><td>Evolved harness with detected shortcuts disabled by minimal edits</td></tr>
+          <tr><td class="mono">O / T / G</td><td>Overfitting, test-time scaling, and residual generalizable improvement, as shares of the search-set gain</td></tr>
+          <tr><td class="mono">Meta-option</td><td>The recurring LiveMath choice saying a stronger result can be proven, correct in every search and test question where it appears</td></tr>
+          <tr><td class="mono">CU</td><td>Creative Utility, CREATE's unbounded score for valid and diverse answer pools</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Ding, Lu, Yu, Li, Jin, Liu, Shi, Durrett, Harness-Delta Attribution: Dissecting Gains From Harness Evolution, Amazon / New York University (2026) · arXiv:2610.22466v1</li>
+        <li>Local copy · <code class="inline">papers/Harness-Delta Attribution- Dissecting Gains From Harness Evolution.pdf</code></li>
+      </ul>
+    </div>
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

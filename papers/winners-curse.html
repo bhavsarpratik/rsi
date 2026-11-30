@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>The Winner&#39;s Curse in LLM Self-Improvement Loops · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on the winner&#39;s curse in keep-if-better self-improvement loops (Meta, Microsoft): selection noise, lock-in, acceptance rules, and why loops should report a small held-out audit.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>The Winner's Curse in LLM Self-Improvement Loops</h1>
+    <p class="standfirst">Keep-if-better is a selection step under noise, and selection under noise overstates the winner. With a 16-item selection set, loops in this study reported gains 13 to 20 points above their real held-out accuracy.</p>
+    <div class="byline">
+      <span>Litao Hu (Meta), Yutong Tang (Microsoft)</span>
+      <span>arXiv:2610.09239v1</span>
+      <span>Oct 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Litao Hu, Yutong Tang</dd>
+        <dt>Affiliations</dt><dd>Meta, Microsoft</dd>
+        <dt>Base model</dt><dd>Qwen2.5-1.5B- and 7B-Instruct as both solver and proposer; Qwen2.5-14B as a stronger proposer; Qwen3.5-4B (with Qwen3.8-27B proposing for GEPA and MIPROv2)</dd>
+        <dt>Tags</dt><dd>Evaluation · selection bias · winner's curse · acceptance rules · prompt optimization · pre-registration</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Almost every self-improving LLM system has the same step at its core: propose a change, score it on a small evaluation set, keep it if it scores better. This paper treats that step as what it statistically is, selection under measurement noise, and measures how badly it misleads. When Qwen models rewrite their own instructions and every candidate is also scored on a 600-item held-out set the loop never sees, most rewrites after the first one are harmful, the loop's own score runs far ahead of reality, and the acceptance rules designed to fix it do not help over whole runs.</p>
+
+    <p>The practical fix is cheap. Scoring just the starting and final instruction on 64 items never used for selection removes the average bias of the reported gain, though one estimate is still off by about 6 points. Report a held-out score with its standard error next to the selection score.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Prompt optimizers, agents that revise memories and scaffolds, and LLM-guided program search all decide what to keep on a finite evaluation, and that same score is what their logs show as progress. Recent audits already warned against taking it at face value: evolved harnesses do not consistently beat test-time scaling at matched budget, greedy acceptance commits many harmful edits, and a 41-paper methods audit found commonly omitted validity controls.</p>
+
+    <p>Statistics predicts this. Pick the best of several noisy estimates and its estimate is biased upward; the breeder's equation, the optimizer's curse and the winner's curse of launched A/B tests are the same effect. LLM loops add twists: the proposer is often the system being improved, candidates are correlated rewrites of one artifact, and one small set is reused for many generations.</p>
+
+    <div class="callout">
+      <p>The score that decides what a self-improvement loop keeps is a biased estimate of what it gained, and reusing the same small set across generations makes the bias accumulate in the incumbent.</p>
+    </div>
+
+    <h2>How the study works</h2>
+
+    <p>The artifact is a system-prompt instruction for a fixed solver. Each generation the proposer sees the current instruction, a task description and four failures, and writes K = 4 rewrites. Each is scored against the incumbent on a selection set of n items, reused every generation, and an acceptance rule commits one or none. Tasks are TREC-50, Banking77 and GSM8K, with one-sentence seeds ("Classify the question."). Each task has a 600-item gold set excluded from selection and feedback. Gold accuracy is <em>held-out</em>; the loop's selection-set score is the <em>proxy</em>.</p>
+
+    <p>The <strong>inflation</strong> of a program is proxy minus held-out accuracy. The <strong>overstatement</strong> of a gain is the measured gain minus the held-out gain. In <em>oracle-instrumented</em> runs every candidate, accepted or not, is also scored on the gold set, so its true effect is known to within 1.5 to 2 points.</p>
+
+    <div class="fig" role="figure" aria-label="Instrumented keep-if-better loop">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    INC["Incumbent instruction c_t"] --> PROP["Proposer<br/>same Qwen model"]
+    FAIL["4 failures from<br/>feedback pool"] --> PROP
+    PROP --> CAND["K = 4 rewrites"]
+    CAND --> SEL["Score on selection set<br/>n items, reused every generation"]
+    SEL --> RULE{"Acceptance rule<br/>greedy, McNemar, PACE,<br/>Bayes gate, select-confirm"}
+    RULE -->|"Commit best"| INC
+    RULE -->|"Reject all"| INC
+    CAND -.-> GOLD["600-item gold set<br/>never used to decide"]
+    GOLD -.-> TRUTH["True effect of<br/>every candidate"]
+      </div>
+      <div class="caption">The loop only ever sees the selection set. The gold set scores every candidate on the side, which is what lets the paper compare what the loop believes with what actually happened.</div>
+    </div>
+
+    <h2>The selection model</h2>
+
+    <p>Measured effect = true effect + a shared error (all candidates face the same incumbent and items) + a per-candidate error, with true effects drawn around a <em>proposal bias</em> μ and <em>spread</em> s. Rewrites change many answers, so n items only resolve differences of order √(v/n).</p>
+
+    <p>Proposition 1 gives the winner's curse: the best of K overstates its true gain by an amount that grows with noise and with K, plus the shared error. Conditioning on acceptance makes it worse when most proposals are harmful: a candidate with true effect −e and noise of the same size is unbiased overall, but accepted ones are off by about 1.53e. Proposition 2 gives the Bayes-optimal one-step rule, a threshold that is large when most proposals are harmful; greedy is optimal only when the mean proposal is neutral. Proposition 3 is regressional Goodhart: with harmful proposals and no real spread, greedy still commits now and then, held-out drifts down, and every commit reports a gain.</p>
+
+    <p>Reused selection sets break these propositions. A measured gain's error is the candidate's minus the incumbent's, so an incumbent chosen partly by luck enters every later comparison with a negative sign. The authors call this <strong>lock-in</strong>: it can make greedy more conservative, at the price of keeping a lucky incumbent.</p>
+
+    <div class="fig" role="figure" aria-label="How a reported gain inflates">
+      <div class="panel-eyebrow">From noise to an overstated gain</div>
+      <div class="mermaid">
+flowchart TD
+    A["K rewrites, mostly harmful<br/>after generation 1"] --> B["Measured gain =<br/>true + shared + own noise"]
+    B --> C["Pick the best measured<br/>winner's curse"]
+    C --> D{"Measured gain above<br/>threshold?"}
+    D -->|"No"| KEEP["Keep incumbent"]
+    D -->|"Yes"| E["Commit: incumbent now<br/>carries its selection error"]
+    E --> F["Later candidates judged<br/>against an inflated incumbent<br/>lock-in"]
+    F --> G["Proxy rises faster<br/>than held-out accuracy"]
+    KEEP --> G
+    G --> H["Audit: score seed and final<br/>on 64 untouched items"]
+      </div>
+      <div class="caption">The model covers the first two boxes on a fresh set. Inflation that accumulates on a reused set is measured empirically, and only a separate audit set removes its bias from the reported gain.</div>
+    </div>
+
+    <h2>The acceptance rules compared</h2>
+
+    <p>All rules pick the best-measured candidate (or the largest posterior mean) and differ only in when they commit.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Acceptance rules">
+      <div class="panel-eyebrow">Rules tested</div>
+      <table>
+        <thead><tr><th>Rule</th><th>Commits when</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Greedy</td><td>The best candidate's measured gain over the incumbent is positive</td></tr>
+          <tr><td class="mono">McNemar</td><td>A one-sided exact test against the incumbent passes at level α (0.05 in the confirmatory study)</td></tr>
+          <tr><td class="mono">PACE</td><td>The anytime-valid test as published: bet half the wealth on each discordant item, commit at wealth 1/α</td></tr>
+          <tr><td class="mono">Select-then-confirm</td><td>Choose on one half of the set, commit only if the winner also beats the incumbent on the other half</td></tr>
+          <tr><td class="mono">Tuned baselines</td><td>McNemar's α, or a threshold on measured gain, tuned on pilot runs</td></tr>
+          <tr><td class="mono">Bayes gates</td><td>Posterior mean from Proposition 2 and measured gain both positive; prior from a pilot run (pilot-calibrated) or from the loop's own history (online)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Nominal test levels hold for one fixed candidate on fresh items; best-of-K and reuse void both, so rules are compared by held-out value.</p>
+
+    <h2>Results</h2>
+
+    <h3>Most rewrites after the first one are harmful</h3>
+    <p>The first rewrite of a one-sentence seed often helps (on TREC, 75 to 100% of first-generation candidates improve). After that, only 4 to 39% of rewrites beat their incumbent, mean held-out effects range from −0.2 to −13.5 points, and occasional catastrophic rewrites skew the distribution left. Stronger proposers change this little.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Proposal distributions">
+      <div class="panel-eyebrow">Share of rewrites that beat their incumbent (held-out, Table 2 excerpt)</div>
+      <table>
+        <thead><tr><th>Proposer, solver, task</th><th>Gen 1 better</th><th>Gen 1 mean effect</th><th>Later better</th><th>Later mean effect</th></tr></thead>
+        <tbody>
+          <tr><td>1.5B, 1.5B, TREC</td><td class="mono">100%</td><td class="mono">+6.8</td><td class="mono">8%</td><td class="mono">-13.5</td></tr>
+          <tr><td>1.5B, 1.5B, Banking77</td><td class="mono">0%</td><td class="mono">-11.5</td><td class="mono">4%</td><td class="mono">-10.0</td></tr>
+          <tr><td>1.5B, 1.5B, GSM8K</td><td class="mono">0%</td><td class="mono">-7.7</td><td class="mono">39%</td><td class="mono">-2.3</td></tr>
+          <tr><td>7B, 7B, TREC</td><td class="mono">100%</td><td class="mono">+4.9</td><td class="mono">15%</td><td class="mono">-7.2</td></tr>
+          <tr><td>Qwen3.5-4B, Qwen3.5-4B, TREC</td><td class="mono">100%</td><td class="mono">+25.9</td><td class="mono">7%</td><td class="mono">-9.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The winner's curse has the size the model predicts</h3>
+    <p>Splitting the gold set into a pseudo selection set and a truth set, the model's predicted ratio of true to measured selection differential matches observation across nine settings and n = 8 to 256 (mean absolute error 0.034). At n = 16 the winner's true advantage is only 1 to 51% of its measured one.</p>
+    <p>In native greedy loops, with a prior from a separate pilot, the model matches the average overstatement of 72 first-generation commits: 9.1 observed against 9.0 predicted at n = 16, 3.2 against 3.8 at n = 64. Per setting it misses by several points, so the authors call it agreement on average, not calibration. Commits against an already-selected incumbent overstate less than the fresh-set reference, the pattern lock-in would produce. Incumbent inflation after 11 to 20 generations is 13.6 points at n = 16, 7.2 at 64 and 1.7 at 256.</p>
+
+    <h3>Pre-registered confirmatory study</h3>
+    <p>To remove confounds, the authors pre-registered five hypotheses: four settings, nine arms each, eight fresh seeds, a fresh gold set, and failure examples from a separate 256-item pool so n changes only the evaluation.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Pre-registered tests">
+      <div class="panel-eyebrow">Pre-registered hypotheses (Table 1, points)</div>
+      <table>
+        <thead><tr><th>Hypothesis</th><th>Setting</th><th>Difference</th><th>p (Holm)</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>H1: held-out gain grows with n (256 minus 16)</td><td>1.5B TREC / 7B TREC / 1.5B GSM8K</td><td class="mono">+10.5 / +6.4 / +1.6</td><td class="mono">0.010 / &lt;0.001 / 0.483</td><td>Supported on TREC only</td></tr>
+          <tr><td>H2: self-report gap shrinks with n (16 minus 256)</td><td>4 settings</td><td class="mono">+10.5 to +15.9</td><td class="mono">0.002 to 0.058</td><td class="best">Supported (Banking77 p = 0.058)</td></tr>
+          <tr><td>H3: Goodhart loss on Banking77 at n = 16</td><td>1.5B Banking77</td><td class="mono">-0.6 ± 0.7</td><td class="mono">0.425</td><td>Did not replicate</td></tr>
+          <tr><td>H4: pilot Bayes gate beats greedy at n = 16</td><td>Pooled, 32 pairs</td><td class="mono">-2.1 ± 1.1</td><td class="mono">0.062</td><td>Not supported (worse on GSM8K)</td></tr>
+          <tr><td>H5: select-then-confirm beats greedy at n = 16</td><td>Pooled, 32 pairs</td><td class="mono">-1.6 ± 1.2</td><td class="mono">0.194</td><td>Not supported</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The clearest result is H2: with 16 items the final proxy exceeded held-out accuracy by 13 to 20 points, with 256 by 1 to 5. Held-out gains on TREC rose with n (13.7 to 24.2 points for 1.5B, 14.0 to 20.4 for 7B), but no GSM8K arm gained more than 3.1. Fixed-level McNemar gave up most of the TREC gain (−7.4 and −12.3 points).</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">4 to 39%</div><div class="label">Share of rewrites after generation 1 that beat their incumbent on held-out items</div></div>
+      <div class="receipt"><div class="num">13 to 20 pts</div><div class="label">Final proxy minus held-out accuracy with 16 selection items, against 1 to 5 with 256</div></div>
+      <div class="receipt"><div class="num">15.5 → 5.7</div><div class="label">RMSE of the reported gain (n = 16), self-report against a 64-item audit costing 128 extra evaluations</div></div>
+    </div>
+
+    <h3>Current models, strong starts, GEPA and MIPROv2</h3>
+    <p>Qwen3.5-4B improving its own instruction gained 37 to 39 points on TREC, but generation 1 delivered 90 to 112% of it. Restarted from a competent instruction, only 5% of TREC rewrites improved, and 16-item loops reported 12.5 and 14.1 point gains on TREC and Banking77 while held-out moved −2.2 and 0.0. Over eight seeds, overstatement fell from 16.3 to 1.4 and 11.5 to 1.5 points going from 16 to 256 items.</p>
+    <p>GEPA (task model Qwen3.5-4B, proposer Qwen3.8-27B) with 16 validation items reported a 38.8-point TREC improvement for a real 19.2, and 18.8 on Banking77 for a real 1.2; with 256 items the two differed by at most 3. A bigger validation set did not raise GEPA's held-out gain even at 2250 calls, because the small set bought far more search. MIPROv2 did gain from a larger set on TREC (11.4 against 5.8 held-out points). These measure the optimism of the scores the optimizers select on, not GEPA's published test results.</p>
+
+    <h3>What a loop should report</h3>
+    <div class="tablewrap" role="figure" aria-label="Estimates of a loop's gain">
+      <div class="panel-eyebrow">Bias / RMSE of the reported gain after 19 generations (Table 7, points)</div>
+      <table>
+        <thead><tr><th>Estimate</th><th>Extra evals</th><th>n = 16</th><th>n = 64</th><th>n = 256</th></tr></thead>
+        <tbody>
+          <tr><td>Self-report on selection set</td><td class="mono">0</td><td class="mono">+10.8 / 15.5</td><td class="mono">+6.1 / 9.0</td><td class="mono">+1.8 / 4.7</td></tr>
+          <tr><td>Shrinkage by the loop's own estimate</td><td class="mono">0</td><td class="mono">+0.7 / 10.7</td><td class="mono">-0.7 / 7.6</td><td class="mono">-1.4 / 5.3</td></tr>
+          <tr><td class="best">Audit, 64 items</td><td class="mono">128</td><td class="mono best">-0.0 / 5.7</td><td class="mono best">-0.1 / 6.3</td><td class="mono">-0.0 / 6.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Shrinkage by the loop's own estimate removes the average bias but not the shared error, leaving −8.5 to +5.8 points within a setting. The 64-item audit is unbiased by construction and costs a tenth of the 1,280 candidate evaluations of an n = 16 loop, but its 5.7-point error is still as large as a typical gain.</p>
+
+    <h2>Mechanism: why rules help decisions but not runs</h2>
+
+    <p>On fresh evaluations, calibrated thresholds improve isolated decisions, mostly by committing less (the pilot gate adds about 0.77 points per decision over greedy at n = 16). Over whole runs on a reused set the advantage disappears. One reading consistent with the paper is lock-in: a greedy incumbent's inflation already acts as a threshold, so a gate adds little protection and can cost real gains. A larger selection set helped TREC and MIPROv2 at sixteen times the cost, but not GEPA. The authors do not recommend any tested rule as a general remedy.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with related work">
+      <div class="panel-eyebrow">Target of each study</div>
+      <table>
+        <thead><tr><th>Work</th><th>Studies</th><th>Remedy</th><th>Measured on held-out</th></tr></thead>
+        <tbody>
+          <tr><td>PACE</td><td>False and harmful commits of greedy prompt self-evolution</td><td>Anytime-valid test per decision</td><td>Yes</td></tr>
+          <tr><td>SIREN</td><td>Optimism of reported scores after adaptive search</td><td>Inference for tune-then-deploy under assumptions</td><td>Yes, held-out splits</td></tr>
+          <tr><td>GEPA, MIPROv2</td><td>Prompt optimization</td><td>Minibatch screening, Bayesian optimization</td><td>Separate test sets in their papers</td></tr>
+          <tr><td class="best">Winner's Curse (this paper)</td><td>The keep-if-better decision itself, with correlated candidates and a reused set</td><td>Report a small held-out audit with its standard error</td><td>Every candidate, 600 items</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>PACE-style degradation appeared in the exploratory runs but did not replicate under pre-registration. In this book the warning applies to any loop that keeps changes on a finite score: <a href="meta-harness.html">Meta-Harness</a>, <a href="dgm.html">the Darwin Gödel Machine</a>, <a href="harness-delta.html">Harness Delta</a> and <a href="singularity-bench.html">Singularity Bench</a>. <a href="no-second-run.html">No Second Run</a> faces the extreme case, an objective with no single trustworthy score.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Artifacts are instructions only, tasks use deterministic scoring, the largest proposer has 27B parameters, and agentic and code tasks are untested; stochastic rollouts would add noise and, per the model, a larger curse. The confirmatory study uses Qwen2.5, the native-loop check is post hoc, and the Bayes gates need a large-set pilot. Lock-in dynamics are not modelled, and the authors make no claims about recursive self-improvement. A post hoc audit found 12 TREC question texts shared across gold and pool items; removing them leaves the conclusions intact.</p>
+
+    <h2>Future work</h2>
+
+    <p>The paper proposes a reporting standard more than an agenda: log item-level results, keep a small untouched audit set, report held-out gains with uncertainty. Implied next steps are modelling lock-in, extending to stochastic agentic tasks, and finding rules that help whole runs.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>The selection score is not the progress report.</strong> At n = 16 the self-report was off by 10.8 points on average; a 64-item audit removes that bias.</li>
+      <li><strong>The first rewrite holds most of the real gain.</strong> From a competent start, almost no rewrite helps; running longer mostly accumulates noise.</li>
+      <li><strong>Correlated candidates share error.</strong> Shrinkage cannot remove what all candidates share. Only fresh items can.</li>
+      <li><strong>Small selection sets buy search, not accuracy.</strong> GEPA's 16-item set allowed far more search without raising held-out gains.</li>
+      <li><strong>Pre-register your loop's evaluation.</strong> Two exploratory findings did not survive it.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Oracle instrumentation of every candidate gives true effects, which almost no self-improvement paper has.</li>
+          <li>A clean statistical model whose predictions are checked against data, with honest "on average, not calibrated" framing.</li>
+          <li>Pre-registered confirmatory study that reports its failed hypotheses alongside its successes.</li>
+          <li>Extends the finding to GEPA and MIPROv2 and ends with a cheap, concrete reporting fix.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Instructions only, on three classification or math tasks; agentic and code loops untested.</li>
+          <li>Small models (largest proposer 27B); frontier proposers may produce a different effect distribution.</li>
+          <li>Lock-in is described and observed but not isolated causally.</li>
+          <li>A 64-item audit still leaves about 6 points of error, as large as typical gains.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Winner's curse</td><td>The upward bias in the measured score of whichever noisy estimate was selected as best</td></tr>
+          <tr><td class="mono">Proxy</td><td>The loop's own score on its selection set</td></tr>
+          <tr><td class="mono">Inflation</td><td>A program's proxy score minus its held-out accuracy</td></tr>
+          <tr><td class="mono">Overstatement</td><td>Measured gain minus held-out gain; final inflation minus starting inflation</td></tr>
+          <tr><td class="mono">Lock-in</td><td>An inflated incumbent acting as an implicit threshold for later candidates on a reused set</td></tr>
+          <tr><td class="mono">Oracle-instrumented run</td><td>A run in which every candidate is also scored on the 600-item gold set, never used for decisions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Litao Hu and Yutong Tang, The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules, Meta / Microsoft (2026) · arXiv:2610.09239v1</li>
+        <li>Local copy · <code class="inline">papers/The Winner&#39;s Curse in LLM Self-Improvement Loops.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div></a>
+      <span class="spacer"></span>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

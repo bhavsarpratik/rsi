@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>No Second Run: RSI at Frontier Pre-training · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on No Second Run (SII &amp; Xinxu AI), which brings recursive self-improvement to a full frontier pre-training run by splitting it into smaller agent-run loops, producing 801-30B-A3B-Base.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>No Second Run: Does RSI Stop at Frontier Pre-training?</h1>
+    <p class="standfirst">A frontier pre-training run costs months and cannot be repeated, so the usual propose, run, measure, update loop never closes. This team broke the run into smaller loops that do close, and trained a competitive 30B MoE base model from scratch while doing it.</p>
+    <div class="byline">
+      <span>Xiaojie Cai et al. (59 contributors, alphabetical) · SII &amp; Xinxu AI</span>
+      <span>arXiv:2611.10719v1</span>
+      <span>Nov 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Xiaojie Cai, Jiayi Chen, Junwei Chen, Yu Chen, Sikai Cheng, Pengfei Liu, Yu Qiao, Xipeng Qiu, and 51 others, listed alphabetically (59 contributors in total)</dd>
+        <dt>Affiliations</dt><dd>Shanghai Innovation Institute (SII, the GAIR group), Xinxu AI</dd>
+        <dt>Base model</dt><dd><code class="inline">801-30B-A3B-Base</code>, a 30B-total, 3B-active MoE on the Qwen3-30B-A3B architecture, trained from random initialization on about 11.8T tokens</dd>
+        <dt>Tags</dt><dd>Research loops · frontier pre-training · MoE · context infrastructure · post-training headroom · agentic data</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Every public RSI loop so far has worked on post-training or on toy-scale training: start from an existing model, run a trial that costs GPU-hours, read a verifiable score, keep what wins. This report asks what happens when you try to bring that loop to a full frontier pre-training run, where a trial costs hundreds of thousands of GPU-hours, the objective is a fuzzy "headroom for post-training", and the thing being improved is an organization rather than a model.</p>
+
+    <p>The answer: RSI does not stop at pre-training, it changes form. The authors split the run into six smaller loops that close cheaply (infra and data debugging, a headroom loop that judges checkpoints after a tiny fine-tune, and three loops that turn hand-tuned data work into measured agent tasks), all sharing a context store that keeps failed ideas and why they failed. The result, <strong>801-30B-A3B-Base</strong>, was trained in three months by a new team and ranks second of seven open bases in its class. The authors call the model a byproduct and the account of the loops the contribution.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>The standard loop (propose, run, measure, update) needs cheap, repeatable iteration and a reliable signal aligned with the real goal. Existing work has both: Karpathy's autoresearch runs single-GPU jobs measured in minutes, and PostTrainBench trials cost around 10 H100-hours.</p>
+
+    <p>Frontier pre-training breaks all of it. It breaks <em>run</em>: one run eats hundreds of thousands of GPU-hours over months, and a single-cause ablation costs GPU-weeks. It breaks <em>measure</em>: the goal is headroom for post-training, and a run that chases today's score can borrow against it, for example by annealing in SFT data too early. And the thing that must improve is a production system: six data pipelines with more than 30 stages producing 1,053 data subsets, more than 130 infrastructure code versions and 106 hyperparameter fields, owned by separate teams. A load-balance anomaly in this run surfaced in training metrics but traced to an infrastructure change interacting with optimizer settings, which no single team could have closed alone. Small-scale proxies do not rescue this, they argue, because once a question couples architecture, recipe, infrastructure and data mixture, the proxy study costs as much as the run.</p>
+
+
+    <div class="tablewrap" role="figure" aria-label="RSI regimes compared">
+      <div class="panel-eyebrow">Two regimes (paper's Table 1)</div>
+      <table>
+        <thead><tr><th>Axis</th><th>RSI for post-training</th><th>RSI for frontier pre-training</th></tr></thead>
+        <tbody>
+          <tr><td>Starting point</td><td>An existing base model</td><td>Random initialization</td></tr>
+          <tr><td>Cost per trial</td><td>GPU-hours (e.g. 10 H100-hours)</td><td>Hundreds of thousands of GPU-hours for one run</td></tr>
+          <tr><td>Full-length trials</td><td>Tens to hundreds</td><td>One</td></tr>
+          <tr><td>Signal at measure</td><td>Verifiable task score</td><td>Post-training headroom, not readable from any single score</td></tr>
+          <tr><td>Data</td><td>A fixed dataset or environment</td><td>6 pipelines, &gt;30 stages, 1,053 subsets, 10.5T unique tokens</td></tr>
+          <tr><td>Who is in the loop</td><td>One agent or researcher</td><td>Data, infra, training and evaluation teams with their agents</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p>When the end-to-end loop cannot be rerun, the bottleneck moves from compute to institutional memory, and the loop has to close in smaller places: on the parts of the stack that can be rerun cheaply.</p>
+    </div>
+
+    <h2>How the decomposition works</h2>
+
+    <p>The improving system is the pre-training project itself (agents, researchers, infrastructure), not the model. The loops are sorted by which broken step they repair. <strong>Debugging loops relocate <em>run</em></strong> onto the infra and data stacks, where a diagnosis reruns cheaply; they are anomaly-driven, <em>measure</em> asks whether the anomaly disappears, and every ruled-out cause is recorded. <strong>The headroom loop repairs <em>measure</em></strong> for the whole run: the recipe loop moved from a pilot stopped at 1T tokens to a second at 3T to the main run, judging each by post-training headroom. Its <em>run</em> is the costly run itself, so it closes only a few times. <strong>Experience-to-metric loops build a <em>measure</em></strong> where none existed, giving classifiers, site discovery and crawling an explicit evaluation so agents can iterate.</p>
+
+    <p>Underneath sits the <strong>context infrastructure</strong>: per-layer loss, per-module gradient norms, expert load statistics, hyperparameter changes, mixture edits, infra diffs and checkpoint evaluations, at a volume nobody reads unaided. It records what failed and why. The paper puts the recursion here: each proposal starts from what earlier iterations ruled out. The waste it targets is re-investigating a question settled weeks earlier because nobody linked a symptom to its class of cause.</p>
+
+    <div class="fig" role="figure" aria-label="Six loops over a shared context infrastructure">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    CTX["Context infrastructure<br/>metrics, diffs, mixture edits,<br/>evals, negative results"]
+    CTX --> DBG["Debugging loops<br/>repair run"]
+    CTX --> HR["Headroom loop<br/>repair measure"]
+    CTX --> E2M["Experience-to-metric loops<br/>build measure"]
+    DBG --> INF["Infra debugging<br/>internal metrics to root cause"]
+    DBG --> DAT["Data debugging<br/>output patterns to data stage"]
+    HR --> REC["Recipe loop<br/>pilot 1T, pilot 3T, main 11.8T"]
+    E2M --> CLS["Classifier development"]
+    E2M --> SITE["Site discovery"]
+    E2M --> CRAWL["Crawl coverage"]
+    INF --> CTX
+    DAT --> CTX
+    REC --> CTX
+      </div>
+      <div class="caption">Three loop types, six concrete loops. Every loop reads from and writes back to the shared context, which is where the update step persists across iterations.</div>
+    </div>
+
+    <h2>The debugging loops in practice</h2>
+
+    <h3>Infra debugging: a load-balance anomaly</h3>
+    <p>In the first pilot, aggregate and per-layer MaxVio (expert load imbalance) both fell very low under a strong balancing penalty, suggesting over-balancing. In the second, layers 15 and 18 developed large, persistent violations behind a normal-looking aggregate. Agents correlated these trajectories with commits and configs and narrowed the cause to a change in the load-balance penalty implementation interacting with optimizer state. The fixes: load-balancing coefficient from 10<sup>-2</sup> to 10<sup>-4</sup>, learning rate from 2.7×10<sup>-3</sup> to 5×10<sup>-4</sup>, router parameters from Muon to AdamW, then global-batch balancing and no weight decay on norm and bias for the main run. Several changed together, so none is isolated. At a matched 3T tokens, layer-15 MaxVio had passed 14 in the revised pilot but sat around 5 in the main run. It still rose sharply over roughly 2.2 to 6T tokens, the same window in which downstream gains flattened, which the authors read as an internal metric warning before evaluation does.</p>
+
+    <h3>Data debugging: three bad output patterns</h3>
+    <p>Agents watching pilot outputs found three patterns: prompted with "deepseek", the model emitted something like an API key and then repeated a proxy-config block; asked for a dinner idea, it jumped into a fixed "Does this sentence make sense?" quiz; given a "New Example:" marker, it spawned endless near-identical word problems. These traced to badly cleaned config files in the code corpus, under-filtered synthetic QA data, and a synthetic-data prompt lacking diversity.</p>
+
+    <div class="fig" role="figure" aria-label="Data debugging loop">
+      <div class="panel-eyebrow">Data debugging loop, eight steps</div>
+      <div class="mermaid">
+flowchart TD
+    T["Bad pattern spotted<br/>in samples or evals"] --> C["Agent classifies<br/>each case"]
+    C --> D["Agent writes detectors<br/>scans 1,053 subsets"]
+    D --> P{"Human sets<br/>investigation priority"}
+    P --> TR["Agent traces subset<br/>to one of 6 pipelines"]
+    TR --> I["Agent inspects data<br/>at each of 30+ stages"]
+    I --> F["Agent proposes<br/>pipeline or data fix"]
+    F --> A{"Human approves?"}
+    A -->|"Rejected"| F
+    A -->|"Approved"| R["Apply fix<br/>re-evaluate model"]
+    R --> LOG["Record cause and<br/>ruled-out candidates"]
+      </div>
+      <div class="caption">Agents do detection, tracing and stage-by-stage inspection at scale; humans keep two decision points, triage priority and fix approval.</div>
+    </div>
+
+    <p>In total the loops produced five cross-stack diagnoses (load balancing, optimizer allocation, advertisements in web data, router-logit trends fixed by weight-decay exclusions, and a data-loader bug that broke sample order when resuming at a different data-parallel size). Diagnoses like these can take months, the authors say; with the context infrastructure they closed all five in about one month.</p>
+
+    <h2>The headroom loop: judging checkpoints by what they become</h2>
+
+    <p><strong>Tiny-SFT.</strong> Each checkpoint gets a fixed 6.33B-token fine-tune (about 2.00B tokens each of math, science and code, 0.331B of instruction following), then is scored on post-trained benchmarks. It exposed <em>false stagnation</em>: in Stage1-1 (4.1T to 7T tokens) the base average sat near 61 while post-SFT AVG13 rose from 65.34 to 66.83; in Stage1-3 (8.1T to 11.5T) the base hovered at 64 to 66 while post-SFT rose from 70.54 to 72.93. It also exposed <em>ranking disagreement</em>: Spearman correlation between base and post-SFT checkpoint rankings was 0.796 for 13 Stage1-1 checkpoints and 0.438 for 10 later ones. Step 159,000 ranked first on base and third after SFT; step 210,000 went from sixth to first. SFT used one seed, so small differences need caution.</p>
+
+    <p><strong>Learning aptitude.</strong> Fit score = b + k·log10(N/N0) over SFT checkpoints, where k is the gain per tenfold more data, so a model that starts lower can overtake one that learns slower. On BFCL Full, 801 started at 31.32 against Qwen3-30B-A3B's 40.04, but with slope 8.62 against 3.33 it led from step 697 and ended at 48.65 against 46.26. On SWE-bench Pro it led from the start and learned faster (slope 9.15 against 5.03).</p>
+
+    <p><strong>Max-over-protocols.</strong> The same benchmark scores very differently under perplexity, few-shot and zero-shot protocols, and the winner changes across checkpoints, so each checkpoint is scored under all of them and the maximum kept as a capability-ceiling estimate.</p>
+
+    <h2>Experience-to-metric loops and agentic data</h2>
+
+    <p>The classifier loop: a human defines the need, the strongest model labels an eval set, an agent tunes the labeling prompt against it, the prompt labels training data at scale, and a small classifier is distilled and evaluated. The eval measures agreement with the strong model, not humans. Over three iterations the ad-intent classifier went from 82.00 to 90.00 accuracy; all three classifiers dipped at v2 before improving, which is the case for keeping the eval in the loop. Site discovery expands seed sites through SEO link data with agent verification, measured by verified yield per round; crawl coverage compares retrieved pages with the SEO page-count estimate. Six data pipelines were built this way in under three months, with agents contributing 36 model-selection decisions.</p>
+
+    <p>Agents also produced data. Of 260K raw pull requests, 220K became executable tasks, rolled out across nine harnesses for about 2M trajectories; 55% passed verification, leaving 1.1M trajectories and more than 100B tokens (134B agentic tokens with other sources), used in the long-context stage. Agents also screened trajectories for hacks such as fetching the merged PR diff or deselecting failing tests.</p>
+
+    <h2>Results</h2>
+
+    <p>The recipe-loop progression is the closest thing to an internal ablation. At a matched 1T-token budget, the mean over 22 common benchmarks went from 47.78 (initial pilot) to 51.96 (revised pilot) to 56.83 (main run); at 3T, the main run reached 59.94 against the revised pilot's 56.48. Data and recipe changed together, so the authors credit the combined iterations rather than any single fix.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Base model comparison">
+      <div class="panel-eyebrow">Base against base (13 benchmarks, Table 7)</div>
+      <table>
+        <thead><tr><th>Model (base)</th><th>AVG</th><th>MMLU-Pro</th><th>HumanEval</th><th>GSM-8K</th><th>GPQA-Main</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen3.5-35B-A3B</td><td class="mono best">76.67</td><td class="mono">67.01</td><td class="mono">71.80</td><td class="mono">87.72</td><td class="mono best">55.58</td></tr>
+          <tr><td>801-30B-A3B</td><td class="mono">73.13</td><td class="mono">68.38</td><td class="mono best">78.81</td><td class="mono best">92.80</td><td class="mono">51.34</td></tr>
+          <tr><td>Nemotron-3.5-Lightning-30B-A3B</td><td class="mono">73.07</td><td class="mono best">69.13</td><td class="mono">69.97</td><td class="mono">91.36</td><td class="mono">51.12</td></tr>
+          <tr><td>Nemotron-3-Nano-30B-A3B</td><td class="mono">68.49</td><td class="mono">59.26</td><td class="mono">64.79</td><td class="mono">90.14</td><td class="mono">42.19</td></tr>
+          <tr><td>Qwen3-30B-A3B</td><td class="mono">66.16</td><td class="mono">45.15</td><td class="mono">71.95</td><td class="mono">82.79</td><td class="mono">33.26</td></tr>
+          <tr><td>Kimi-Linear-48B-A3B</td><td class="mono">64.37</td><td class="mono">49.56</td><td class="mono">68.14</td><td class="mono">88.86</td><td class="mono">25.22</td></tr>
+          <tr><td>Gemma-4-26B-A4B (max over protocols)</td><td class="mono">55.73</td><td class="mono">43.55</td><td class="mono">63.11</td><td class="mono">68.46</td><td class="mono">35.27</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>801 beats Nemotron-3.5-Lightning by only 0.06 points on the base average, a tie in practice; the gap over Qwen3-30B-A3B is 6.97. Under identical SFT (the same 6.33B tokens, no RL, for every base) the order holds: 801 scores AVG13 81.34, second to Qwen3.5-35B-A3B at 83.76, ahead of Nemotron-3.5-Lightning (79.88) and Qwen3 (78.27). On five specialized evaluations it leads with AVG5 28.70 against 20.54, driven by AA-LCR v1.1 (61.00) and SimpleQA-verified (34.50, after 8-gram decontamination). Its weak spots are LiveCodeBench v5 and IFEval Strict.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Agentic benchmarks">
+      <div class="panel-eyebrow">Lightweight SFT against full vendor post-training (Table 9)</div>
+      <table>
+        <thead><tr><th>Model</th><th>SWE-bench Verified</th><th>SWE-bench Pro</th><th>CyberGym</th><th>KernelBench</th><th>AVG</th></tr></thead>
+        <tbody>
+          <tr><td>801-30B-A3B Base+SFT</td><td class="mono">68.95</td><td class="mono">48.29</td><td class="mono">38.90</td><td class="mono best">77.60</td><td class="mono best">58.43</td></tr>
+          <tr><td>Flint-40B-A2.5B (coding-specialized)</td><td class="mono best">72.80</td><td class="mono best">53.01</td><td class="mono">33.91</td><td class="mono">41.20</td><td class="mono">50.23</td></tr>
+          <tr><td>K2-Horizon-MoVA-36B-A4B</td><td class="mono">64.15</td><td class="mono">44.19</td><td class="mono best">39.35</td><td class="mono">33.60</td><td class="mono">45.32</td></tr>
+          <tr><td>Qwen3.6-35B-A3B</td><td class="mono">71.65</td><td class="mono">45.28</td><td class="mono">24.22</td><td class="mono">37.20</td><td class="mono">44.59</td></tr>
+          <tr><td>Qwen3.5-35B-A3B</td><td class="mono">69.10</td><td class="mono">39.23</td><td class="mono">13.47</td><td class="mono">17.20</td><td class="mono">34.75</td></tr>
+          <tr><td>Nemotron-3.5-Lightning-30B-A3B</td><td class="mono">55.35</td><td class="mono">32.49</td><td class="mono">8.29</td><td class="mono">20.40</td><td class="mono">29.13</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The authors call this a headroom reference, not like-for-like. The average leans on KernelBench, where 801's 77.60 is 33.6 points above the next model (Gemma-4-26B-A4B-it at 44.00); on both SWE-bench variants it trails Flint.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">73.13</div><div class="label">Base AVG over 13 benchmarks, second of seven open bases, behind Qwen3.5-35B-A3B at 76.67</div></div>
+      <div class="receipt"><div class="num">47.78 → 56.83</div><div class="label">Mean over 22 benchmarks at a matched 1T tokens, initial pilot to main run</div></div>
+      <div class="receipt"><div class="num">58.43</div><div class="label">Agentic AVG after 6.33B-token SFT, highest among compared post-trained models</div></div>
+    </div>
+
+    <p>One engineering result stands out: an agent traced a slowdown (10% long samples could halve training speed) to straggling data-parallel ranks with heavy attention work, and attention-balanced sampling raised 256K-context throughput 2.26× (1,126 to 2,543 TGS) with benchmark differences inside run-to-run noise.</p>
+
+    <h2>What each loop type changes</h2>
+
+    <p>Debugging loops do not raise any score directly; they remove things that silently cap the run, and their output is as much a list of ruled-out causes as a fix. The headroom loop changes <em>what counts as progress</em>: once checkpoints are judged by post-SFT score and learning slope, a flat base curve stops being a reason to retune. The experience-to-metric loops change <em>who can do the work</em>: once a crawler has a coverage ratio, an agent can iterate on it. The context infrastructure is the only part that persists across all of them, which is why the recursion lives there rather than in any model.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior RSI work">
+      <div class="panel-eyebrow">Where the loop closes</div>
+      <table>
+        <thead><tr><th>System</th><th>Starting point</th><th>Trial cost</th><th>Signal</th><th>What improves</th></tr></thead>
+        <tbody>
+          <tr><td>autoresearch (Karpathy)</td><td>Toy-scale model</td><td>Minutes on one GPU</td><td>Validation loss</td><td>Training code</td></tr>
+          <tr><td>PostTrainBench</td><td>Existing base model</td><td>About 10 H100-hours</td><td>Benchmark score</td><td>Post-training recipe</td></tr>
+          <tr><td>SIA, DGM, Meta-Harness</td><td>Existing model</td><td>GPU-hours or API calls</td><td>Task verifier</td><td>Harness, sometimes weights</td></tr>
+          <tr><td class="best">No Second Run (this paper)</td><td>Random initialization</td><td>One run of hundreds of thousands of GPU-hours</td><td>Headroom proxies plus anomaly removal</td><td>Production system and organization</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>In this book, <a href="autoresearch.html">autoresearch</a> and <a href="posttrainbench.html">PostTrainBench</a> are the cheap-trial end the paper contrasts itself with, and <a href="sia.html">SIA</a> and <a href="dgm.html">the Darwin Gödel Machine</a> close a single score-driven loop. The <a href="rsi-survey.html">RSI survey</a> gives the wider map, and the <a href="winners-curse.html">Winner's Curse</a> note explains why optimizing hard on a weak signal misleads.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Nothing is cleanly ablated: data and recipe changed together between pilots and several infra fixes landed at once, so the 47.78 to 56.83 progression cannot be split by loop. Tiny-SFT used one seed, the optimizer comparisons are single runs, and classifier evals measure agreement with a strong model rather than humans. The agentic comparison is a headroom reference only. There is also no counterfactual for the team without agents, so "five diagnoses in a month instead of months" rests on the authors' experience, and the headroom proxies are validated against SFT, not full RL post-training.</p>
+
+    <h2>Future work</h2>
+
+    <p>The authors will release the base model and the SFT data as a headroom-evaluation resource, follow with full post-training, broaden evaluation, and apply learning aptitude to checkpoint selection within a run. They expect agent-built data like the 134B-token agentic pool to grow as a pre-training source.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>When the outer loop cannot repeat, close inner loops that can.</strong> Infra code, a data stage or a crawler can be rerun cheaply even when the run cannot.</li>
+      <li><strong>Negative results are the update step.</strong> Recording what was ruled out, and why, is what keeps a single-run project from rediscovering old problems.</li>
+      <li><strong>Today's score misleads about headroom.</strong> A 0.438 rank correlation between base and post-SFT checkpoints is a concrete warning against stopping or retuning on base scores.</li>
+      <li><strong>Aggregate metrics hide local failures.</strong> Aggregate MaxVio looked normal while two layers were badly imbalanced.</li>
+      <li><strong>A metric is what lets an agent take over a task.</strong> Data work became agent work once each step had an eval, and the v2 dip shows the eval catching regressions.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>First public account of RSI-style loops across an entire frontier pre-training run from scratch, with concrete failure cases.</li>
+          <li>Clear diagnosis of which RSI preconditions pre-training breaks, and a decomposition mapped step by step.</li>
+          <li>Competitive base model in three months, with open release of weights and SFT data planned.</li>
+          <li>Useful headroom tools (Tiny-SFT, learning aptitude, max-over-protocols) with evidence that base rankings mislead.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>No ablation separates the contribution of each loop or of the agents versus the team.</li>
+          <li>Single seeds for Tiny-SFT and single runs for optimizer comparisons.</li>
+          <li>Base lead over Nemotron-3.5-Lightning is 0.06 points; agentic average leans on one benchmark.</li>
+          <li>Headroom proxies are validated against SFT only, not against full RL post-training.</li>
+          <li>The context infrastructure is described but not specified enough to reproduce.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">MaxVio</td><td>A measure of how far expert load deviates from balanced; higher means more imbalance</td></tr>
+          <tr><td class="mono">Post-training headroom</td><td>How much a base checkpoint can still gain from SFT and RL, the real target of pre-training</td></tr>
+          <tr><td class="mono">Tiny-SFT</td><td>A fixed 6.33B-token fine-tune applied to each checkpoint to estimate its post-trained ability</td></tr>
+          <tr><td class="mono">Learning aptitude</td><td>Intercept and slope of a log-linear SFT learning curve; slope k is the gain per tenfold more data</td></tr>
+          <tr><td class="mono">Max-over-protocols</td><td>Score each benchmark under every protocol and keep the maximum, as a capability-ceiling estimate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Xiaojie Cai et al. (SII &amp; Xinxu AI), No Second Run: Does RSI Stop at Frontier Pre-training? (2026) · arXiv:2611.10719v1</li>
+        <li>Local copy · <code class="inline">papers/No Second Run- Does RSI Stop at Frontier Pre-training.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div></a>
+      <span class="spacer"></span>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

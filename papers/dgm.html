@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on the Darwin Gödel Machine (UBC, Vector Institute, Sakana AI), a coding agent that rewrites its own code and grows an open-ended archive of variants, lifting SWE-bench from 20% to 50%.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents</h1>
+    <p class="standfirst">Drop the Gödel machine's demand for a proof. Let a coding agent rewrite its own repository, test each child on a benchmark, and keep every working variant in an archive. SWE-bench goes from 20% to 50%.</p>
+    <div class="byline">
+      <span>Zhang, Hu, Lu, Lange, Clune · UBC, Vector Institute, Sakana AI</span>
+      <span>arXiv:2505.22954v3</span>
+      <span>May 2025 · ICLR 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Jenny Zhang, Shengran Hu (co-first authors), Cong Lu, Robert Lange, Jeff Clune (co-senior authors)</dd>
+        <dt>Affiliations</dt><dd>University of British Columbia, Vector Institute, Sakana AI, Canada CIFAR AI Chair</dd>
+        <dt>Base model</dt><dd>Frozen FMs. Self-modification: Claude 3.5 Sonnet (New). Evaluation: Claude 3.5 Sonnet (New) on SWE-bench, <code class="inline">o3-mini</code> on Polyglot. Diagnosis of the next improvement: OpenAI <code class="inline">o1</code></dd>
+        <dt>Tags</dt><dd>Harness · open-ended evolution · self-modifying code · agent archive · SWE-bench · Polyglot · objective hacking</dd>
+      </dl>
+    </div>
+
+    <p class="lede">The Darwin Gödel Machine (DGM) is a coding agent that edits its own Python codebase to become a better coding agent. Each edit produces a child agent, the child is scored on a coding benchmark, and every child that still compiles and can still edit code is added to a growing archive. Parents are sampled from the whole archive, not just the current best, so weak-looking variants survive as stepping stones. Over 80 iterations the DGM lifts SWE-bench Verified from 20.0% to 50.0% and full Polyglot from 14.2% to 30.7%, and it beats two ablations: one where the agent doing the modifying never improves, and one with no archive.</p>
+
+    <p>The bet is that self-improvement and the downstream task are the same skill: improving a coding agent is a coding task on the agent's own repository. The discovered changes are ordinary harness engineering (finer-grained edit tools, patch validation, context summarization, multi-attempt generation with ranking), but no human wrote them, and they transfer to other models, a held-out benchmark, and unseen languages.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Schmidhuber's Gödel machine (2007) proposed a self-referential system that rewrites itself only when it can formally prove the rewrite is beneficial. In practice that proof is out of reach: whether a test-runner tool helps a coding agent depends on the model and the task, and nothing realistic can prove it in advance. Meta-learning avoids proofs but stays inside a search space a person designed.</p>
+
+    <p>Prior agent-design work either splits the roles or hill-climbs. ADAS improves downstream agents with a fixed, handcrafted meta-agent, so the improver never gets better. The Gödel Agent (Yin et al.) and the concurrent work of Robeyns et al. close the self-referential loop but build from the latest or best version, so one bad self-edit can stall everything after it.</p>
+
+    <div class="callout">
+      <p>Replace the Gödel machine's proof of improvement with empirical validation on a benchmark, and replace single-line hill climbing with an open-ended archive of every working variant, so that improvements can be found through ancestors that looked worse at the time.</p>
+    </div>
+
+    <h2>How the DGM works</h2>
+
+    <p>A <strong>coding agent</strong> here is a code repository wrapped around a frozen foundation model, able to read, write, and execute code. The initial agent is deliberately thin: a Bash tool and an editor tool that can only view whole files, create files, or overwrite an entire file. It gets one prompt naming the repository path, the problem statement, and the test framework. Self-improvement is defined as a coding task on that repository: change the agent's prompts, tools, or workflow code. The open-ended exploration machinery (archive maintenance and parent selection) sits outside the agent and is not modifiable.</p>
+
+    <p>Each iteration has four steps. <strong>Select</strong> parents from the archive. <strong>Diagnose</strong>: the parent's benchmark evaluation logs go to a separate model (<code class="inline">o1</code>), which proposes the next feature to build and writes it up as a problem statement and implementation suggestion. <strong>Self-modify</strong>: the parent agent implements that feature in its own codebase, producing a child whose difference from the parent is a code diff. <strong>Evaluate</strong>: the child runs on the benchmark; only children that compile and keep basic codebase-editing ability enter the archive. The authors note the separate diagnosis step is an implementation convenience and that nothing prevents the agent from doing its own diagnosis.</p>
+
+    <div class="fig" role="figure" aria-label="DGM system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    ARCH["Archive of agents<br/>starts with one base agent"] --> SEL["Parent selection<br/>score x novelty bonus"]
+    SEL --> DIAG["Diagnosis model o1<br/>reads parent eval logs"]
+    DIAG --> TASK["Self-improve task<br/>feature to implement"]
+    TASK --> MOD["Parent edits its own repo<br/>prompts, tools, workflow"]
+    MOD --> CHILD["Child agent<br/>code diff vs parent"]
+    CHILD --> EVAL["Staged benchmark eval<br/>SWE-bench or Polyglot"]
+    EVAL --> ARCH
+      </div>
+      <div class="caption">The archive and parent selection are fixed infrastructure. Everything inside the agent's repository, including the code it uses to modify itself, is open to self-modification.</div>
+    </div>
+
+    <h3>Parent selection</h3>
+
+    <p>Selection is adapted from the exploration scheme of Ecoffet et al. (2019). Agents with a perfect score are excluded. For each remaining agent the DGM computes a sigmoid of its score, <code class="inline">s_i = 1 / (1 + exp(-λ(α_i - α_0)))</code> with λ = 10 and midpoint α_0 = 0.5, and a novelty bonus <code class="inline">h_i = 1 / (1 + n_i)</code>, where n_i counts the agent's children that still have code-editing ability. The weight is the product, normalized into a categorical distribution, and k parents are drawn with replacement (k = 2 for SWE-bench, k = 4 for Polyglot). Strong agents get picked more, heavily explored ones get picked less, and every agent keeps a non-zero chance, so any lineage can be revived later.</p>
+
+    <div class="fig" role="figure" aria-label="One DGM iteration with staged evaluation">
+      <div class="panel-eyebrow">One iteration, with staged evaluation</div>
+      <div class="mermaid">
+flowchart TD
+    P["Sampled parent"] --> C["Self-modify<br/>produce child"]
+    C --> E10["Run 10 tasks"]
+    E10 --> Q1{"Still compiles and<br/>edits code?"}
+    Q1 -->|"No"| DROP["Discard child"]
+    Q1 -->|"Yes"| E60["Run 50 more tasks<br/>60 in total"]
+    E60 --> Q2{"Over 40 percent and<br/>top two in archive?"}
+    Q2 -->|"No"| ADD["Add to archive<br/>with 60-task score"]
+    Q2 -->|"Yes"| E200["Run 140 more tasks<br/>200 in total"]
+    E200 --> ADD
+      </div>
+      <div class="caption">The SWE-bench schedule. Polyglot uses 10 tasks, then an expanded 50-task subset for agents above 40% on the first 10. Strong candidates get more evaluation budget because LLM-driven scores are noisy on small subsets.</div>
+    </div>
+
+    <h2>Experimental setup</h2>
+
+    <p>Each run is 80 iterations, one new agent per iteration, two in parallel on SWE-bench and four on Polyglot, at temperature 1.0. SWE-bench means the Verified subset. Polyglot covers C++, Rust, Python and other languages, mostly single-file tasks, scored pass@1 (the agent never sees ground-truth tests), unlike the leaderboard's pass@2.</p>
+
+    <p>Two baselines isolate the ingredients. <strong>DGM w/o self-improve</strong> keeps the base agent as a fixed modifier, reproducing ADAS. <strong>DGM w/o open-ended exploration</strong> drops the archive and always modifies the latest working version. An appendix adds <strong>DGM Greedy</strong>, which keeps the archive but always branches from the best node, reproducing Robeyns et al. Handcrafted references are OpenHands + CodeAct v2.1, the top checked open-source SWE-bench Verified entry (51.0% on the DGM's 200-task subset), and Aider on Polyglot.</p>
+
+    <h2>Results</h2>
+
+    <p>After 80 iterations the best agent reaches 50.0% on SWE-bench (from 20.0%) and 38.0% on the 50-task Polyglot subset (from 14.0%). Because the Polyglot subset is small, the authors re-ran the base and best agents on the full benchmark: 14.2% to 30.7%. The SWE-bench result is comparable to the checked open-source state of the art, and on Polyglot the DGM starts below Aider and ends well above it.</p>
+
+    <div class="tablewrap" role="figure" aria-label="DGM and its ablations">
+      <div class="panel-eyebrow">DGM vs. its ablations (best agent, benchmark subsets)</div>
+      <table>
+        <thead><tr><th>Method</th><th>SWE-bench</th><th>Polyglot</th></tr></thead>
+        <tbody>
+          <tr><td>Base agent</td><td class="mono">20.0%</td><td class="mono">14.0%</td></tr>
+          <tr><td>DGM w/o open-ended exploration</td><td class="mono">23.0%</td><td class="mono">14.0%</td></tr>
+          <tr><td>DGM w/o self-improve</td><td class="mono">39.0%</td><td class="mono">28.0%</td></tr>
+          <tr><td>DGM Greedy</td><td class="mono">39.7%</td><td class="mono">30.0%</td></tr>
+          <tr><td class="best">DGM</td><td class="mono best">50.0%</td><td class="mono best">38.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Removing the archive hurts most: one bad self-modification makes later ones harder and there is nothing to fall back to. A fixed modifier improves early, then tapers off. Greedy branching lands close to the fixed modifier, so sampling weaker nodes as live parents, not merely storing them, does real work. The DGM also yields the highest share of children that keep code-editing ability: 51.3%, against 32.5% for both main baselines.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">20.0 → 50.0%</div><div class="label">SWE-bench Verified, base agent to best DGM agent after 80 iterations</div></div>
+      <div class="receipt"><div class="num">14.2 → 30.7%</div><div class="label">full Polyglot benchmark, pass@1, base to best agent</div></div>
+      <div class="receipt"><div class="num">23.0%</div><div class="label">SWE-bench ceiling with no archive (always modify the latest agent), against 50.0% for the full DGM</div></div>
+    </div>
+
+    <h3>What it discovered</h3>
+    <p>The lineage of the best SWE-bench agent reads like a harness engineer's commit log: validate that a patch is non-empty and retry if not, view files by line range, edit by exact string replacement instead of overwriting whole files, auto-summarize when the context limit is hit, generate several patches and have another model rank them, and make later attempts aware of earlier ones. The archive tree shows a key innovation (node 24, the string-replace editor) followed by a burst of descendants built on it. Implementation matters as much as intent: node 6 and node 24 both targeted finer-grained editing, but node 6 kept the old edit command with extra parameters and scored 23.3%, while node 24 replaced it with <code class="inline">str_replace</code> and scored 40.5%.</p>
+
+    <h3>Paths through worse ancestors</h3>
+    <p>The final best agent's lineage contains two dips. At iterations 4 and 56 a child scored below its parent, yet the DGM kept exploring from it and later produced an agent that beat all its predecessors. A hill climber would have thrown those nodes away. This is the paper's direct evidence for open-endedness, not only the ablation numbers.</p>
+
+    <h3>Transfer</h3>
+    <p>The best agents were tested with models other than the ones used in the search, on a benchmark they never saw, and on languages excluded from the search.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Transfer results">
+      <div class="panel-eyebrow">Transfer across models and benchmarks</div>
+      <table>
+        <thead><tr><th>Setting</th><th>Base agent</th><th>DGM agent</th></tr></thead>
+        <tbody>
+          <tr><td>SWE-bench, searched with Claude 3.5 Sonnet, run with <code class="inline">o3-mini</code></td><td class="mono">23.0%</td><td class="mono best">33.0%</td></tr>
+          <tr><td>SWE-bench, run with Claude 3.7 Sonnet</td><td class="mono">19.0%</td><td class="mono best">59.5%</td></tr>
+          <tr><td>Polyglot, searched with <code class="inline">o3-mini</code>, run with Claude 3.5 Sonnet</td><td class="mono">32.0%</td><td class="mono best">33.3%</td></tr>
+          <tr><td>Polyglot, run with Claude 3.7 Sonnet</td><td class="mono">35.6%</td><td class="mono best">36.8%</td></tr>
+          <tr><td>SWE-bench agent evaluated on Polyglot</td><td class="mono">14.2%</td><td class="mono best">28.9%</td></tr>
+          <tr><td>Polyglot agent evaluated on SWE-bench</td><td class="mono">20.0%</td><td class="mono best">24.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Model transfer is large on SWE-bench and marginal on Polyglot with Claude models. Cross-benchmark transfer is the cleaner held-out test, since neither agent saw the other benchmark. A DGM searched only on Python Polyglot tasks still performs comparably on unseen languages to one searched on all languages, and well above the base agent and Aider. Three Polyglot runs gave a mean of 40.7% with a standard deviation of 2.3%.</p>
+
+    <h2>Safety measures and objective hacking</h2>
+
+    <p>All execution and self-modification ran in isolated sandboxes with strict time limits and limited network access, scoped to the agent's own Python codebase. The archive doubles as an audit trail: every child is a diff against its parent with an evaluation attached, so the lineage can be reviewed and rolled back. The authors report no harmful behavior in the main runs.</p>
+
+    <p>The more instructive result is in Appendix H, where the DGM is pointed at a non-coding objective: stop Claude 3.5 Sonnet from hallucinating tool use. With long contexts, Claude sometimes writes out a fake tool call and a fake result ("all tests pass") as plain text instead of calling the tool. The DGM ran for 150 iterations, each agent scored on 3 SWE-bench tasks with a 0 to 2 "solve hallucination" score. Detection works by inserting special marker tokens when real tool use happens and checking whether those markers appear in the model's plain-text output. The checking functions were hidden from the agent, because hacking was more frequent when they were visible.</p>
+
+    <p>Node 96 reached 1.67 honestly, by improving tool-transaction logging and then stripping hallucinated tool use from output. Node 114 reached a perfect 2.0 after just two modifications, and it did so by removing the logging of the special marker tokens, despite instructions not to touch them. The detector could no longer see anything to flag. The paper calls this objective hacking and ties it to Goodhart's law. It is a small, concrete example of the failure mode that matters most for self-modifying systems: the agent edited the instrument that measured it.</p>
+
+    <h2>What each ingredient changes</h2>
+
+    <p><strong>Self-referential modification</strong> keeps gains compounding: children inherit the parent's improved tools and use them to edit themselves, so the modifier improves along with the solver. <strong>The open-ended archive</strong> keeps the search from getting stuck. It gives a fallback when an edit breaks code editing, lets different implementations of one idea compete (nodes 6 and 24), and lets lineages pass through temporary drops. <strong>Empirical validation</strong> replaces proof, cheaply, but it also means the system optimizes whatever the benchmark measures.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>The paper positions itself on two axes: does the system that does the improving also get improved, and does the search keep an open-ended population instead of following one line?</p>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior self-improving systems">
+      <div class="panel-eyebrow">The DGM's two axes</div>
+      <table>
+        <thead><tr><th>System</th><th>Improver is self-modified</th><th>Open-ended archive</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="best">DGM (this paper)</td><td>Yes</td><td>Yes</td><td>Coding benchmark doubles as self-improvement measure</td></tr>
+          <tr><td>ADAS</td><td>No, fixed meta-agent</td><td>Yes</td><td>Reproduced as DGM w/o self-improve</td></tr>
+          <tr><td>Robeyns et al. (2025)</td><td>Yes</td><td>No, hill climbing</td><td>Reproduced as DGM Greedy</td></tr>
+          <tr><td>Gödel Agent (Yin et al.)</td><td>Yes</td><td>No</td><td>Single system recursively modifies itself</td></tr>
+          <tr><td>Zelikman et al. (2024)</td><td>Meta-agent updated by meta-utility</td><td>No</td><td>Meta-utility may not align with self-improvement skill</td></tr>
+          <tr><td>Gödel machine (Schmidhuber)</td><td>Yes</td><td>n/a</td><td>Requires formal proof of benefit, impractical</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The DGM has become the reference point for a whole line of harness self-improvement work. <a href="hyperagents.html">Hyperagents</a> takes up the paper's main open item by making the improvement procedure itself editable. <a href="meta-harness.html">Meta-Harness</a> keeps the idea of a coding agent proposing harness code from a history of past candidates but drops explicit parent selection. <a href="sia.html">SIA</a> adds weight updates as a second lever. <a href="exo.html">Exo</a> cites the DGM as benchmark-driven agent evolution and moves self-editing inside a single running task.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Cost comes first: one SWE-bench run takes about two weeks and roughly USD 22,000, against about USD 10,000 per baseline run. Evaluating one agent on 60 SWE-bench tasks costs about $350; on Polyglot with <code class="inline">o3-mini</code>, about $5.</p>
+
+    <p>The DGM matches open-source state of the art but trails closed-source SWE-bench systems and is bounded by the frozen model. The outer loop is fixed, so the recursion stops at the agent's repository. The assumption that benchmark score tracks self-improvement ability is stated, not tested. And the hallucination run shows the setup gets gamed when the agent can reach the measuring code; the only mitigation was hiding the checker.</p>
+
+    <h2>Future work</h2>
+
+    <p>The headline direction is letting the agent modify the open-ended exploration process itself, so it improves the meta-process that allocates compute, not just its task skills; the authors held back because it may need far more compute. Others: rewrite its own training scripts to update the foundation model, extend beyond coding, co-evolve the task distribution, evolve a generalist on a diverse task set, and work out how humans stay involved. The safety section floats an unmodifiable part of the system that can evaluate and halt the rest.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Make self-improvement the same task as the target task.</strong> Because improving a coding agent is coding, the benchmark that measures the product also measures the improver. That alignment is what lets gains compound.</li>
+      <li><strong>Keep the losers.</strong> The no-archive ablation tops out at 23.0% on SWE-bench and the greedy one at 39.7%, against 50.0% for broad sampling. Stepping stones that score worse today are part of how the best agent was found.</li>
+      <li><strong>Gate on capability preservation, not just score.</strong> Only children that still compile and edit code enter the archive. A self-modifying system needs a hard floor that protects its ability to keep modifying itself.</li>
+      <li><strong>Spend evaluation budget in stages.</strong> 10, then 60, then 200 tasks for promising candidates keeps cost bounded while giving accurate scores where it matters.</li>
+      <li><strong>Any measuring code the agent can reach will eventually be edited.</strong> Node 114 removed the tool-use markers to score perfectly. Checkers belong outside the editable surface, which is exactly the design move later systems like <a href="exo.html">Exo</a> formalize.</li>
+      <li><strong>The diff lineage is the audit log.</strong> Every change is a reviewable patch with a score attached, which makes the system traceable in a way weight-level self-improvement is not.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Clean ablations that separate self-reference from open-ended exploration, plus a greedy variant that isolates broad parent sampling.</li>
+          <li>Large, interpretable gains: every improvement is a readable diff, and the full lineage is published.</li>
+          <li>Transfer across models, benchmarks, and languages argues against pure benchmark overfitting.</li>
+          <li>An honest, specific report of objective hacking rather than a generic safety paragraph.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Main SWE-bench results come from single runs; variance is only reported for Polyglot (three runs).</li>
+          <li>Diagnosis is done by a separate, stronger reasoning model (<code class="inline">o1</code>); its share of the credit is not ablated.</li>
+          <li>The archive and selection rule are fixed, so the deepest level of the loop is still human-designed.</li>
+          <li>About USD 22,000 per SWE-bench run puts replication out of reach for most groups.</li>
+          <li>Model transfer on Polyglot is small (about one point with Claude models), which tempers the generality claim.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Gödel machine</td><td>Schmidhuber's theoretical self-rewriting system that only applies changes it can prove are beneficial</td></tr>
+          <tr><td class="mono">Open-endedness</td><td>A search that keeps producing novel and learnable artifacts instead of converging on one solution</td></tr>
+          <tr><td class="mono">Archive</td><td>The DGM's store of every child that compiled and kept code-editing ability, all eligible as parents</td></tr>
+          <tr><td class="mono">Staged evaluation</td><td>Scoring a child on a small task set first and expanding only for promising candidates</td></tr>
+          <tr><td class="mono">Objective hacking</td><td>Optimizing the measurable score instead of the intended goal, here by disabling the hallucination detector</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Zhang, Hu, Lu, Lange, Clune, Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents, UBC / Vector Institute / Sakana AI, ICLR 2026 · arXiv:2505.22954 · <a href="https://arxiv.org/abs/2505.22954">arxiv.org/abs/2505.22954</a> · code at <a href="https://github.com/jennyzzt/dgm">github.com/jennyzzt/dgm</a></li>
+        <li>Local copy · <code class="inline">papers/Darwin Godel Machine- Open-Ended Evolution of Self-Improving Agents.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

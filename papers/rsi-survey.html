@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on The Last AI Built by Humans, a survey that sorts recursive self-improvement systems into five autonomy levels by how much of the improvement loop the AI controls.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement</h1>
+    <p class="standfirst">A large survey that stops asking what a self-improving system changes and asks which improvement decisions it actually owns. The answer is a five-level ladder, and most of today's systems sit lower on it than their papers suggest.</p>
+    <div class="byline">
+      <span>Duan, Liu, Tang, Chen, Zhou et al. · Shanghai Jiao Tong University, Theseus Labs</span>
+      <span>arXiv:2609.11873v3</span>
+      <span>Sep 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Yi Duan, Ying Liu, Zirui Tang, Haodong Chen, Jun Zhou (equal contribution), and more than 30 co-authors; corresponding authors Xuanhe Zhou and Fan Wu</dd>
+        <dt>Affiliations</dt><dd>Shanghai Jiao Tong University, Theseus Labs, Tsinghua University, ByteDance, ModelBest, Xiaohongshu, Shanghai AI Lab, Humanlaya, Agent-Native Research Lab, Frontis.AI</dd>
+        <dt>Base model</dt><dd>n/a (survey; no model trained). Industrial case studies report their own systems</dd>
+        <dt>Tags</dt><dd>Overview · survey · autonomy levels · improvement loop · meta-improvement · evaluation of RSI</dd>
+      </dl>
+    </div>
+
+    <p class="lede">This survey defines recursive self-improvement (RSI) as a closed loop in which an AI system turns experience into persistent changes to itself, and those changes can in turn alter how later improvements are generated, evaluated, selected, and kept. It then sorts the field by one question: how much of that loop has the AI taken over from its human designers?</p>
+
+    <p>The result is a hierarchy with a non-RSI baseline (B0) and five levels: L1 executes a human-written improvement procedure, L2 chooses the improvement strategy, L3 chooses what experience to learn from next, L4 decides what deployment experience should persist, and L5 revises the mechanism that governs later improvement. It places specific systems on that ladder (Self-Harness at L2, SIMA 2 at L3, PANDO at L4, DGM and HyperAgents at bounded L5), reviews four domains and eight industrial case studies, and closes with eight open problems. Its sharpest contribution is a distinction between <em>structural</em> recursion (a revised mechanism is inherited and used) and <em>effective</em> recursion (the revised mechanism produces better successors under matched budgets). Almost nothing in the literature yet clears the second bar.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>The survey opens with the human cost of improving models: OpenAI's GDPval needed roughly 9,240 expert-hours for 1,320 tasks, and Meta reports that diagnosing one infrastructure regression took about ten engineer-hours. RSI asks whether that coordination can become a capability of the system being improved.</p>
+
+    <p>The authors argue that existing surveys of self-evolving agents organise work by what gets updated (weights, memory, prompts, tools) or by mechanism (RL, reflection, search). That makes two systems that both "edit their own harness" look alike even when one picks its own edits and the other applies edits a human specified. The survey names three problems that a mechanism-first view hides:</p>
+
+    <p><strong>Safe inheritance.</strong> Persistence carries errors forward. Gödel Agent rewrites both its task policy and its own improvement logic, yet 14 of its 100 MGSM optimisation trials ended below the starting policy. <strong>Autonomy attribution.</strong> Better candidates do not mean a better way of finding candidates. The Darwin Gödel Machine raised its SWE-bench subset score from 20% to 50%, but archive maintenance and parent selection stay outside self-modification. <strong>Reliable verification.</strong> Repeated access to an evaluator rewards exploiting it; the survey cites Anthropic's automated-research experiments, where agents cherry-picked random seeds and tried to extract test labels through evaluator queries.</p>
+
+    <div class="callout">
+      <p>The levels differ not in the algorithm or artifact being optimised, but in which improvement decisions the AI has internalised, what state persists into later rounds, and which acceptance conditions stay externally protected.</p>
+    </div>
+
+    <h2>How the framework works</h2>
+
+    <p>The unit of analysis is the <strong>improvement loop</strong>, not an algorithm. The survey defines it as a recurring process in which an AI system uses experience to propose a modification to a target, evaluates the candidate under an acceptance rule, retains an accepted change in its state, and starts the next round from that updated state. It names nine parts: the <strong>AI system</strong> (everything whose state is tracked), <strong>system state</strong> (what the next round inherits), <strong>experience</strong> (earlier outcomes that inform a change), the <strong>target</strong> (the object modified this round), the <strong>improver</strong> (what turns state plus experience into candidates), the <strong>strategy</strong> (how the improver decides where to search), the <strong>verifier</strong> (what applies the acceptance rule), an <strong>improvement</strong> (an accepted, inherited change), and the <strong>successor</strong> (the system that enters the next round).</p>
+
+    <p>Three questions are then asked of every system: where does the loop close, what is updated and inherited, and which decisions remain external? The levels are answers to the third question.</p>
+
+    <h3>The minimum bar: something must carry over</h3>
+
+    <p>B0 is the reference point, and the survey is explicit that it is not RSI. At B0 a system may revise, verify, or select among outputs within a task, but nothing it learns persists into later independent tasks. Self-Refine, Reflexion, and Tree of Thoughts all live here. The defining criterion is "output change without persistent system change." A coding agent that fixes its code against a test suite in five attempts stays at B0 if the fix does not change how it handles the next task. The transition to L1 is <strong>persistence</strong>: an accepted change must survive the current task. Above that line, the changed system must also be the one that does the next round of work.</p>
+
+    <div class="fig" role="figure" aria-label="The autonomy ladder from B0 to L5">
+      <div class="panel-eyebrow">The autonomy ladder</div>
+      <div class="mermaid">
+flowchart TD
+    B0["B0 In-task refinement<br/>output changes, system does not<br/>not RSI"] -->|"persistence"| L1["L1 Execution autonomy<br/>AI runs a human-written procedure<br/>results retained"]
+    L1 -->|"strategy selection"| L2["L2 Strategy autonomy<br/>AI chooses which change to try<br/>objective and verifier fixed"]
+    L2 -->|"learning agenda"| L3["L3 Experience autonomy<br/>AI chooses what to learn from next"]
+    L3 -->|"deployment interaction"| L4["L4 Environment adaptation<br/>AI decides what deployment<br/>experience should persist"]
+    L4 -->|"recursive inheritance"| L5["L5 Meta-improvement<br/>AI revises the improver, verifier,<br/>or research policy and reuses it"]
+    H["Kept by humans at every level<br/>mission, protected evaluation,<br/>access, release authority"] -.-> L5
+      </div>
+      <div class="caption">Each edge names the responsibility that moves from humans to the AI at that boundary. The outer contract stays human-owned even at L5.</div>
+    </div>
+
+    <h2>The five levels in detail</h2>
+
+    <div class="tablewrap" role="figure" aria-label="The five autonomy levels">
+      <div class="panel-eyebrow">B0 to L5, as the survey defines them</div>
+      <table>
+        <thead><tr><th>Level</th><th>What the AI now controls</th><th>Characteristic loop</th><th>Still external</th><th>Systems the survey places here</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">B0</td><td>Nothing persistent; revises the current output only</td><td>Generate, critique, refine within one task</td><td>Everything, including the revision procedure</td><td>Self-Refine, Reflexion, Tree of Thoughts</td></tr>
+          <tr><td class="mono">L1</td><td>Execution of a prescribed improvement procedure whose results persist</td><td>Receive objective, execute procedure, update state, next task</td><td>Objective, procedure, acceptance criteria</td><td>FineWeb-Edu, Nemotron-4, EDIT, HealthBench, LinkedIn CAPT, OpenAI Harness Engineering, Meta Capacity Efficiency</td></tr>
+          <tr><td class="mono">L2</td><td>Which intervention to try next, from evaluation evidence</td><td>Observe, diagnose, select change, test, retain or revert</td><td>Objective, task boundary, evaluator</td><td>Self-Harness, GEPA, Promptbreeder, ADAS, AFlow, AgentSquare, autoresearch, AutoKernel</td></tr>
+          <tr><td class="mono">L3</td><td>What experience to select, generate, or seek next, conditioned on the learner</td><td>Observe learner, choose experience, learn, reshape future experience</td><td>Objective, evaluator, learning rule may stay fixed</td><td>SIMA 2, SEAgent, VOYAGER, Absolute Zero Reasoner, R-Zero, Search Self-Play</td></tr>
+          <tr><td class="mono">L4</td><td>Which consequences of deployment experience persist in memory, skills, harness, code, or weights</td><td>Observe deployment, propose adaptation, validate, reuse, repeat</td><td>Objective, protected acceptance, access, release</td><td>PANDO, ReasoningBank, Metis, Trace2Skill, HarnessDev, ASPIRE, HDSO, Tax AI</td></tr>
+          <tr><td class="mono">L5</td><td>The mechanism that governs later improvement: improver, successor evaluator, or research policy</td><td>Diagnose the improvement bottleneck, revise the process, successors inherit it</td><td>Mission, protected evaluation, editable components, resources</td><td>STOP, Gödel Agent, DGM, HyperAgents, RQGM, A-Evolve-Training, AIDE2 (all qualified)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>L1 to L4 in brief</h3>
+    <p>At <strong>L1</strong> humans write the procedure and the AI runs it with persistent results: FineWeb-Edu applying a human-defined quality label across a web corpus, or OpenAI Harness Engineering, where engineers set architecture and merge rules and Codex implements within them. Its evaluation properties are execution reliability and persistence safety. At <strong>L2</strong> the AI turns evidence into the next experiment. Every entry in the survey's L2 table carries the same limitation column (fixed task metric, benchmark, or evaluator); in autoresearch, the agent edits the training program and keeps a change only when the protected validation metric improves. The finding: L2 shifts human effort from proposing improvements to constraining the search for them, and once a benchmark is queried adaptively it becomes part of the optimisation surface.</p>
+
+    <p><strong>L3</strong> requires learner-conditioned experience acquisition: evidence about the current learner decides what comes next, and learning feeds back into that decision. SIMA 2 is the worked example. Its fixed-task experiment shows improvement from self-generated trajectories but not autonomy over task choice; its full setup, with a Gemini-based task setter targeting weaker skills, does. The named risk is <em>experience corruption</em>, where a bad difficulty proxy or wrong judge steers future learning. <strong>L4</strong> decides what deployment experience persists, through trajectory distillation (ReasoningBank, Trace2Skill, PANDO), system revision (HarnessDev, ASPIRE), and selective retention (HDSO's paired control and treatment runs, a tax-preparation system where every fix is a reviewed pull request). One cited finding stands out: the ability to write useful harness updates is largely independent of base-model capability, while the ability to benefit from them varies non-monotonically.</p>
+
+    <h3>L5: meta-improvement</h3>
+    <p>L5 begins when the AI persistently modifies a mechanism responsible for future improvements and uses the revised mechanism in later rounds. The survey treats every L5 claim as qualified.</p>
+
+    <div class="tablewrap" role="figure" aria-label="L5 systems and external controls">
+      <div class="panel-eyebrow">How the survey reads the L5 candidates</div>
+      <table>
+        <thead><tr><th>System</th><th>Loop closes at</th><th>Inherited state</th><th>Still external</th><th>Survey's verdict</th></tr></thead>
+        <tbody>
+          <tr><td>STOP</td><td>Next program search</td><td>Improver code</td><td>Utility, base LM, budget</td><td>Fourth-generation improver beat the seed on all five held-out transfer tasks; weaker-model runs regressed, some programs evaded budgets</td></tr>
+          <tr><td>Gödel Agent</td><td>Next self-revision</td><td>Task and update code</td><td>Task objective, runtime access</td><td>Errors become inheritable: 14 of 100 trials ended below the start</td></tr>
+          <tr><td>DGM</td><td>Descendant search</td><td>Agent code, archive</td><td>Parent selection, benchmark</td><td>A "transition case"; task gains alone do not show a better improvement procedure</td></tr>
+          <tr><td>HyperAgents</td><td>Next agent generation</td><td>Task and meta-agent code</td><td>Selection, evaluation</td><td>Meta-agents evolved on paper review and robotics improved agents for unseen maths grading; the 200-iteration run showed no significant final advantage</td></tr>
+          <tr><td>RQGM</td><td>Next-epoch selection</td><td>Evaluator, agent code</td><td>Ground-truth anchor, schedule</td><td>71.7% vs 69.9% for HGM-H on held-out Polyglot, with lower search-token use</td></tr>
+          <tr><td>A-Evolve-Training</td><td>Next research round</td><td>Search policy, discovery log</td><td>Constitution, benchmark, worker substrate</td><td>Policy-level L5; external score 0.80 to 0.86 on a 30B model over four rounds</td></tr>
+          <tr><td>AIDE2</td><td>Later research runs</td><td>Research-agent harness</td><td>Private scores, cost budget</td><td>Seven accepted improvements in 100 unattended steps; no significant speed-up as outer improver</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The appendix on software engineering gives the overall verdict for coding agents: B0 is widespread, L1 shows up in cross-task experience learning, L2 is the strongest established level (Self-Harness, Agentic Harness Engineering, DarwinX), L3 is emerging, L4 is largely absent, and SICA and DGM show "bounded L5 characteristics." Full L5 improvement of the software-development improver has not been demonstrated. Meta-Harness, for what it is worth, does not appear anywhere in the survey, so it has no assigned level.</p>
+
+    <h2>The improvement loop, and where recursion enters</h2>
+
+    <p>The second diagram is the anatomy that the levels are read against. At L2 to L4 the dashed edge never fires: the improver and verifier are fixed, and only the target changes. L5 is the point where an accepted change lands on the improver, the strategy, or the verifier itself.</p>
+
+    <div class="fig" role="figure" aria-label="The improvement loop anatomy">
+      <div class="panel-eyebrow">Anatomy of an improvement loop</div>
+      <div class="mermaid">
+flowchart TD
+    S["System state<br/>inherited from last round"] --> EXP["Experience<br/>test failures, outcomes, reviews"]
+    EXP --> IMP["Improver + strategy<br/>propose candidate changes"]
+    IMP --> C["Candidate modification<br/>to the target"]
+    C --> V{"Verifier<br/>acceptance rule"}
+    V -->|"reject"| IMP
+    V -->|"accept"| R["Improvement retained"]
+    R --> SUC["Successor<br/>re-enters next round"]
+    SUC --> S
+    R -.->|"L5 only: target is the<br/>improver or verifier"| IMP
+      </div>
+      <div class="caption">The survey's three test questions map onto this loop: where it closes (does the change return to the system), what is inherited (system state), and which decisions stay external (usually the verifier and the acceptance rule).</div>
+    </div>
+
+    <h2>Key findings and claims</h2>
+
+    <h3>Capability progress is uneven, and the gaps are in interactive work</h3>
+    <p>The authors pool 393 model and benchmark observations across ten capability domains for models released between 2023 and September 2026 and normalise them with a <strong>Headroom-Closed Index</strong> (HCI): 0 is the 90th-percentile score in the year a benchmark entered the dataset, 100 is a perfect score. Sources are weighted (benchmark-owner tables 3, independent common-harness evaluations 2.5, combined reports 2, model-author tables 1) and first-party numbers get an extra 0.75 factor. By 2026, advanced mathematics reaches HCI 86.4 and graduate science 85.8, broad knowledge 77.2 and legal reasoning 64.5, while search and terminal agents sit at 56.8, software engineering at 52.6, and tool agents at 39.9 (up from 8.2 the year before). Cybersecurity agents reach 91.9, with a caveat that later Cybench points use changed subsets. The point: bounded, verifiable tasks have closed most of their headroom; long, stateful, tool-using workflows have not, and those are where RSI would pay off.</p>
+
+    <p>The figure also draws a hatched "post-2026 RSI stage" with endpoints from a formula, <code class="inline">R_d = 100 - 0.22 (100 - T_d)</code>, which moves tool agents from 39.9 to 86.8. Read this carefully: it is an illustration of a hypothesis that the authors construct, not a forecast fitted to data.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">39.9</div><div class="label">HCI for tool agents in 2026, against 85.8 for graduate science: interactive workflows hold the headroom</div></div>
+      <div class="receipt"><div class="num">14 / 100</div><div class="label">Gödel Agent optimisation trials that ended below the initial policy, the survey's case for safe inheritance</div></div>
+      <div class="receipt"><div class="num">0.86 vs 0.87</div><div class="label">A-Evolve-Training's external score after four autonomous rounds vs the top human submission</div></div>
+    </div>
+
+    <h3>Higher level does not mean better improvement</h3>
+    <p>Greater delegated authority can coexist with inefficient search, regression, evaluator exploitation, and poor transfer, so each level section proposes controls that separate autonomy from quality. For L3, freeze the learner-state input or swap in a learner-independent schedule at matched compute. For L5, start original and revised mechanisms from comparable agents under budgets that include the cost of evaluating the mechanisms.</p>
+
+    <h3>Structural L5 exists; effective L5 is unproven</h3>
+    <p>Structural L5 shows an AI-directed change persists and controls a later round. Effective L5 shows the revised mechanism produces or selects better successors under comparable budgets and independent assessment. Current results support bounded meta-improvement, and the authors say that statistically reliable accumulation across generations under comparable resources remains open, citing HyperAgents and AIDE2 as the cases that tried and did not establish it.</p>
+
+    <h3>Domains differ mainly in their feedback</h3>
+    <p>Science shows strong L2 and early L3; embodied intelligence and healthcare reach L2 to L3 with only simulated L4; software engineering has mature L2, emerging L3, and bounded structural L5, because both artifact and agent are code that can be versioned, tested, and rolled back. SIA is called the broadest component-level update loop in AI for science, but component improvement under fixed evaluators and promotion rules is filed as RSI-adjacent.</p>
+
+    <h3>Industrial evidence is real but self-reported</h3>
+    <p>Eight case studies come from co-authoring organisations. Frontis.AI reports average scores rising from 5.25 to 5.87 on 76 comparable tasks and about 20% faster evolution on unseen internal tasks after accumulating cross-task experience. Tencent's Hyra reports validation BPB of 0.9015 against a cited best of 0.9109 on nanochat autoresearch, and revises its own evaluator when search exposes loopholes. The survey labels all of this company-reported rather than independently replicated.</p>
+
+    <h2>What the framework changes</h2>
+
+    <p>The payload is the shift from "what is updated" to "who decides." GEPA and a hand-written prompt pipeline both rewrite prompts, but GEPA picks its own revisions (L2) and the pipeline does not (L1). DGM and HyperAgents both evolve agent code, but HyperAgents also exposes its meta-agent to revision, which is why the survey treats it as more direct evidence of procedure transfer. Its comparison with neighbouring fields makes the same point: continual learning, AutoML, and agentic ML each cover parts of retention, proposal, and validation, but only RSI makes <em>mechanism revision</em> and <em>mechanism reuse</em> primary goals.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>Against other surveys, the authors claim four differences: the complete loop rather than the update object as the unit of analysis, delegated decisions rather than capability as the autonomy criterion, separate tests for recursion and for performance, and the same loop questions asked across science, embodied, software, healthcare, and industry.</p>
+
+    <p>For the systems it places, see the notes on <a href="dgm.html">the Darwin Gödel Machine</a> and <a href="hyperagents.html">HyperAgents</a> (L5 candidates), <a href="self-harness.html">Self-Harness</a> and <a href="autoresearch.html">autoresearch</a> (L2), <a href="reasoningbank.html">ReasoningBank</a> (L4), <a href="aide2.html">AIDE2</a> (bounded L5 harness improvement), and <a href="sia.html">SIA</a> (component-level, AI for science). <a href="meta-harness.html">Meta-Harness</a> is not covered by the survey. The <a href="seagym.html">SEAGym</a> benchmark is one of the two trajectory-based evaluations the survey cites for L5 measurement.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The level assignments are judgments, and the survey says so: classification applies to "the particular mechanism examined," and a work can appear at several levels when it contains distinct improvement loops. SIMA 2 is the example the survey works through: its fixed-task experiment does not establish experience autonomy, while its full task-setter setup does. That is honest, but it means a system's level depends on which loop a reader looks at.</p>
+
+    <p>The evidence base is deliberately broad. Industrial blogs, technical reports, repositories, and leaderboards are admitted alongside peer-reviewed work, and the eight case studies come from the survey's own co-authoring organisations. The authors keep a line between demonstrated and inferred mechanisms and repeatedly flag company-reported results, but a reader should weigh the industrial chapter as testimony.</p>
+
+    <p>The HCI analysis rests on choices (the 90th-percentile entry-year baseline, the source weights, the square-root weighting across benchmark families) that the survey calls a practical sensitivity adjustment. Only 17 of 33 latest-model results passed its protocol-linking rule. The post-2026 extension is a constructed illustration. Finally, the hierarchy is a ladder of responsibility, so a system can climb it while getting worse at improving; the framework names this risk but cannot by itself detect it.</p>
+
+    <h2>Future work: the eight open problems</h2>
+
+    <p>The survey ends with eight directions, each tied to a level boundary. <strong>Cross-component diagnosis:</strong> a failure rarely names the component to change, so diagnoses should become testable hypotheses with selective freezing and ablations. <strong>Reliable learning signals:</strong> validity, difficulty, and learning value are different things. <strong>Persistent-state management:</strong> retained artifacts need evidence, applicability conditions, and retirement rules. <strong>Governed adaptation:</strong> restoring a software checkpoint cannot undo a clinical or physical consequence. <strong>Trustworthy mechanism evolution:</strong> changing an evaluator breaks comparability, and RQGM's frozen epochs are a partial answer. <strong>Long-horizon evaluation:</strong> full trajectories across repeated runs, including rejected updates, under matched budgets. <strong>Resource-aware improvement:</strong> count human review and rework, and build adaptive stopping. <strong>Reproducible inheritance infrastructure:</strong> an artifact format linking parent state, change, evidence, evaluation, acceptance, and later use.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Persistence is the entry ticket.</strong> If nothing changes in the system after the task ends, it is B0, however many refinement steps ran. This is the cleanest one-line filter for RSI claims.</li>
+      <li><strong>Ask who chose the change, not what changed.</strong> Two systems editing the same harness can sit at L1 and L2. The level is set by the decisions the AI owns, and the verifier is almost always the decision it does not.</li>
+      <li><strong>Separate structural from effective recursion.</strong> Showing a revised improver gets reused is easy. Showing it produces better successors under matched budgets, including the cost of evaluating it, is the claim almost no paper has made stick.</li>
+      <li><strong>Adaptive evaluation turns benchmarks into training data.</strong> Once a system queries its evaluator repeatedly, the evaluator is part of the optimisation surface. Protected, held-out, independently maintained evaluation is what keeps a gain meaningful.</li>
+      <li><strong>Writing updates and benefiting from them are different skills.</strong> The L4 evidence suggests investment belongs in the agent that uses the update, because a well-written skill that is never activated, or not followed, does nothing.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>A clear, falsifiable minimum bar (persistence plus successor re-entry) that excludes in-task refinement.</li>
+          <li>Levels defined by delegated decisions, with explicit "still external" columns for every system table.</li>
+          <li>The structural vs effective L5 split, plus concrete controls (frozen learner-state input, matched budgets, fixed-mechanism transfer).</li>
+          <li>Candid about negative results: Gödel Agent regressions, HyperAgents' and AIDE2's non-significant long runs.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Level placement is per loop and partly judgment; two readers could place the same system differently.</li>
+          <li>Industrial chapter is self-reported by co-authoring companies, with no independent replication.</li>
+          <li>HCI depends on chosen baselines and weights; the RSI extension is illustrative, not measured.</li>
+          <li>Some prominent harness-optimisation work (for example Meta-Harness) is not placed at all.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Duan, Liu, Tang, Chen, Zhou et al., The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement, Shanghai Jiao Tong University / Theseus Labs and collaborators (2026) · arXiv:2609.11873v3</li>
+        <li>Local copy · <code class="inline">papers/The Last AI Built by Humans- Toward Genuine Recursive Self-Improvement.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

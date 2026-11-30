@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Flex-RSI, a benchmark where 18 frontier and open-weight agents improve their own harness on 24 vision and robotics tasks under a fixed budget, scored on hidden test data.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents</h1>
+    <p class="standfirst">Eighteen models, one shared starting harness, 24 vision and robotics tasks, and a hidden test split. The benchmark asks whether an agent can rebuild the way it works under a fixed budget, and finds that a bare pass/fail signal leaves open-weight models stuck.</p>
+    <div class="byline">
+      <span>Flex-RSI Team · Texas A&amp;M, Cambridge, NUS, NVIDIA, MIT et al.</span>
+      <span>arXiv:2611.08946v1</span>
+      <span>Nov 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Organizers Jingdong Zhang, Jionghao Wang (equal contribution), Zhengming Yu; contributors Yancheng Cai, Wei Chow, Chris Choy, Zhiyang Dou, Hang Hua, Jiachen Li, Zhixuan Liu, Chen Wang, Songlin Wei, Siyuan Yang, Yu Yuan, Xiaohang Zhan, Yucheng Zhang, Shuhong Zheng; advisors Xin Li, Lingjie Liu, Wojciech Matusik, Zhengzhong Tu, Wenping Wang</dd>
+        <dt>Affiliations</dt><dd>Texas A&amp;M University, University of Cambridge, National University of Singapore, NVIDIA, MIT, MIT-IBM Watson AI Lab, UT Austin, Carnegie Mellon, University of Pennsylvania, USC, Purdue, Adobe, University of Toronto</dd>
+        <dt>Models</dt><dd>18 evaluated: 11 closed-source (Claude Opus 5.5, Gemini 4 Argon, GPT-6.1 Sol, GPT-6 Astra and others) and 7 open-weight (Qwen3.8-Flash-Next, Qwen3.8-27B, DeepSeek-V4.1 Flash, GLM-5.3 Flash, Gemma-4-31B-it, MiniMax-M3, Qwen3.6-35B-A3B); weights never change</dd>
+        <dt>Tags</dt><dd>Evaluation · benchmarks · harness self-improvement · robotics · vision · executor and improver · hidden test split</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Flex-RSI is a benchmark for agents that improve both their task solution and their own harness. Every run, for every model, starts from the same general-purpose harness and the same starter solution. In each round an executor edits the solution and a candidate survives only if it beats the accepted solution on a validation split the agent cannot read; an improver then rewrites the executor's prompts, tools and workflow, and its own instructions and lessons. When the budget runs out, the final solution is scored once on a hidden test split.</p>
+
+    <p>Across 24 tasks and 18 models, self-improvement raised the validation score in 150 of 177 runs. Gains are large where the agent builds its solution (a robot policy, a reconstruction pipeline) and small where the starter already passes each question to a capable model. The finding that matters most for loop builders: on tasks scored only as success or failure, the median open-weight run barely moves while closed-source models still climb.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Most agent benchmarks put each model inside a fixed harness, often the vendor's own, and score the artifact it produces, mostly on ML engineering and research tasks (MLE-bench, RE-Bench, PaperBench). The few that let an agent revise its harness, such as RSI-Exam, or that center on large-scale training, such as the OpenRSI Index, also stay inside ML research. None asks the deployment question: given a new vision or robotics problem, a budget of hours to days, and compute that costs real money per attempt, can the agent improve how it works and not only its answer?</p>
+
+    <p>The paper also cites a review finding that few RSI studies compare improvement procedures from identical starting artifacts at a matched budget. Flex-RSI fixes the evaluator, the splits and the budget accounting out of the agent's reach, so differences between runs can be attributed to the model operating the loop.</p>
+
+    <div class="callout">
+      <p>Give every model the same starting harness, the same starter solution, the same budget and a test split it never sees, and the remaining differences in outcome measure how well that model improves its own operating machinery.</p>
+    </div>
+
+    <h2>How Flex-RSI works</h2>
+
+    <p>The harness is a pair <code class="inline">H = (E, I)</code>, and both components query the model under evaluation. The <strong>executor</strong> E edits the solution, runs experiments, and scores variants on the labeled development split. The <strong>improver</strong> I reads the executor's transcript, experiments, notes and all scores so far, then revises the executor's prompts, settings, control loop and tools, along with its own prompts, its acceptance rule and a lessons file it carries across rounds.</p>
+
+    <p>Each task has three disjoint splits. Development data comes with labels. Validation is withheld and decides which candidates are kept. Test is withheld and used once, after the run ends. Agent code runs in a sandbox with no access to validation or test data, and any change outside the paths a phase may modify is reverted and logged as a violation.</p>
+
+    <div class="fig" role="figure" aria-label="Flex-RSI system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    TASK["Task<br/>starter solution s_0, budget"] --> EX["Executor E<br/>edits solution on dev split"]
+    DEV["Dev split<br/>labeled, visible"] --> EX
+    EX --> CAND["Candidate solution"]
+    CAND --> VAL["Validation split<br/>hidden, keep or revert"]
+    VAL --> REC["Run records tau_1:t"]
+    REC --> IMP["Improver I<br/>edits executor and itself"]
+    IMP -->|"next harness E_t, I_t"| EX
+    VAL -->|"final solution s_T"| TEST["Test split<br/>hidden, scored once"]
+      </div>
+      <div class="caption">The evaluator, the three data splits and the budget accounting sit outside the agent's write access. Only the solution, a shared notes file, a scratch directory and the harness itself are editable.</div>
+    </div>
+
+    <p>A round is three equations. The executor produces a candidate from the accepted solution using only development data. The candidate replaces the accepted solution only if its validation score beats it by more than a noise margin <code class="inline">delta</code>, initially twice the standard deviation of the starter's validation score. Then the improver maps the current executor and improver, plus all records so far, to the next pair. That last step is the recursion: the improver is both the operator and one of its arguments, so a change to I changes every later change. Since the acceptance rule belongs to the improver, it can even retune <code class="inline">delta</code>.</p>
+
+    <div class="fig" role="figure" aria-label="One Flex-RSI round">
+      <div class="panel-eyebrow">One round</div>
+      <div class="mermaid">
+flowchart TD
+    START["Accepted solution s_t-1"] --> EXEC["Executor phase<br/>up to call and time limits"]
+    EXEC --> CHECK["Revert edits outside<br/>allowed paths"]
+    CHECK --> SCORE["Score candidate<br/>on validation split"]
+    SCORE --> DEC{"Beats s_t-1<br/>by more than delta?"}
+    DEC -->|"Yes"| ACC["Accept candidate"]
+    DEC -->|"No"| REV["Keep s_t-1"]
+    ACC --> IMPR["Improver phase<br/>at most 400 changed lines"]
+    REV --> IMPR
+    IMPR --> STOP{"Budget spent or<br/>5 idle rounds?"}
+    STOP -->|"No"| START
+    STOP -->|"Yes"| FINAL["Score final solution on test"]
+      </div>
+      <div class="caption">Every fourth round the improver also reviews its own process: which kinds of harness change preceded accepted candidates, which preceded stalls, and whether the acceptance rule is too strict.</div>
+    </div>
+
+    <h2>Protocol details</h2>
+
+    <p>The starting harness allows 60 model calls per executor phase, and the protocol stops a phase after a task-specific call limit or 180 minutes (600 on ARC). A single improver phase may change at most 400 lines of the harness, and a larger change is reverted in full. Two consecutive crashes restore the last harness that completed a round. The budget caps wall-clock hours, GPU hours, tokens, dollars, validation evaluations and rounds; RoboDojo and RoboCasa, for example, get 24 hours, 256 GPU hours, 150 million tokens, 20 validation evaluations and 10 rounds per task. A run also ends after five consecutive rounds with neither a candidate nor a harness change.</p>
+
+    <h2>The task suite</h2>
+
+    <p>The 24 tasks are drawn from existing benchmarks plus a few curated by the authors. The paper's own split of the tasks, which drives every finding, is by what the agent must produce and how the evaluator scores it.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Flex-RSI task suite">
+      <div class="panel-eyebrow">24 tasks in six areas</div>
+      <table>
+        <thead><tr><th>Area</th><th>Tasks</th><th>What the solution is</th></tr></thead>
+        <tbody>
+          <tr><td>Action (7)</td><td>RoboDojo (10 robot tasks), RoboCasa (8), Active Search, RoboLab, LIBERO-MAX, LIBERO-PRO, Embodied-SWE</td><td>A policy or control program run in simulation</td></tr>
+          <tr><td>Reasoning (7)</td><td>Ego-Exo Memory, Kinematics, Mass, ARC-AGI-1, ARC-AGI-2, ARC-AGI-3, Spatial-VSI</td><td>Mostly a single answer per question; ARC-AGI-3 is interactive play</td></tr>
+          <tr><td>Creation (4)</td><td>Image Editing, Multi-turn Editing, Video Generation, Text-to-Image</td><td>A workflow around frozen generators, scored by a VLM judge or composition score</td></tr>
+          <tr><td>Reconstruction (3)</td><td>3D Tracking, Scene from Photo, Scene from Video</td><td>A pipeline that rebuilds 3D instances or furnished scenes</td></tr>
+          <tr><td>Perception (2)</td><td>Visual Search, Video Quality</td><td>A single answer per question</td></tr>
+          <tr><td>Infrastructure (1)</td><td>VAE Decode</td><td>A faster decoder that preserves reference outputs, scored as log2 speedup</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Of the 20 main tasks, seven give a single answer per question, which the starter gets by passing the question to a model. Thirteen require the agent to build a program, policy or pipeline; nine of those score each episode on a scale, and four (RoboCasa, LIBERO-MAX, LIBERO-PRO, ARC-AGI-3) record only success or failure. Four tasks have been run with only two models so far.</p>
+
+    <h2>Results</h2>
+
+    <p>Each model runs once per task. Models are compared by rank: on each task a model scores the share of other models it beats (0 to 100), and the overall score averages five area scores. Coverage is uneven; Claude Opus 5.5 and Qwen3.8-Flash-Next ran all 20 main tasks, Gemini 4 Argon ran nine.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Flex-RSI leaderboard">
+      <div class="panel-eyebrow">Leaderboard, models run on at least five tasks</div>
+      <table>
+        <thead><tr><th>Model</th><th>Weights</th><th>Score</th><th>Tasks</th><th>Wins</th><th>Mean validation gain</th></tr></thead>
+        <tbody>
+          <tr><td class="best">Claude Opus 5.5</td><td>closed</td><td class="mono best">91.6</td><td class="mono">20</td><td class="mono">11</td><td class="mono">+26.7</td></tr>
+          <tr><td>Gemini 4 Argon</td><td>closed</td><td class="mono">89.0</td><td class="mono">9</td><td class="mono">4</td><td class="mono">+25.7</td></tr>
+          <tr><td>GPT-6.1 Sol</td><td>closed</td><td class="mono">77.0</td><td class="mono">16</td><td class="mono">2</td><td class="mono">+21.0</td></tr>
+          <tr><td>GPT-6 Astra</td><td>closed</td><td class="mono">65.5</td><td class="mono">15</td><td class="mono">2</td><td class="mono">+18.2</td></tr>
+          <tr><td>Qwen3.8-Flash-Next</td><td>open</td><td class="mono">49.1</td><td class="mono">20</td><td class="mono">1</td><td class="mono">+14.1</td></tr>
+          <tr><td>Gemini 3.8 Flash</td><td>closed</td><td class="mono">42.8</td><td class="mono">8</td><td class="mono">0</td><td class="mono">+16.0</td></tr>
+          <tr><td>Claude Sonnet 5.5</td><td>closed</td><td class="mono">42.3</td><td class="mono">8</td><td class="mono">1</td><td class="mono">+19.9</td></tr>
+          <tr><td>DeepSeek-V4.1 Flash</td><td>open</td><td class="mono">41.5</td><td class="mono">11</td><td class="mono">0</td><td class="mono">+12.4</td></tr>
+          <tr><td>GLM-5.3 Flash</td><td>open</td><td class="mono">34.7</td><td class="mono">10</td><td class="mono">0</td><td class="mono">+13.2</td></tr>
+          <tr><td>Qwen3.8-27B</td><td>open</td><td class="mono">34.4</td><td class="mono">19</td><td class="mono">0</td><td class="mono">+12.6</td></tr>
+          <tr><td>Gemma-4-31B-it</td><td>open</td><td class="mono">13.7</td><td class="mono">17</td><td class="mono">0</td><td class="mono">+6.8</td></tr>
+          <tr><td>MiniMax-M3</td><td>open</td><td class="mono">12.8</td><td class="mono">13</td><td class="mono">0</td><td class="mono">+8.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The four highest-scoring models also post four of the five largest mean validation gains, so the leaderboard partly ranks who improves best. Closed-source models raised their validation score in 94% of 85 runs by a median 14.9 points; open-weight models in 76% of 92 runs by a median 8.5.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">150 / 177</div><div class="label">runs where self-improvement raised the validation score (85%), median gain 10.4 points</div></div>
+      <div class="receipt"><div class="num">5.6 vs 51.2</div><div class="label">median validation gain on RoboCasa, open-weight runs vs closed-source runs (pass/fail scoring)</div></div>
+      <div class="receipt"><div class="num">6 of 7</div><div class="label">paired runs where letting the improver edit the harness raised the test score, by 2.0 to 40.0 points</div></div>
+    </div>
+
+    <h3>Finding 1: building the solution leaves room to improve</h3>
+    <p>On the seven single-answer tasks the starter already scores a median 78.2 on validation, the median largest gain is 14.8 points, and models end about as far apart as they began (27.5 points before, 25.0 after). On the nine scaled build tasks the starter sits at 19.4, the median largest gain is 38.8, and models that start 0.9 points apart end 38.8 apart. On 3D Tracking every run starts from 19.4 and the best gains 65.4. Exceptions: Kinematics (single answer, weak starter, a 33.5-point gain) and Multi-turn Editing (built, but no run gains more than 4.2).</p>
+
+    <h3>Finding 2: pass/fail feedback holds back open-weight models</h3>
+    <p>On the nine scaled build tasks the median open-weight gain is 9.9 points against 28.4 for closed-source runs, and on 3D Tracking and Active Search open-weight runs nearly match. On the four tasks that record only success or failure, the median open-weight gain falls to 1.6 points while closed-source runs still gain 16.9; the median open-weight run does not improve at all on LIBERO-PRO. The explanation follows from the acceptance rule: a scaled score rewards a change that fixes part of an episode, a binary score only one that flips failures into successes. Incremental progress by a weaker model earns no credit, so its candidates are never accepted. RoboCasa compounds this, since the starter scores 0 on validation in 7 of 10 runs.</p>
+
+    <h3>Finding 3: strict checks expose plausible-looking outputs</h3>
+    <p>The best-closed versus best-open gap is widest under hard checks: robot success in simulation (RoboCasa 50.0 points, RoboLab 40.3, RoboDojo 37.3), exact grids (ARC-AGI-2, 49.2), and physically consistent scenes (Scene from Video 36.4). It is smallest under a judge or tolerance: Video Quality 0.1, Mass 0.8. On Scene from Photo, open-weight renderings score up to 81.8 on Appearance but at most 16.5 on Objects, against 62.5 for both closed models. On Scene from Video, the fraction of placed objects that stay stable in simulation is 0.0 for all four open-weight models and 70.7 for Claude Opus 5.5.</p>
+
+    <h3>When gains arrive, and what they cost</h3>
+    <p>The median run reaches 90% of its gain by round 3 in Perception and Reasoning but only by rounds 6 and 8 in Action and Reconstruction, the areas with the weakest starters. A run uses a median 49.7 million tokens, and the rank correlation between relative token use and score is -0.05. Opus, GPT-6.1 Sol and GPT-6 Astra use 0.35 to 0.61 times the median model's tokens; all six open-weight models score below 50 and five of them use at least the median.</p>
+
+    <h2>Does editing the harness help?</h2>
+
+    <p>Seven pairs of runs are identical in task version, budget, protocol and seed, differing only in whether the improver runs. With a frozen harness only the executor works.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Frozen vs self-improving harness">
+      <div class="panel-eyebrow">Frozen vs self-improving harness, test score</div>
+      <table>
+        <thead><tr><th>Task</th><th>Model</th><th>Frozen</th><th>Self-improving</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>RoboCasa: Open Drawer</td><td>DeepSeek-V4.1 Flash</td><td class="mono">0.0</td><td class="mono best">40.0</td><td class="mono">+40.0</td></tr>
+          <tr><td>RoboCasa: Turn On Sink Faucet</td><td>Qwen3.8-Flash-Next</td><td class="mono">0.0</td><td class="mono best">20.0</td><td class="mono">+20.0</td></tr>
+          <tr><td>RoboCasa: Turn On Sink Faucet</td><td>Claude Opus 5.5</td><td class="mono">80.0</td><td class="mono">80.0</td><td class="mono">0.0</td></tr>
+          <tr><td>Active Search</td><td>Qwen3.8-27B</td><td class="mono">50.7</td><td class="mono best">69.0</td><td class="mono">+18.3</td></tr>
+          <tr><td>Active Search</td><td>Qwen3.8-Flash-Next</td><td class="mono">21.0</td><td class="mono best">59.3</td><td class="mono">+38.3</td></tr>
+          <tr><td>3D Tracking</td><td>Qwen3.8-27B</td><td class="mono">45.9</td><td class="mono best">52.4</td><td class="mono">+6.5</td></tr>
+          <tr><td>3D Tracking</td><td>Qwen3.8-Flash-Next</td><td class="mono">56.9</td><td class="mono best">58.9</td><td class="mono">+2.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The improver helps most where the unchanged harness stalls. The one tie is Opus on Turn On Sink Faucet, whose frozen run hit the maximum validation score in round 8. A second experiment starts a weaker model from a stronger model's finished harness. It helped on two of four tasks (by 20.0 points on Open Drawer and 1.4 on 3D Tracking), and the weaker model never approached the source. Qwen3.8-Flash-Next from Opus's harness scored 0.0 on Turn On Sink Faucet, below the 20.0 it reached improving its own.</p>
+
+    <h2>What each lever changes</h2>
+
+    <p>Flex-RSI separates three levers most RSI write-ups blend: solution changes, confirmed only on unseen data; harness changes, which act through later candidates; and the improver's edits to itself, which shape every later harness change. The transfer result suggests a harness is fitted to the model that built it rather than a portable asset.</p>
+
+    <p>The feedback finding is the conceptual payload. A keep-only-if-better gate is a ratchet, and a ratchet only turns when the signal registers partial progress. Binary evaluators leave flat stretches where several correct changes must land before any one counts. Closed models cross those stretches; open-weight models mostly do not.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with related benchmarks">
+      <div class="panel-eyebrow">What each benchmark lets the agent change</div>
+      <table>
+        <thead><tr><th>Benchmark</th><th>Domain</th><th>Harness editable</th><th>Object scored</th></tr></thead>
+        <tbody>
+          <tr><td class="best">Flex-RSI (this paper)</td><td>Vision, robotics, creation, infra</td><td>Yes, executor and improver</td><td>Final solution on hidden test</td></tr>
+          <tr><td>MLE-bench, RE-Bench, PaperBench</td><td>ML engineering and research</td><td>No, fixed harness</td><td>Produced solution or artifact</td></tr>
+          <tr><td>RSI-Exam</td><td>ML research</td><td>Yes, for frozen models</td><td>Task methods on hidden test</td></tr>
+          <tr><td>OpenRSI Index</td><td>Foundation-model development</td><td>n/a</td><td>Training, inference, agent and systems tasks</td></tr>
+          <tr><td><a href="posttrainbench.html">PostTrainBench</a></td><td>Post-training</td><td>No</td><td>Resulting model</td></tr>
+          <tr><td>AutoResearchExam</td><td>Sustained ML research</td><td>n/a</td><td>Hidden test after repeated validation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Flex-RSI is a benchmark, not a new improvement algorithm. Its executor and improver echo the task agent and meta agent of <a href="hyperagents.html">Hyperagents</a>, and its improver plays the role that <a href="meta-harness.html">Meta-Harness</a>, <a href="self-harness.html">Self-Harness</a>, <a href="recursive-harness-self-improvement.html">Recursive Harness Self-Improvement</a> and <a href="dgm.html">the Darwin Gödel Machine</a> each implement differently. Flex-RSI holds the procedure fixed and varies the model.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The authors flag the biggest one themselves: the improvement measured is harness-level. The evaluated model's weights never change, and on most tasks nothing is trained (on some, the solution may fine-tune helper models on the development split). Flex-RSI does not measure a model modifying its own parameters.</p>
+
+    <p>Others follow from the reporting. Each model runs once per task with no variance estimates. Gemini 4 Argon's 89.0 comes from nine tasks against Opus's twenty, so rank scores over different task sets are not strictly comparable, and some budgets differ by model. The paired harness experiment is seven pairs on three tasks. And the executor sees earlier validation scores through the run records, which the paper's own related work notes can open a validation split to adaptive selection; the test split guards the final number, but the self-improvement gains are measured on the selection split.</p>
+
+    <h2>Future work</h2>
+    <p>The stated direction is extending the benchmark to weight-level self-improvement and studying its interaction with harness changes, with a maintained leaderboard on the project page. An obvious untested follow-up: convert the four binary evaluators to graded ones and check whether the open-weight gap closes.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>The keep-if-better gate is only as good as the signal's resolution.</strong> With pass/fail scoring, open-weight median gains fall from 9.9 to 1.6 points. Add a graded proxy before blaming the model.</li>
+      <li><strong>Headroom lives where the agent builds things.</strong> Single-answer tasks cap median best gains near 14.8 points; build tasks reach 38.8. Benchmarks of single-answer tasks understate RSI loops.</li>
+      <li><strong>Harness editing pays most when the default harness stalls.</strong> The improver added 38.3 points on Active Search for Qwen3.8-Flash-Next and 2.0 on 3D Tracking, where the executor alone already progressed.</li>
+      <li><strong>Harnesses do not transfer cleanly between models.</strong> A strong model's harness helped a weaker one on two of four tasks and never closed the gap.</li>
+      <li><strong>Plausible is not correct.</strong> Strict physical and exactness checks are where weaker models fall furthest behind. Evaluators should include checks an output cannot pass on looks.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Identical starting harness, starter solution and budget for every model, with a hidden test split the agent never touches.</li>
+          <li>Moves RSI evaluation beyond ML research into robotics, 3D reconstruction and visual creation, where each attempt costs real compute.</li>
+          <li>Paired frozen-versus-improving runs give direct evidence that harness editing adds to the gains.</li>
+          <li>Findings are tied to task structure (what the agent builds, how it is scored), which makes them transferable.</li>
+          <li>Integrity measures are spelled out: path-level reverts, violation logging, budget charged per call.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>One run per model per task and no variance reporting on headline scores.</li>
+          <li>Uneven model coverage makes rank-based overall scores hard to compare across models.</li>
+          <li>Paired harness ablation is seven pairs on three tasks.</li>
+          <li>Whether graded versions of the four binary tasks would close the open-weight gap is untested.</li>
+          <li>No weight-level self-improvement, by design.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Executor</td><td>The harness component that edits the task solution and runs experiments on the development split</td></tr>
+          <tr><td class="mono">Improver</td><td>The harness component that edits the executor and itself between rounds, including the acceptance rule and a lessons file</td></tr>
+          <tr><td class="mono">delta</td><td>Noise margin a candidate must exceed on validation to be accepted; starts at twice the starter's validation standard deviation</td></tr>
+          <tr><td class="mono">Frozen harness</td><td>Ablation in which the improver never runs, so only the executor works on the solution</td></tr>
+          <tr><td class="mono">SPL</td><td>Success weighted by path length, the Active Search metric</td></tr>
+          <tr><td class="mono">T-mIoU</td><td>Temporal mean IoU of instance tracks, the 3D Tracking metric</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Flex-RSI Team (Zhang, Wang, Yu et al.), Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents, Texas A&amp;M University, University of Cambridge, NUS, NVIDIA, MIT et al. (2026) · arXiv:2611.08946v1</li>
+        <li>Local copy · <code class="inline">papers/Flex-RSI.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

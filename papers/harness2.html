@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Harness&sup2;: Recursive Agent Harnessing for an Open World · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Harness&sup2; (Northwestern / Google Cloud AI Research), which refines agent harnesses on unlabeled open-world tasks with a contrastive Propose, Probe, Compose step and distills that experience into a continual improvement harness.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Harness&sup2;: Recursive Agent Harnessing for an Open World</h1>
+    <p class="standfirst">Open-world tasks arrive with no verifier and no training split. Harness&sup2; edits the harness for each task by contrasting probe runs, then writes what it learned into a second harness that guides how the next task gets edited.</p>
+    <div class="byline">
+      <span>Xu, Chen et al. · Northwestern University / Google Cloud AI Research</span>
+      <span>arXiv:2610.14224v1</span>
+      <span>Oct 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Ruiyao Xu, Yanfei Chen, Zhongying CuiZhu, Bhavana Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee, Tomas Pfister</dd>
+        <dt>Affiliations</dt><dd>Northwestern University; Google Cloud AI Research (work done during an internship)</dd>
+        <dt>Base model</dt><dd>Frozen executors Gemini 3.5 Flash and GLM-5 under OpenCode and Codex; Claude Opus 4.8 as harness editor, composer, and selector</dd>
+        <dt>Tags</dt><dd>Harness · test-time harness evolution · label-free improvement · improver update · test-time scaling</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Harness&sup2; is a plug-and-play framework that improves an agent's harness (its prompts, guardrails, memory, skills, tools, subagents, and middleware) while the agent works through a stream of unseen tasks, with no ground-truth answers and no labeled validation set. It runs two coupled loops. Task-level recursion refines the execution harness for the task in front of it, using a contrastive Propose, Probe, Compose step in place of a verifier. Harnessing-level recursion then distills that refinement into a library inside a separate continual improvement harness, so the system gets better at editing harnesses, not only at the current task.</p>
+
+    <p>Across WorkBuddy-Bench, JobBench, and Harvey's Legal Agent Benchmark (LAB), and four executor/harness configurations, one contrastive step lifts every configuration over its base harness: up to 11.5 points on WorkBuddy-Bench, 4.5 on JobBench, and 11.8 percentage points of LAB partial pass rate, beating offline search (Meta-Harness), retrieved memory (ReasoningBank), and per-task revision (Harness Scaling) almost everywhere.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Early harness self-improvement work optimizes components against fixed training tasks, unit tests, or a validation split, then deploys the winner. The paper argues that a static harness picked beforehand often fails on the varied, shifting requests an agent meets in deployment. Open-world methods that adapt online exist, but they inherit two problems.</p>
+
+    <p><strong>No verifier at test time.</strong> A new task in an office or legal workflow comes with no answer key and usually no executable check. Existing online methods lean on proxy signals, assumed ground truth, or pairwise output judgments. </p>
+
+    <p><strong>RSI that stays task-specific.</strong> Improving the harness for one task does not improve how the next task gets refined. Carrying a tailored execution harness forward makes the recursion noisy as the task distribution shifts. The authors argue the reusable part is the refinement process itself: how a weakness was diagnosed, which change was tested, what the run revealed.</p>
+
+    <div class="callout">
+      <p>Do not carry the tailored harness forward; carry the experience of building it. Contrast probe runs to decide edits without labels, and store the adopted harness plus the evidence for why it worked in the harness that does the editing.</p>
+    </div>
+
+    <h2>How Harness&sup2; works</h2>
+
+    <p>A frozen model M and an editable harness H = (c<sub>1</sub>, ..., c<sub>K</sub>) form the agent. Following the file-level decomposition of <a href="agentic-harness-engineering.html">AHE</a>, extended by one component, Harness&sup2; exposes K = 8 files: system prompt, guardrails, memory, tool guidance, skills, scripts, subagents, and a middleware plugin that hooks every tool call and enforces behavior rather than instructing it. Each component is a file, so every edit is a diff.</p>
+
+    <p>The paper separates two harnesses. The <strong>execution harness</strong> is the thing being improved; every task starts from the same common harness H<sub>0</sub>. The <strong>continual improvement harness</strong> R<sub>t</sub> guides the editor and holds a library of past adopted harnesses with an <code class="inline">EXPERIENCE.md</code> each. R<sub>t</sub> is frozen during a task and updated after it. Weights, stage prompts, and the decision rule never change.</p>
+
+    <div class="fig" role="figure" aria-label="Harness squared system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    T["Task q_t<br/>no labels"] --> H0["Common execution<br/>harness H_0"]
+    H0 --> TLR["Task-level recursion<br/>Propose, Probe, Compose"]
+    R["Improvement harness R_t<br/>library + EXPERIENCE.md"] --> TLR
+    TLR --> SEL["Agentic selector<br/>blind pick of deliverable"]
+    SEL --> OUT["Deliverable returned"]
+    SEL --> REF["Reflector reads<br/>full improvement record D_t"]
+    REF --> UPD["R_t+1 = Update of R_t<br/>adopted harness + lessons"]
+    UPD --> NEXT["Next task starts<br/>from H_0 again"]
+    NEXT --> TLR
+      </div>
+      <div class="caption">The execution harness resets to H_0 on every task. What persists is the improvement harness, whose library is consulted during Propose and informs Probe and Compose.</div>
+    </div>
+
+    <h3>The contrastive step</h3>
+
+    <p><strong>Propose.</strong> The pipeline first runs the current harness to get a reference execution e<sub>0</sub> (trajectory plus deliverable). The reference shows how the harness behaves, not whether the deliverable is right. Conditioned on the task, current harness, reference, history, and library, the editor drafts two candidates with different scopes. The <em>invariant</em> candidate targets agentic deficiencies that recur across domains: planning, tool use, context management, delegation. The <em>domain-specific</em> candidate targets the knowledge, procedures, and constraints of the current domain.</p>
+
+    <p><strong>Probe.</strong> Each candidate runs on the same task under matched model and environment settings. Comparing its trajectory and deliverable to the reference gives a behavioral contrast: did the edit fix the targeted deficiency, leave it unchanged, or regress something? The contrasts inform composition; they do not verify correctness.</p>
+
+    <p><strong>Compose.</strong> A composer reads the reference, both candidates, their diffs, and all task-local evidence, then forms the successor H'. It can merge supported changes, revise conflicting ones, adopt one candidate whole, or keep the current harness. Each decision must be tied to a concrete observation rather than an assumed score gain.</p>
+
+    <h3>Parallel and sequential recursion</h3>
+
+    <p>A single integer k sets the budget. <strong>Parallel recursion</strong> follows the aggregation idea of recursive self-aggregation, but over executable harnesses: collect k reference runs, propose and probe k invariant and k domain candidates, and run k independent composition sessions that each see the full candidate pool. It is one population update, so k sets width, not depth. <strong>Sequential recursion</strong> chains k contrastive steps, each conditioned on the previous harness and the accumulated history,. For k &gt; 1, an agentic selector compares anonymized deliverables against the task request and source materials and returns one existing output, without seeing which harness produced it. Its harness is the adopted H<sup>&#9733;</sup><sub>t</sub>; the star means adopted, not verified.</p>
+
+    <div class="fig" role="figure" aria-label="Contrastive step and recursion">
+      <div class="panel-eyebrow">The contrastive step and its two scalings</div>
+      <div class="mermaid">
+flowchart TD
+    A["Reference run e_0<br/>of current harness"] --> B["Propose invariant<br/>candidate"]
+    A --> C["Propose domain<br/>candidate"]
+    B --> D["Probe: run each<br/>under matched settings"]
+    C --> D
+    D --> E["Behavioral contrast<br/>vs reference"]
+    E --> F{"Compose: evidence<br/>supports the edit?"}
+    F -->|"merge or revise"| G["Successor H prime"]
+    F -->|"adopt one"| G
+    F -->|"no support"| K["Keep current harness"]
+    G --> M{"Budget k used?"}
+    K --> M
+    M -->|"sequential: no"| A
+    M -->|"parallel: k composers<br/>share one pool"| S["Selector picks<br/>one deliverable"]
+    M -->|"yes"| S
+      </div>
+      <div class="caption">Sequential recursion loops the successor back as the next reference; parallel recursion runs k proposals per scope and k composition sessions over one shared pool, then selects.</div>
+    </div>
+
+    <h3>Harnessing-level recursion</h3>
+
+    <p>After the deliverable is returned, a reflector reviews the complete improvement record D<sub>t</sub>: reference runs, candidates, probes, composition decisions, and the selected result. A lesson is kept only if an execution contrast supports it; being selected is not enough, and thin evidence means no entry. The update R<sub>t+1</sub> = Update(R<sub>t</sub>, H<sup>&#9733;</sup><sub>t</sub>, D<sub>t</sub>) stores the full adopted tree (executable code, not prose) plus its <code class="inline">EXPERIENCE.md</code>. Each benchmark domain has its own library, starting empty.</p>
+
+    <h2>Method details</h2>
+
+    <p>The editor and selector are Claude Opus 4.8 running as agentic sessions under OpenCode at high reasoning effort. A guard refuses to hand over any directory that contains a grader verdict, rubric, or score. An invalid tree (a skill with no trigger sentence, a script that does not compile) is retried once, then the stage falls back to its starting tree. Rollouts are capped at 200 model turns and 3,600 seconds.</p>
+
+    <p>Benchmarks: WorkBuddy-Bench test halves of 40 Code, 35 Web, and 25 Office tasks, graded by a composite verifier mixing hidden tests with LLM and VLM judge items; JobBench, 34 test tasks from a 31/34 split, scored by Opus 4.8 against a weighted rubric; and LAB, a 100-task held-out legal test set judged by Claude Sonnet 4.6 on per-criterion pass rate (Partial). Meta-Harness alone uses the training halves (or LAB's 24-task dev set) for its offline search. Scores are means of three shuffled streams.</p>
+
+    <h2>Results</h2>
+
+    <div class="tablewrap" role="figure" aria-label="WorkBuddy-Bench average scores">
+      <div class="panel-eyebrow">WorkBuddy-Bench average score, k = 1</div>
+      <table>
+        <thead><tr><th>Executor / harness</th><th>Base</th><th>ReasoningBank</th><th>Meta-Harness</th><th>Harness Scaling</th><th>Harness&sup2;</th><th>+ Recursion k=5</th></tr></thead>
+        <tbody>
+          <tr><td>Gemini 3.5 Flash / OpenCode</td><td class="mono">72.4</td><td class="mono">73.4</td><td class="mono">76.4</td><td class="mono">75.3</td><td class="mono best">77.5</td><td class="mono">+3.3</td></tr>
+          <tr><td>Gemini 3.5 Flash / Codex</td><td class="mono">74.5</td><td class="mono">72.5</td><td class="mono">73.3</td><td class="mono">73.8</td><td class="mono best">77.5</td><td class="mono">+2.9</td></tr>
+          <tr><td>GLM-5 / OpenCode</td><td class="mono">64.2</td><td class="mono">65.6</td><td class="mono">69.7</td><td class="mono">67.8</td><td class="mono best">75.7</td><td class="mono">+3.9</td></tr>
+          <tr><td>GLM-5 / Codex</td><td class="mono">64.4</td><td class="mono">64.1</td><td class="mono">74.2</td><td class="mono">62.9</td><td class="mono best">75.3</td><td class="mono">+3.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap" role="figure" aria-label="JobBench and LAB scores">
+      <div class="panel-eyebrow">JobBench score and LAB partial pass rate (%), k = 1</div>
+      <table>
+        <thead><tr><th>Executor / harness</th><th>Benchmark</th><th>Base</th><th>ReasoningBank</th><th>Meta-Harness</th><th>Harness Scaling</th><th>Harness&sup2;</th><th>+ Recursion k=5</th></tr></thead>
+        <tbody>
+          <tr><td>Gemini / OpenCode</td><td>JobBench</td><td class="mono">31.5</td><td class="mono">30.8</td><td class="mono">35.8</td><td class="mono">32.9</td><td class="mono best">36.0</td><td class="mono">+3.0</td></tr>
+          <tr><td>Gemini / OpenCode</td><td>LAB</td><td class="mono">79.9</td><td class="mono">77.3</td><td class="mono">81.6</td><td class="mono">78.9</td><td class="mono best">81.9</td><td class="mono">+2.6</td></tr>
+          <tr><td>Gemini / Codex</td><td>JobBench</td><td class="mono">33.9</td><td class="mono">30.2</td><td class="mono">34.8</td><td class="mono">33.6</td><td class="mono best">35.3</td><td class="mono">+4.2</td></tr>
+          <tr><td>Gemini / Codex</td><td>LAB</td><td class="mono">71.6</td><td class="mono">74.8</td><td class="mono best">76.5</td><td class="mono">67.9</td><td class="mono">75.6</td><td class="mono">+2.9</td></tr>
+          <tr><td>GLM-5 / OpenCode</td><td>JobBench</td><td class="mono">20.6</td><td class="mono">20.7</td><td class="mono">20.9</td><td class="mono">19.3</td><td class="mono best">24.2</td><td class="mono">+4.2</td></tr>
+          <tr><td>GLM-5 / OpenCode</td><td>LAB</td><td class="mono">59.6</td><td class="mono">71.3</td><td class="mono">60.0</td><td class="mono">67.8</td><td class="mono best">71.4</td><td class="mono">+6.7</td></tr>
+          <tr><td>GLM-5 / Codex</td><td>JobBench</td><td class="mono">23.6</td><td class="mono">22.8</td><td class="mono">23.9</td><td class="mono">17.5</td><td class="mono best">24.8</td><td class="mono">+3.1</td></tr>
+          <tr><td>GLM-5 / Codex</td><td>LAB</td><td class="mono">58.1</td><td class="mono">63.8</td><td class="mono">59.0</td><td class="mono">63.7</td><td class="mono best">65.9</td><td class="mono">+4.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">+11.5</div><div class="label">WorkBuddy-Bench points for GLM-5 under OpenCode from one step (64.2 to 75.7)</div></div>
+      <div class="receipt"><div class="num">+11.8 pp</div><div class="label">LAB partial pass rate for GLM-5 under OpenCode from one step (59.6 to 71.4)</div></div>
+      <div class="receipt"><div class="num">80.8</div><div class="label">WorkBuddy-Bench average for Gemini 3.5 Flash under OpenCode at k = 5, up from 72.4</div></div>
+    </div>
+
+    <h3>Against the baselines</h3>
+    <p>Harness&sup2; beats every baseline on WorkBuddy-Bench average and JobBench score in all four configurations. The one loss is LAB under Gemini with Codex, where offline Meta-Harness reaches 76.5 against 75.6. ReasoningBank, which keeps the harness fixed and prepends retrieved strategies, drops as far as 6.6 points below the base harness on coding tasks (GLM-5 under Codex, 56.8 to 50.2). Harness Scaling, which revises the harness per task but carries nothing forward, underperforms the base in seven of twelve benchmark/configuration pairs.</p>
+
+    <h3>Weaker executors gain more</h3>
+    <p>GLM-5 gains more than Gemini on WorkBuddy-Bench and LAB: after one step it reaches 75.7 (OpenCode) and 75.3 (Codex) on WorkBuddy-Bench, above Gemini's base scores of 72.4 and 74.5. JobBench reverses the pattern. A harness refined for Gemini also transfers unchanged: GLM-5 gains 17.3 points on WorkBuddy Code with it (58.5 to 75.8).</p>
+
+    <h3>Scaling with budget k</h3>
+    <p>On WB-code and WB-office both recursive forms rise monotonically from k = 1 to 5. Parallel recursion goes from 76.5 to 80.8 on Code and 79.5 to 83.4 on Office, finishing above sequential at k = 5, though sequential leads on Code at k = 2. Both Harness&sup2; variants at k = 2 already beat every plotted baseline at k = 5, including best-of-k (k runs of the base harness, same blind selector). More test-time exploration alone does not guarantee better results; recursive refinement is what makes the extra compute pay. Counting all tokens, including improvement cost, both evaluated configurations sit on the Pareto frontier; for Gemini under OpenCode, moving from k = 1 to 5 raises the gain over base from 4.5 to 7.5 on JobBench and from 5.1 to 8.4 on WorkBuddy-Bench, while Meta-Harness spends more than Harness&sup2; at k = 5 for a lower score.</p>
+
+    <h3>Ablations</h3>
+    <div class="tablewrap" role="figure" aria-label="Ablation results">
+      <div class="panel-eyebrow">Component ablation, Gemini 3.5 Flash / OpenCode, k = 1</div>
+      <table>
+        <thead><tr><th>Variant</th><th>WorkBuddy-Bench avg</th><th>JobBench</th></tr></thead>
+        <tbody>
+          <tr><td class="best">Harness&sup2; (full)</td><td class="mono best">77.5</td><td class="mono best">36.0</td></tr>
+          <tr><td>w/o library</td><td class="mono">74.4</td><td class="mono">34.2</td></tr>
+          <tr><td>w/o scoping (two generic editors)</td><td class="mono">74.6</td><td class="mono">32.3</td></tr>
+          <tr><td>w/o composition (pick a candidate)</td><td class="mono">75.9</td><td class="mono">34.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dropping the library costs 3.1 and 1.8 points, dropping the invariant/domain scoping costs 2.9 and 3.7, and skipping composition costs 1.6 and 1.9. The no-scoping variant drafts the same number of candidates from the same evidence, so reading the trajectory at a stated scope is the active ingredient. Stripping component groups from the improved k = 5 harness costs 5.3 points on average for skills, 3.7 for scripts, and 1.5 for the prompt group.</p>
+
+    <h2>What the improvement harness buys</h2>
+
+    <p>The key test of harnessing-level recursion is direct editing with no execution at all. Letting the editor rewrite the base harness without reference runs, probes, or a library hurts: WB Code falls from 73.4 to 63.2 and Web from 69.9 to 65.0. A library accumulated at k = 1 brings direct editing back to roughly base level. A library accumulated at k = 5 supports gains of 0.9, 4.4, and 5.1 points on Code, Web, and Office with no probing. So exploration spent on earlier tasks pays out later as better unprobed edits.</p>
+
+    <p>The library also transfers across benchmarks: one built on JobBench improves one-step refinement on WorkBuddy-Bench by 0.6, 0.5, and 2.9 points. Adaptation dominates copying: only 2 to 10% of modified files keep at least half their lines from a library entry, and skills and scripts make up roughly half the edits.</p>
+
+    <p>Two more findings matter for the RSI reading. First, a stronger editor is not required: with the same model as editor and executor at k = 2, all five models tested, from GLM-5 to Claude Opus 5, improve on every benchmark (Opus 5 gains 3.3, 5.5, and 3.0 points on WorkBuddy-Bench, JobBench, and LAB; GLM-5 gains 13.7 on LAB). Second, tool error rate drops on all three benchmarks (JobBench 14.4% to 9.1%) even where call counts rise.</p>
+
+    <p>The JobBench case study shows what a good edit looks like. A production task scored 43.1 because figures were never reconciled across files and outputs were never reopened. The invariant edit added guardrails plus input-inventory and output-verification scripts; the domain edit added a reconciliation skill and number-format tool guidance. The composer kept all four edits and the re-run scored 77.8.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>The paper's own comparison grid (Table 4) scores methods on what they edit, when, whether they use correctness labels, whether they stream tasks one pass, whether they study test-time scaling, and whether the improver itself is updated. Harness&sup2; claims the combination, not any single column.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior harness improvement methods">
+      <div class="panel-eyebrow">Excerpt of the paper's comparison table</div>
+      <table>
+        <thead><tr><th>Method</th><th>Object</th><th>Stage</th><th>Uses labels</th><th>Streaming</th><th>Scaling study</th><th>Improver update</th></tr></thead>
+        <tbody>
+          <tr><td><a href="meta-harness.html">Meta-Harness</a></td><td>Harness</td><td>Offline</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr><td><a href="agentic-harness-engineering.html">AHE</a></td><td>Harness</td><td>Offline</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr><td><a href="harnessx.html">HarnessX</a></td><td>Harness + weights</td><td>Offline</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr><td><a href="reasoningbank.html">ReasoningBank</a></td><td>Memory</td><td>Online</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td><a href="recursive-harness-self-improvement.html">RHI</a></td><td>Agent workflow</td><td>Online</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>Harness Scaling</td><td>Harness</td><td>Online</td><td>No</td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr><td>TTHE</td><td>Harness</td><td>Online</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Adaptive Auto-Harness</td><td>Harness</td><td>Online</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+          <tr><td class="best">Harness&sup2;</td><td>Harness</td><td>Online</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The contrast with <a href="meta-harness.html">Meta-Harness</a> is the cleanest: Meta-Harness searches harness code offline against a training split and deploys one winner, so it cannot react to requirements first seen in deployment, and it needs that split. <a href="reasoningbank.html">ReasoningBank</a> (from an overlapping Google Cloud AI Research group) shares the streaming, label-free setting and the parallel/sequential scaling study, but it stores reasoning strategies as memory and never edits the harness or its own curation procedure. <a href="recursive-harness-self-improvement.html">RHI</a> and Harness Scaling refine per task but keep no state across tasks. STOP, the <a href="dgm.html">Darwin Gödel Machine</a>, and <a href="hyperagents.html">Hyperagents</a> improve the improver under benchmark or validation signals; Harness&sup2; tries to do it with none. Its RSI definition comes from the <a href="rsi-survey.html">Last AI Built by Humans survey</a>.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The authors flag two. <strong>Cost:</strong> every step needs extra executions and editor sessions, so raising k raises inference cost. The trade-off is only characterized over k = 1 to 5. <strong>Execution-based feedback:</strong> behavioral contrasts and model judgment are sensitive to run variability and shared model biases.</p>
+
+    <p>The failure analysis makes these concrete. The blind selector sometimes picks a weaker candidate (a WB-code output scoring 55 chosen over one scoring 95). A wrong premise in one edit can propagate to every candidate, costing 2 to 11 points, and an editor-written checker cannot catch the editor's own assumption. Beyond what the authors say: the editor and selector are Opus 4.8 while one benchmark's judge is also Opus 4.8, so shared-model bias between improver and grader is a live question, and the same-model experiment only partly addresses it.</p>
+
+    <h2>Future work</h2>
+    <p>Two directions. <strong>Managing the improvement harness:</strong> consolidate overlapping components, revise stale experience, and retrieve by current evidence as the library grows. <strong>Adaptive recursion:</strong> allocate k by task difficulty and relevance of prior experience, or stop when probes stop producing new evidence.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>A matched-condition contrast can stand in for a verifier, as long as it is treated as evidence and not as a score.</strong> Running edits against a reference on the same task, then requiring each composition decision to cite an observation, gives a usable signal in label-free settings.</li>
+      <li><strong>Persist the improvement experience, not the tailored artifact.</strong> Every task restarts from H_0; what carries forward is a library of adopted harnesses plus why they worked. Direct editing without that experience made Code worse by 10.2 points; with a k = 5 library it helped.</li>
+      <li><strong>Scope the editors.</strong> Splitting proposals into a cross-domain "invariant" edit and a domain edit beat two generic editors given the same evidence and budget, by 2.9 and 3.7 points.</li>
+      <li><strong>Selection is the weak link once generation is good.</strong> Several regressions came from the blind selector discarding an already-executed better candidate. Improving selection may be cheaper than improving proposals.</li>
+      <li><strong>The improver update here is a memory update.</strong> The editor's weights, prompts, and decision rule stay fixed; only the library changes. That is shallower than editing the improvement procedure itself.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Label-free setting enforced in code: a guard blocks any directory with a verdict, rubric, or score from reaching the editor.</li>
+          <li>Four executor/harness configurations, three benchmarks, three runs each with shuffled order, and strong baselines run with the same editor model.</li>
+          <li>Clean test of harnessing-level recursion (direct editing with libraries from different k) and cross-benchmark library transfer.</li>
+          <li>Compute counted end to end, including improvement cost, with a Pareto comparison.</li>
+          <li>Candid failure analysis with nine specific regressions and their causes.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Only one population update in parallel mode; deeper parallel recursion is untested.</li>
+          <li>Library growth over long streams is not studied; the test streams are 25 to 100 tasks per domain.</li>
+          <li>Opus 4.8 serves as editor, selector, and JobBench judge, so improver/grader bias is not ruled out.</li>
+          <li>The leave-one-out gain uses later-task entries, so it does not measure online improvement of the improver.</li>
+          <li>The improvement harness never edits its own stage prompts or decision rule.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Harnessing</td><td>Optimizing the runtime scaffolding around a frozen model so it can act as an autonomous agent</td></tr>
+          <tr><td class="mono">Execution harness</td><td>The eight-file harness that runs the task; reset to H_0 for every task</td></tr>
+          <tr><td class="mono">Improvement harness R_t</td><td>The harness that guides the editor; holds the library of adopted harnesses and EXPERIENCE.md lessons</td></tr>
+          <tr><td class="mono">Behavioral contrast</td><td>The difference between a candidate run and the reference run on the same task, used as evidence for an edit</td></tr>
+          <tr><td class="mono">Invariant / domain candidate</td><td>The two scoped proposals: cross-domain agentic fixes versus knowledge and procedure for the current domain</td></tr>
+          <tr><td class="mono">k</td><td>Recursion budget: candidates per scope and composers in parallel mode, chained steps in sequential mode</td></tr>
+          <tr><td class="mono">Partial</td><td>LAB's per-criterion pass rate</td></tr>
+          <tr><td class="mono">Best-of-k</td><td>Baseline that runs the base harness k times and lets the same blind selector pick one output</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Xu, Chen, CuiZhu, Dalvi Mishra, Ming, Yu, Han, Lee, Pfister, Harness&sup2;: Recursive Agent Harnessing for an Open World, Northwestern University / Google Cloud AI Research (2026) · arXiv:2610.14224v1</li>
+        <li>Local copy · <code class="inline">papers/Harness2- Recursive Agent Harnessing for an Open World.pdf</code></li>
+      </ul>
+    </div>
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

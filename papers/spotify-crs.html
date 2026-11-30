@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Bootstrapping Conversational Recommendation Agents at Spotify · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Spotify&#39;s synthetic multi-turn conversation pipeline and variance-routed self-improvement loop for a production conversational recommendation agent.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Bootstrapping Conversational Recommendation Agents at Spotify</h1>
+    <p class="standfirst">Before launch there is no multi-turn traffic to learn from. Spotify manufactured realistic conversations, then pointed a coding agent at the failures, and used disagreement between repeated runs to tell fixable planning errors from noise.</p>
+    <div class="byline">
+      <span>Palumbo, Tamborrino et al. · Spotify</span>
+      <span>arXiv:2609.30297v1</span>
+      <span>Sep 2026 · RecSys '26</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Enrico Palumbo, Alexandre Tamborrino, Victor Ode, Ben Lacker, Adrià Casas Escoda, Jeremy Hopple, Marcus Better, James Leoni, Hugo Galvão, Hugues Bouchard, Mounia Lalmas, José Luis Redondo García, Abenezer Abebe, Ann Clifton, Anton Blomberg, Henrik Lindström, Dani Doro, Christine Doig Cardet</dd>
+        <dt>Affiliations</dt><dd>Spotify (Italy, France, USA, UK, Spain, Sweden)</dd>
+        <dt>Base model</dt><dd>Unnamed "top-tier frontier models" for the agent, data generation, judge, and coding agent; judge and agent use different models</dd>
+        <dt>Tags</dt><dd>Harness · prompt and tool-description optimisation · synthetic multi-turn data · LLM-as-a-judge · variance analysis · production A/B test</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Spotify needed to ship a conversational music agent that plans tool calls across many turns, without any real multi-turn conversations to evaluate it on. The paper describes two pieces built for that cold start: a pipeline that turns single-turn requests into realistic multi-turn test conversations played against the live agent, and a self-improvement loop where a coding agent edits the agent's prompt and tool descriptions based on which test conversations fail, and how consistently.</p>
+
+    <p>Each test conversation is run several times. Mixed pass and fail outcomes mean the right plan is already reachable, so the coding agent contrasts good and bad runs and writes a rule to make it reliable; consistent failure triggers deeper trace analysis. Edits are batched, re-checked, reviewed as a pull request, and guarded by a full evaluation. One run gave +8% relative pass@1 over a heavily hand-tuned prompt. A two-week A/B test on about 15 million users showed +14% listening, +5% weekly active users, and 5% fewer skips for the shipped agent, though that test compares the whole new product to the old one, not the loop.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Spotify's earlier systems (agentic search and DJ voice requests) handle mostly single-turn requests and simple session refinement. A chat agent must refine a playlist when the user changes their mind, remember "no explicit lyrics" from turns ago, resolve "who is the third artist?", and switch from workout music to a meditation podcast. These behaviours only appear across turns, and frontier LLMs are known to degrade as conversations lengthen.</p>
+
+    <p>Two things are missing before launch. There is no multi-turn data, and single-turn traffic under-represents what the old product couldn't do. And fixing planning by hand (read traces, guess the cause, edit the prompt, rerun) is slow, while stochastic planning means one failing run could be a real gap, an unlucky sample, a flaky tool, or a judge that disagreed with itself.</p>
+
+    <div class="callout">
+      <p>Not all failures are the same: some are inconsistent planning that occasionally succeeds under sampling, and some are missing capabilities that sampling cannot recover. Measure which is which before you edit the prompt.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>The system has two halves that share one judge. The generation half produces test conversations; the improvement half consumes judge verdicts on those conversations and edits the agent's prompt artifacts (system prompt, few-shot examples, tool descriptions).</p>
+
+    <h3>A taxonomy of five multi-turn capabilities</h3>
+    <p>Instead of a vague "multi-turn quality," the authors define five capabilities, drawn from MT-Bench-101, MultiChallenge, user testing, and product priorities. Each has a name, a natural-language rubric that goes into the judge prompt, and a few examples that guide generation.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Multi-turn capability taxonomy">
+      <div class="panel-eyebrow">The five capabilities</div>
+      <table>
+        <thead><tr><th>Capability</th><th>Rubric in brief</th><th>Example final turn</th></tr></thead>
+        <tbody>
+          <tr><td>Content Refinement (CR)</td><td>Refine the response to updated requirements</td><td>"Narrow it down to songs in C major."</td></tr>
+          <tr><td>Instruction Retention (IR)</td><td>Keep following constraints from earlier turns without reminders</td><td>"Suggest songs for a family picnic" after "never include explicit lyrics"</td></tr>
+          <tr><td>Anaphora Resolution (AR)</td><td>Resolve references to earlier items</td><td>"Who is the third artist?"</td></tr>
+          <tr><td>Intent Shift (IS)</td><td>Follow a sudden change of request</td><td>"Actually, suggest a mindfulness podcast."</td></tr>
+          <tr><td>Separate Input (SI)</td><td>First turn states the task, later turns supply its input</td><td>"Make me a playlist." then "Bon Iver hits."</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Plan first, then play it against the live agent</h3>
+    <p>The key design choice is to separate what a conversation should test from how the agent actually responds. The seed corpus is real single-turn prompts from Spotify traffic plus synthetic prompts for under-represented use cases, split into train, validation, and test at the seed level so no seed leaks across splits. A <strong>DialogPlanLLM</strong> takes a capability, a seed, and a target length drawn uniformly from 2 up to a maximum, and writes a turn-by-turn <em>dialog plan</em>. The first turns set up context; the final turn is the behaviour under test. Length is a soft constraint, not enforced by truncation.</p>
+
+    <p>A plan's agent turns are invented, so they lack the playlist URIs and tool outputs a real agent returns. The plan is therefore <em>realised</em>: the first user turn goes to the live agent verbatim, and for each later turn a <strong>UserLLM</strong> writes the next user message from the plan, the real conversation so far, and the planned turn, following the plan when it still fits and minimally adapting it when it doesn't. If the plan says "make it more modern" but the agent already returned modern rock, the UserLLM switches to "make it more old school" so the refinement still gets tested.</p>
+
+    <p>The <strong>judge</strong> sees the first n-1 turns as context and grades only the final agent turn against that capability's rubric, returning green or red plus an explanation. Grading only the last turn keeps cost flat in conversation length; varying lengths across the dataset recovers how quality changes with horizon.</p>
+
+    <div class="fig" role="figure" aria-label="System architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    SEED["Seed prompts<br/>real traffic + synthetic"] --> DP["DialogPlanLLM<br/>capability rubric + examples"]
+    TAX["Capability taxonomy<br/>CR IR AR IS SI"] --> DP
+    DP --> PLAN["Dialog plan<br/>turn-by-turn script"]
+    PLAN --> USER["UserLLM<br/>follows or adapts plan"]
+    USER <--> AGENT["Live recs agent<br/>prompt + tools"]
+    AGENT --> CONV["Realised conversation"]
+    CONV --> JUDGE["LLM judge<br/>final turn only<br/>green or red + reason"]
+    TAX --> JUDGE
+    JUDGE --> LOOP["Self-improvement loop<br/>coding agent edits<br/>prompt and tool descriptions"]
+    LOOP -->|"reviewed PR"| AGENT
+      </div>
+      <div class="caption">The same rubric drives generation and grading, so each conversation is scored on the capability it was built to test. Judge explanations are not used in metrics but are passed to the coding agent.</div>
+    </div>
+
+    <h2>The self-improvement loop</h2>
+
+    <p>The loop rests on a gap between two numbers. <strong>pass@k</strong> is the probability that at least one of k sampled plans passes; <strong>pass^k</strong> is the probability that all k pass. The authors estimate both with the unbiased estimators from Codex and tau-bench, and report a large gap between them, 32% at k=5. That gap separates two failure modes: <strong>reliability failures</strong>, where pass@k is well above pass^k and the right plan exists but is not chosen consistently, and <strong>capability gaps</strong>, where pass@k is near zero and no amount of resampling finds it.</p>
+
+    <p>A coding agent runs the loop with write access to the prompt artifacts and read access to full traces (conversation, plan, tool calls, outputs, judge feedback).</p>
+
+    <p><strong>Sampling.</strong> Each query is run k times at temperature between 0.7 and 1.0, and each run is judged. All green: no action. Mixed: go to root-cause detection. All red: go to agentic refinement.</p>
+
+    <p><strong>Root-cause detection.</strong> Mixed outcomes are not all signal. Comparing passing and failing runs, the loop labels the variance: <code class="inline">planning_tools</code> (SearchTool vs RecommendationTool), <code class="inline">planning_args</code> ("mk gee top hits" vs "mk gee fresh songs"), <code class="inline">action</code> (playback vs saving), <code class="inline">tool_failure</code>, <code class="inline">tool_variance</code>, or <code class="inline">judge_variance</code>. Tool names, argument hashes, and exit codes are extracted by code; an LLM handles only cases needing semantic reading. Only the three planning labels go forward; the rest are logged for humans.</p>
+
+    <p><strong>Contrastive optimisation.</strong> For planning variance, the coding agent compares successful and failing plans, finds the pattern that predicts success (tool choice, ordering, argument construction), and adds a prompt rule that reinforces it.</p>
+
+    <p><strong>Agentic iterative refinement.</strong> For queries that never pass, the coding agent reasons about why the plan fails and what plan would succeed, then proposes a minimal change: a tool-use example, a longer tool description, or a routing instruction. This is the expensive path and is reserved for queries where contrastive optimisation has nothing to work with.</p>
+
+    <p><strong>Batch editing and validation.</strong> To avoid overfitting single queries, the coding agent works on random mini-batches and produces one update meant to fix every issue in the batch. After each update the batch is re-run at temperature 0 to check the fix deterministically; successful updates are committed and the loop moves on. At the end a pull request goes to a human reviewer and a full evaluation run guards against regressions.</p>
+
+    <div class="fig" role="figure" aria-label="Self-improvement decision loop">
+      <div class="panel-eyebrow">The variance-routed loop</div>
+      <div class="mermaid">
+flowchart TD
+    B["Mini-batch of 8 queries"] --> S["Sample k plans per query<br/>temperature 0.7 to 1.0"]
+    S --> J{"Judge verdicts"}
+    J -->|"all pass"| N["No action"]
+    J -->|"mixed"| RC{"Root cause<br/>of variance"}
+    J -->|"all fail"| AR["Agentic refinement<br/>coding agent reads traces<br/>proposes minimal fix"]
+    RC -->|"tool, judge, or infra noise"| LOG["Log for humans"]
+    RC -->|"planning tools, args, action"| CO["Contrastive optimisation<br/>compare pass vs fail plans<br/>add prompt rule"]
+    CO --> E["One batch edit"]
+    AR --> E
+    E --> V{"Re-run at<br/>temperature 0"}
+    V -->|"fixed"| C["Commit, next batch"]
+    V -->|"not fixed"| B
+    C --> PR["PR for human review<br/>+ full eval for regressions"]
+      </div>
+      <div class="caption">The routing is the point: noise from tools, infrastructure, or the judge never reaches the prompt. The paper does not detail the retry after a failed update; it is simply not committed.</div>
+    </div>
+
+    <h2>Results</h2>
+
+    <h3>Synthetic data quality</h3>
+    <p>Five annotators rated 100 synthetic conversations, stratified by capability, on four yes/no questions. All four score above 90%. Annotators never overruled a red verdict; the few judge disagreements were on green cases. To keep watching judge alignment, the team maintains about 150 golden examples on which agreement is near-perfect, and uses different models for the judge and the agent to avoid same-model bias.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Human ratings of synthetic data">
+      <div class="panel-eyebrow">Human quality ratings, 100 conversations, 5 annotators</div>
+      <table>
+        <thead><tr><th>Question</th><th>What it checks</th><th>Share rated yes</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 task demonstration</td><td>Does the conversation exercise the intended capability?</td><td class="mono best">98.0%</td></tr>
+          <tr><td>Q2 realism</td><td>Could it plausibly come from a real user?</td><td class="mono">93.0%</td></tr>
+          <tr><td>Q3 adaptation quality</td><td>When the UserLLM adapted a turn, was it reasonable?</td><td class="mono">94.1%</td></tr>
+          <tr><td>Q4 judge accuracy</td><td>Does the judge verdict match human judgment?</td><td class="mono">97.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The weak spots are informative. Instruction Retention is the only capability below 95% on Q1, because some generated conversations repeat the user's constraint across turns, which tests reminding rather than retention. Most realism failures happen when the agent's answer diverges from the plan and the UserLLM's adaptation comes out awkward, so Q2 failures trace directly to Q3.</p>
+
+    <h3>Which capabilities are hard, and how length hurts</h3>
+    <p>With pass@1 averaged over 10 runs, Intent Shift is easiest and Instruction Retention is hardest. Quality holds from 2 to 4 turns and then falls, reaching nearly 12 points below two-turn conversations at 7 turns.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Capability and length breakdown">
+      <div class="panel-eyebrow">Relative pass@1, percentage points</div>
+      <table>
+        <thead><tr><th>By capability (vs Intent Shift)</th><th>Delta</th><th>By length (vs 2 turns)</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>Intent Shift</td><td class="mono best">0.0</td><td>3 turns</td><td class="mono">-1.1</td></tr>
+          <tr><td>Anaphora Resolution</td><td class="mono">-9.2</td><td>4 turns</td><td class="mono">-0.4</td></tr>
+          <tr><td>Separate Input</td><td class="mono">-13.6</td><td>5 turns</td><td class="mono">-3.2</td></tr>
+          <tr><td>Content Refinement</td><td class="mono">-18.2</td><td>6 turns</td><td class="mono">-5.7</td></tr>
+          <tr><td>Instruction Retention</td><td class="mono">-28.8</td><td>7 turns</td><td class="mono">-11.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The evaluation also caught bugs before launch, such as position references ("play the second one") failing because a tool-call argument changed track order, and the agent over-summarising the user's request and dropping constraints.</p>
+
+    <h3>The self-improvement run</h3>
+    <p>On a dataset of about 1,000 single-turn and multi-turn examples, processed in mini-batches of 8, the loop runs for a few hours and commits fixes to a branch. In one run the combined changes gave a <strong>+8% relative increase in pass@1</strong> on the full test set over a highly hand-optimised prompt, significant at p = 0.01 by a pairwise sign test. The rules it wrote are specific: disambiguate "hardcore" as hardcore punk when the conversation is about alt rock; treat "my year in music" as a full calendar-year query on listening-history tools; and if the user wants a "latest album" but the tools returned only singles, replan with the right entity-type filter.</p>
+
+    <h3>Online A/B test</h3>
+    <p>The new multi-turn agent was compared with the prior session-refinement-only experience over two weeks, across several markets and device types, on roughly 15 million users. It was then rolled out to production.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">+8%</div><div class="label">relative pass@1 from one loop run over a hand-tuned prompt, p = 0.01</div></div>
+      <div class="receipt"><div class="num">+14%</div><div class="label">user listening in a two-week A/B test on about 15M users (also +5% weekly active users)</div></div>
+      <div class="receipt"><div class="num">-5%</div><div class="label">skip rate vs the prior session-refinement-only experience</div></div>
+    </div>
+
+    <h2>Mechanism: why the variance routing matters</h2>
+
+    <p>Most prompt optimisers treat every failing example as signal. In production a red verdict can come from a timeout, a non-deterministic search result, or the judge itself, and a coding agent will happily write a rule to "fix" any of them. Repeating each conversation and labelling the source of disagreement filters those out before the prompt is touched. The authors credit this with avoiding the spurious updates they saw with approaches such as ACE, and with better signal-to-noise and fewer hallucinated fixes, though the comparison is qualitative, with no ablation. The pass@k vs pass^k split also matches effort to failure: cheap contrast when the good plan already exists, expensive open-ended reasoning only when it doesn't. Using a coding agent rather than a plain LLM reflector is credited with handling long traces and editing tool descriptions, not only the prompt.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>The paper says plainly that it is not a new optimiser. It sits next to TextGrad (natural-language gradients), GEPA (reflective prompt evolution), ACE (context engineering), <a href="meta-harness.html">Meta-Harness</a> (end-to-end harness optimisation), and optimize_anything, and calls itself complementary to all of them. What it adds is how it treats the signal in a noisy production setting: synthetic tests where no traffic exists, repeated runs, variance attribution before any edit, and a human merge gate.</p>
+
+    <p>Under the autonomy ladder of the <a href="rsi-survey.html">RSI survey</a>, this is an L2 strategy loop: the coding agent decides which edit to try, while the objective, judge, capability taxonomy, and acceptance (a human merging the PR) stay fixed. It is close in spirit to <a href="self-harness.html">Self-Harness</a> and <a href="agentic-harness-engineering.html">Agentic Harness Engineering</a>, with two production-driven additions: a synthetic test generator that exists because there was no traffic, and variance attribution that exists because the signal is noisy.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The +8% comes from "one run," with no variance across loop runs, no absolute pass@1, and no breakdown of which fixes contributed what. Models are unnamed, which makes the work hard to reproduce or place.</p>
+
+    <p>The A/B test measures the product, not the method. The treatment is a new multi-turn agent covering music-session and informational intents; the control only supports session refinement. The +14% listening says the feature works, not how much of it came from the loop.</p>
+
+    <p>The loop optimises against one LLM judge on synthetic conversations. The judge is checked (97% agreement on 100 annotated conversations, plus about 150 golden examples), but repeated optimisation against a judge is where its blind spots get exploited, and there is no held-out human check after the loop runs. The data also has a known skew: some Instruction Retention conversations repeat the constraint, making that capability easier to pass than it should be.</p>
+
+    <h2>Future work</h2>
+    <p>On data, the authors plan to extend the taxonomy to informational and meta-conversational intents and to feed in real production conversations as they accumulate, which the dialog-plan design already supports. On optimisation, they want to integrate harness optimisation methods such as Meta-Harness and optimize_anything and to go beyond prompts and tool definitions to the broader agent pipeline. The length results point to context compaction that keeps key details (such as recommended items) while compressing generic text.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Repeat the test before you trust the failure.</strong> Running each case k times and comparing pass@k with pass^k turns "it failed" into a diagnosis: inconsistent, or incapable. The 32% gap at k=5 shows how much of a single-run score is luck.</li>
+      <li><strong>Route noise away from the optimiser.</strong> Labelling variance as tool failure, tool variance, or judge variance, and refusing to edit the prompt for those, is a cheap guard against the self-improver writing rules for problems that live elsewhere.</li>
+      <li><strong>Batch edits and verify at temperature 0.</strong> One update for a batch of 8 pushes the coding agent toward shared causes; a deterministic re-run checks the fix before it is committed.</li>
+      <li><strong>Keep the human at the merge, not in every iteration.</strong> The loop runs unattended for hours, but a PR review and a full regression eval sit between it and production. That is a sensible default for harness self-improvement in a live product.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Real production deployment, with a large A/B test and a shipped product.</li>
+          <li>Synthetic data validated by humans on four separate questions, with honest notes on where it is weak.</li>
+          <li>A simple, transferable idea: use sampling variance to separate reliability failures from capability gaps.</li>
+          <li>Explicit noise taxonomy that keeps infrastructure and judge flakiness out of the prompt.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Single loop run for the +8%; no spread across runs or ablation of the variance routing.</li>
+          <li>The online test isolates the product, not the self-improvement loop.</li>
+          <li>No post-loop human check that judge-measured gains are real gains.</li>
+          <li>Edits are limited to prompts and tool descriptions; the agent pipeline itself is untouched.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Palumbo, Tamborrino et al., Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops, Spotify, RecSys '26 (2026) · arXiv:2609.30297v1</li>
+        <li>Local copy · <code class="inline">papers/Bootstrapping Conversational Recommendation Agents At Spotify.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

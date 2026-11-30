@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Harness Evolution Hits a Ceiling: When Weight Training Should Begin · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on a paper that labels agent failures as process or content failures, evolves the harness for the first and trains LoRA adapters for the second.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Harness Evolution Hits a Ceiling: When Weight Training Should Begin</h1>
+    <p class="standfirst">Label every failed trajectory by the first thing that went wrong, and the right lever falls out: evolve the harness for process failures, train the weights for content failures.</p>
+    <div class="byline">
+      <span>Tian, Hu et al. · Independent / UC Berkeley / Purdue / Stanford</span>
+      <span>arXiv:2610.11655v1</span>
+      <span>Oct 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Yuan Tian, Bing Hu (equal contribution), Hao Wang, Binghang Lu, Fang Wu</dd>
+        <dt>Affiliations</dt><dd>Independent researchers, University of California Berkeley, Purdue University, Stanford University</dd>
+        <dt>Base model</dt><dd><code class="inline">Qwen3.5-4B</code> and <code class="inline">Qwen3.5-9B</code> task agents (thinking off, temperature 0.7); Kimi K3 as the harness proposal model; six further models in side lines</dd>
+        <dt>Tags</dt><dd>Model weights · harness evolution · LoRA · trajectory fine-tuning · failure taxonomy · DeepPlanning · WebArena-Lite</dd>
+      </dl>
+    </div>
+
+    <p class="lede">This paper runs a self-evolving harness loop until it stops paying, trains LoRA adapters on the trajectories the improved harness produced, and crosses seed and evolved harnesses with base and trained weights. The organizing tool is a first-failure label: process failure (the harness blocked the agent, or it looped or ran out of steps) or content failure (it delivered a poor plan). On the DeepPlanning benchmark, harness evolution fixed process failures and left content failures; weight training reached the content class.</p>
+
+    <p>For Qwen3.5-4B the evolved harness lifted held-out score from 0.164 to 0.297 and held-out delivery from 55% to 90%; for Qwen3.5-9B, 0.323 to 0.442. An adapter trained on evolved-harness trajectories, run under the original harness, added +0.13 held-out for both sizes and on 9B cut content failures from 28% of held-out trajectories to 4.5%. A placebo trained on answer-shuffled trajectories fell well below the base model.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>A long-horizon agent can be improved in the harness around a frozen model or in the weights. Concurrent work (Co-Harness, WHALE, Harness-Zero) alternates the two on a schedule or by training signal. Missing is a rule for which lever to pull next, grounded in measurements that survive the noise, and an answer to whether a harness gain can be trained in so the harness can go.</p>
+
+    <p>Noise is the first thing to fix: per-rollout standard deviation is 0.023 on the 48 development tasks, four rollouts of one cell can span 0.094, and the same configuration drifts up to 0.05 across nights.</p>
+
+    <div class="callout">
+      <p>The right lever can be read off the agent's failure composition: harness evolution repairs process failures, the behaviour it instils can be trained into the weights, and content failures are what weight training is for.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <h3>The measurement protocol</h3>
+    <p>Every configuration is a four-rollout mean; differences below 0.035 are noise; comparisons are same machine, same night; and after every accepted edit a fresh four-rollout anchor is measured. A selection-optimism bound backs this: keeping the best of K noisy readings inflates it by at most s√(2 ln K), which is 0.05 to 0.06 with single-rollout readings and 0.025 to 0.030 with four. In the 4B line, candidate readings of 0.316, 0.327, and 0.323 came back as anchors of 0.282, 0.288, and 0.305.</p>
+
+    <h3>The first-failure taxonomy</h3>
+    <p>A deterministic checker labels each trajectory after the fact. A delivered plan scoring at least 0.5 is <strong>healthy</strong>. Any other trajectory gets the first of these signals that fires:</p>
+    <ul class="body">
+      <li><strong>F1, evidence:</strong> half or more of the plan's factual claims are not backed by anything retrieved, or the agent passed the exit gate with unresolved items.</li>
+      <li><strong>F2, harness friction:</strong> a harness intervention itself blocked the agent (a forced checkpoint unlock, or ten or more blocked tool calls) and the score is low.</li>
+      <li><strong>F3, execution control:</strong> the same tool call repeated three or more times, 90% or more of the step budget used, or termination by the harness.</li>
+      <li><strong>F4, planning capacity:</strong> none of the above; in practice a plan was delivered and scored below 0.5.</li>
+    </ul>
+    <p>F2 and F3 are process failures a harness can act on. F4 is the content failure: nothing in the process signals separates it from a healthy run. The paper also tracks delivery rate r and mean score among delivered plans q̄. Undelivered plans score zero, so S = r·q̄ exactly and ΔS = q̄·Δr + r′·Δq̄: a lever that only moves delivery is capped by the quality the model already writes.</p>
+
+    <div class="fig" role="figure" aria-label="Diagnose then intervene pipeline">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    T["DeepPlanning tasks<br/>48 dev, 72 held-out"] --> D["Diagnose<br/>label F1 to F4<br/>delivery x quality"]
+    D -->|"F2, F3 dominate"| HE["Self-evolving harness<br/>Kimi K3 proposes edits<br/>judge verifies"]
+    D -->|"F4 dominates"| WT["Train weights<br/>LoRA or full fine-tune"]
+    HE -->|"trajectories"| WT
+    HE --> EV["Evaluate 2x2<br/>seed or evolved harness<br/>base or adapter"]
+    WT --> EV
+    EV --> D
+      </div>
+      <div class="caption">Trajectories under the seed harness are labelled by first failure. The harness loop removes process failures; the trajectories it produces become training data for the content failures; both levers are measured under both harnesses on held-out tasks.</div>
+    </div>
+
+    <h3>The harness loop</h3>
+    <p>The loop follows <a href="agentic-harness-engineering.html">Agentic Harness Engineering</a>. Each round runs the harness on the 48 development tasks, builds an evidence package (score, healthy rate, F1 to F4 counts, process metrics, worst cases), and asks Kimi K3 for two candidate edits, each with its own rollback condition. Fixed house rules reject a candidate if the mean drops by more than 0.02, the healthy rate drops by 0.05, or the no-submission or repeat-call rate rises by 0.05. The editable surface is prompts, policy parameters, middleware, and tools; the seed harness has a state ledger, exit gate, mid-trajectory checkpoint, and four hard blocks. The 4B line ran 13 rounds, the 9B line 5.</p>
+
+    <h3>Weight training</h3>
+    <p>Training data are the evolved harness's own trajectories on the development tasks, keeping the three best per task above a threshold: 82 trajectories over 33 tasks for 4B, 98 over 40 for 9B. Loss is on assistant steps only. LoRA is rank 32, α 64, learning rate 10⁻⁴, on attention (qkvo) or attention plus MLP, taken after one epoch because the second memorises. Full fine-tuning uses 2×10⁻⁶ on a larger second set of about 200 trajectories per size.</p>
+
+    <div class="fig" role="figure" aria-label="Decision rule for choosing the lever">
+      <div class="panel-eyebrow">The diagnose-then-intervene rule</div>
+      <div class="mermaid">
+flowchart TD
+    S["Measure noise floor<br/>then delivery, quality, F1 to F4"] --> Q{"Delivered plans<br/>score below ~0.18?"}
+    Q -->|"Yes"| N["Harness lever paid nothing<br/>on such models"]
+    Q -->|"No"| P{"Delivery low<br/>or F3 dominant?"}
+    P -->|"Yes"| H["Evolve the harness"]
+    P -->|"No: delivery saturated, F4 dominant"| W["Train the weights"]
+    H --> G{"What did accepted<br/>edits change?"}
+    G -->|"What the model writes"| TR["Train it into the weights"]
+    G -->|"What the model sees"| KH["Keep it in the harness"]
+    W --> R{"F4 left after both?"}
+    TR --> R
+    R -->|"Yes"| EX["Expose scorer failure<br/>composition to proposer"]
+      </div>
+      <div class="caption">The rule from the paper's Discussion, applied twice: once to choose the lever, and once to decide whether a harness gain can be moved into the weights.</div>
+    </div>
+
+    <h2>Results</h2>
+
+    <h3>Harness evolution works, and lands on process failures</h3>
+    <p>The 4B line accepted edits in 10 of 13 rounds and moved its development anchor from 0.156 to 0.292; the 9B line accepted 3 of 10 candidates, all lessons-file edits, and moved from 0.305 to 0.390. Both transfer to held-out: +0.133 for 4B and +0.119 for 9B.</p>
+
+    <p>For 4B, loop failures (F3) fall from 64.1% to 37.0% and delivery rises (59% to 88% on the dev anchors; 55% to 90% held-out in the re-measurement). On tasks both configurations deliver, the paired gain is only +0.011 dev and +0.022 held-out, so most of the gain is which plans get delivered. For 9B, delivery was already 97%, F3 falls from 38.9% to 16.7%, and quality among delivered plans rises from 0.309 to 0.392. F4 never shrinks: it rises from 9.9% to 28.1% for 4B as loops become weak delivered plans, and stays at about a quarter (27.1% to 25.0%) for 9B.</p>
+
+    <h3>Training internalises the gain</h3>
+    <p>The central 2×2, same machine and night except the evolved-harness held-out base cells:</p>
+
+    <div class="tablewrap" role="figure" aria-label="Base model and LoRA adapters under seed and evolved harness">
+      <div class="panel-eyebrow">Score, base vs. LoRA, seed vs. evolved harness (Table 1)</div>
+      <table>
+        <thead><tr><th>Model</th><th>Weights</th><th>Seed dev</th><th>Seed held-out</th><th>Evolved dev</th><th>Evolved held-out</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen3.5-4B</td><td>Base</td><td class="mono">0.158</td><td class="mono">0.164</td><td class="mono">0.301</td><td class="mono">0.297</td></tr>
+          <tr><td>Qwen3.5-4B</td><td>LoRA qkvo</td><td class="mono">0.309</td><td class="mono">0.290</td><td class="mono">0.342</td><td class="mono best">0.379</td></tr>
+          <tr><td>Qwen3.5-4B</td><td>LoRA qkvo+MLP</td><td class="mono">0.247</td><td class="mono">0.259</td><td class="mono best">0.351</td><td class="mono">0.359</td></tr>
+          <tr><td>Qwen3.5-9B</td><td>Base</td><td class="mono">0.348</td><td class="mono">0.323</td><td class="mono">0.404</td><td class="mono">0.442</td></tr>
+          <tr><td>Qwen3.5-9B</td><td>LoRA qkvo</td><td class="mono">0.327</td><td class="mono">0.371</td><td class="mono">0.395</td><td class="mono">0.433</td></tr>
+          <tr><td>Qwen3.5-9B</td><td>LoRA qkvo+MLP</td><td class="mono">0.398</td><td class="mono best">0.454</td><td class="mono best">0.414</td><td class="mono">0.449</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Under the seed harness the better adapter lifts held-out by +0.126 (4B, qkvo) and +0.131 (9B, qkvo+MLP), matching what harness evolution delivered. The levers stack on 4B (the adapter adds +0.082 held-out on the evolved harness, more than doubling 0.164 to 0.379) and substitute on 9B (+0.007, within noise; either lever alone reaches 0.44 to 0.45). Each adapter moves its own failure class. The 4B adapter reproduces the harness's behavioural effect: delivery 55% to 78% held-out, loops down 18 to 19 points, F4 unchanged. The 9B adapter cuts F4 from 22.9% to 7.3% on dev and 28.1% to 4.5% held-out, and healthy trajectories rise from 28.1% to 52.8% held-out.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">0.164 → 0.297</div><div class="label">Qwen3.5-4B held-out score from harness evolution alone; delivery 55% to 90%</div></div>
+      <div class="receipt"><div class="num">28% → 4.5%</div><div class="label">Qwen3.5-9B held-out content failures (F4) after the LoRA adapter, under the seed harness</div></div>
+      <div class="receipt"><div class="num">−0.227</div><div class="label">placebo adapter on answer-shuffled trajectories versus the 9B base model, held-out</div></div>
+    </div>
+
+    <h3>The shuffled-answer control</h3>
+    <p>The placebo adapter on Qwen3.5-9B uses the identical recipe on the same trajectories, but with assistant outputs permuted across samples, so it sees the same prompts, harness structure, and step count. It scores 0.175 dev against the base model's 0.333, and 0.152 held-out against 0.379, with trajectories running 52 to 65 turns instead of 19. Format exposure alone makes the model worse; the gain is in the content. The placebo exists for 9B only.</p>
+
+    <h3>Placement, rank, and full fine-tuning</h3>
+    <p>Attention-only LoRA wins on 4B and attention plus MLP on 9B. The authors' reading: the 4B data mostly teaches behaviour (deliver a plan), which attention learned better (delivery 78% against 67%); the 9B data teaches plan content, and the MLP adapter cut F4 further (5% against 16% held-out). With a richer second dataset MLP wins on 4B too. Ranks 16, 32, and 64 all gain, and full fine-tuning beats LoRA by about +0.04 held-out for both sizes.</p>
+
+    <h3>WebArena-Lite: a gain that stays in the harness</h3>
+    <p>On WebArena-Lite with Qwen3.5-9B (117 test tasks, noise line 0.064), 13 rounds took the test score from 0.256 to 0.344 (+0.088), delivery from 49% to 77%, with accuracy among delivered answers flat. One edit, keeping two full pages in context instead of one, accounts for +0.12 of the dev gain. Adapters trained on 157 full-score trajectories did not add to it. The gain lived in what the model sees, and an adapter never shown the second page cannot reproduce it.</p>
+
+    <h2>What each lever changes</h2>
+
+    <p>Ablations show what carries the gain. On 9B, removing the checkpoint, exit gate, or hard blocks is within noise; removing the lessons file costs 0.076 held-out and removing the state ledger 0.145, and the two are only useful together. On 4B, removing the three invented tools costs 0.090 held-out and the lessons file 0.120, while evolved middleware and policy rewrites are within noise. The one enforcement piece that matters is the 4B exit gate, which holds held-out delivery at 88% rather than 73%.</p>
+
+    <p>The loop still kept proposing enforcement, and the paper traces this to its evidence package. It leads with intervention metrics, the F1 to F4 counts come after, and the scorer's failure breakdown is never aggregated. The proposer has no tools and cannot edit which metrics are observed. The 9B agent submitted multiple drafts in 25.5% of answers before evolution and 25.0% after: the scorer sees it, the package never surfaced it. The authors attribute the ceiling to this loop's evidence package, not to harness evolution in general.</p>
+
+    <p>Across nine DeepPlanning lines on eight models from six families, seed measurements predict the outcome. Where delivered plans score 0.27 or better and F4 is not the largest class, the harness paid +0.063 to +0.136 in four lines and +0.053 (within noise) in a fifth. Where delivered plans score 0.13 to 0.17 (MiniCPM5-2B, Spark-X2.5-4B, Ministral-3-8B) it paid nothing. Gemma 4 12B, with 98% delivery and F4 at 40%, gained +0.019, the case the rule sends to the weights.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with related work">
+      <div class="panel-eyebrow">How each line chooses the lever</div>
+      <table>
+        <thead><tr><th>Work</th><th>Edits harness</th><th>Edits weights</th><th>How the lever is chosen</th></tr></thead>
+        <tbody>
+          <tr><td class="best">This paper</td><td>Yes</td><td>Yes, offline SFT on own trajectories</td><td>Failure composition, read before each move</td></tr>
+          <tr><td>AHE</td><td>Yes</td><td>No</td><td>n/a</td></tr>
+          <tr><td>Harness-Zero</td><td>Yes, then removed</td><td>Yes, distillation</td><td>Fixed: distil and drop the harness</td></tr>
+          <tr><td>Co-Harness, WHALE</td><td>Yes</td><td>Yes</td><td>Alternation by schedule or training signal</td></tr>
+          <tr><td>SIA</td><td>Yes</td><td>Yes, RL</td><td>LLM Feedback-Agent decides on plateau</td></tr>
+          <tr><td>AgentTuning, FireAct</td><td>No</td><td>Yes, distil teacher trajectories</td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><a href="sia.html">SIA</a> also switches from harness to weights when harness gains stall, but leaves the switch to an LLM watching rewards; this paper ties it to a deterministic label and tests it with a placebo. The selection-optimism bound connects to <a href="winners-curse.html">the winner's curse</a>, and <a href="harness-delta.html">Harness-Delta attribution</a> asks the related question of which edits carry a harness gain. For a harness-only loop, see <a href="meta-harness.html">Meta-Harness</a>.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The authors flag that the taxonomy needs trajectory-level process signals and a task-level scorer; the 4B ablations used two rollouts; the placebo is 9B only; there is no matched-budget test-time search baseline; and DeepPlanning's LLM plan-to-JSON converter inflates scores by about 0.025 when agents submit several drafts. Two comparisons cross nights. Beyond that, training sets are under 100 trajectories, the recipe is plain SFT rather than RL, and the main training results come from one planning benchmark.</p>
+
+    <h2>Future work</h2>
+
+    <p>The open direction is the F4 residual neither lever removed. Exposing the scorer's failure composition to the proposer is the proposed fix, but a first try on Gemma 4 12B gave no resolvable gain. The weights branch for low-quality models is untested, and per-run data for the frontier-model cells (Kimi K3, GLM 5.3) is promised with the code release.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Label failures by the lever that removes them, not by the kind of error.</strong> A four-class first-failure label, computed by a deterministic checker, was enough to predict which lever would pay across nine lines.</li>
+      <li><strong>Harness loops optimise what their evidence package shows them.</strong> If the scorer's failure breakdown is not in the package, the proposer will polish gates and checkpoints that do not move the score.</li>
+      <li><strong>Behaviour a harness instils can be trained in; information a harness supplies cannot.</strong> Read what the accepted edits changed before deciding whether to distil them. Edits to what the model writes trained in; an edit to what it sees did not.</li>
+      <li><strong>Run a placebo.</strong> Training on answer-shuffled trajectories is cheap and separates content from format exposure. Here it turned a +0.13 claim into a credible one.</li>
+      <li><strong>Fix the noise floor before the loop, not after.</strong> Four-rollout means, same-night comparisons, and fresh anchors after each accept removed most of the selection optimism that single-rollout loops would have reported as gains.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Careful measurement protocol with a stated noise line, same-night pairing, and a selection-optimism bound.</li>
+          <li>A clean 2×2 of harness by weights on a held-out split no loop ever saw.</li>
+          <li>Shuffled-answer placebo, rank and placement ablations, and full fine-tuning comparison.</li>
+          <li>Explains the ceiling mechanistically from the evidence package, and is honest when the proposed fix did not work.</li>
+          <li>Tested on a second benchmark where the result goes the other way, which sharpens the rule.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Main results rest on two Qwen sizes on one planning benchmark.</li>
+          <li>Training sets of under 100 trajectories; unclear how the rule scales with more data or RL.</li>
+          <li>The 0.5 healthy threshold and 0.18 quality cutoff are empirical and benchmark-specific.</li>
+          <li>The F4 residual is unresolved by either lever.</li>
+          <li>Converter bias of about 0.025 is close to the 0.035 noise line.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Seed harness</td><td>The starting harness for every line: state ledger, exit gate, mid-trajectory checkpoint, four hard blocks</td></tr>
+          <tr><td class="mono">Fresh anchor</td><td>A new four-rollout measurement of the retained harness after each accept, used as the next round's reference</td></tr>
+          <tr><td class="mono">Delivery rate</td><td>Share of trajectories that returned a plan the scorer could parse</td></tr>
+          <tr><td class="mono">Process failure</td><td>F2 or F3: the harness blocked the agent, or the agent looped or ran out of steps</td></tr>
+          <tr><td class="mono">Content failure</td><td>F4: a plan was delivered and scored below 0.5, with no process signal</td></tr>
+          <tr><td class="mono">Placebo adapter</td><td>An adapter trained on the same inputs with assistant outputs shuffled across samples</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Tian, Hu, Wang, Lu, Wu, Harness Evolution Hits a Ceiling: When Weight Training Should Begin (2026) · arXiv:2610.11655v1</li>
+        <li>Local copy · <code class="inline">papers/Harness Evolution Hits a Ceiling- When Weight Training Should Begin.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

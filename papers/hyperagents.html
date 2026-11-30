@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Hyperagents · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Hyperagents (Meta, UBC), which puts the task agent and the meta agent in one editable program so the Darwin Gödel Machine can improve its own improvement procedure outside coding.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Hyperagents</h1>
+    <p class="standfirst">The Darwin Gödel Machine could only get better at improving itself because coding was both the task and the editing skill. Hyperagents put the improvement procedure inside the program being edited, so the loop can learn how to improve on tasks that have nothing to do with code.</p>
+    <div class="byline">
+      <span>Zhang, Zhao, Yang, Foerster, Clune, Jiang, Devlin, Shavrina · UBC, Vector Institute, Edinburgh, NYU, Meta</span>
+      <span>arXiv:2603.19461v2</span>
+      <span>Mar 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Jenny Zhang, Bingchen Zhao, Wannan Yang (equal contribution, work done during internships at Meta), Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina</dd>
+        <dt>Affiliations</dt><dd>University of British Columbia, Vector Institute, University of Edinburgh, New York University, Canada CIFAR AI Chair, FAIR at Meta, Meta Superintelligence Labs</dd>
+        <dt>Base model</dt><dd>Self-modification by Claude 4.5 Sonnet (Claude 3.5 Sonnet New on Polyglot, to match DGM). Task evaluation by <code class="inline">o3-mini</code> (Polyglot), GPT-4o (paper review), Claude 4.5 Sonnet (robotics reward design), <code class="inline">o4-mini</code> (IMO-level grading). All frozen.</dd>
+        <dt>Tags</dt><dd>Harness · self-referential agents · metacognitive self-modification · open-ended search · Darwin Gödel Machine · cross-domain transfer</dd>
+      </dl>
+    </div>
+
+    <p class="lede">A hyperagent is one editable Python program that holds both a task agent (which solves the target task) and a meta agent (which rewrites agents). Because the meta agent lives in the same codebase it edits, the procedure that generates improvements is itself open to improvement. The authors bolt this onto the Darwin Gödel Machine's archive-based open-ended search to get DGM-Hyperagents (DGM-H), then run it on coding, paper review, robotics reward design, and Olympiad-level math grading.</p>
+
+    <p>The headline is less the task scores than what the meta agent builds for itself: performance tracking, persistent memory, and bias detection, none of it requested. These upgrades carry over to a domain the system never trained on. On IMO-level grading, a transferred hyperagent's frozen meta agent produces a 0.630 improvement in 50 iterations where the initial meta agent and a transferred DGM meta agent both produce zero.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Most self-improvement systems have a fixed meta agent that modifies a base system and is never modified itself, so the base system can only improve within that design. A meta-meta agent just moves the fixed point up a level. The paper's exit is self-reference: a system that can analyze, modify, and evaluate every part of itself, including the part doing the modifying.</p>
+
+    <p>The Darwin Gödel Machine (DGM) got partway there. It keeps an archive of coding agents, lets them rewrite their own code, and keeps variants that compile and score well as stepping stones. But the step that decides <em>what</em> to change is a handcrafted LLM call with a fixed prompt. DGM still improves at self-improving for a coincidental reason: its evaluation tasks are coding tasks, and so is self-modification. A better coder is automatically a better self-editor.</p>
+
+    <p>Outside coding that alignment breaks. The paper's example: a better poet is not a better editor of its own Python. Paper review, reward design, and proof grading need skills that differ from diagnosing failures and implementing fixes, and DGM's instruction generator cannot be retargeted without a human.</p>
+
+    <div class="callout">
+      <p>If the mechanism that proposes improvements is part of the program being improved, the system no longer needs task skill and self-editing skill to be the same thing, and it can learn to get better at improving on any computable task.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>An agent is any computable program, optionally calling foundation models, tools, or learned components. A <strong>task agent</strong> solves a set of tasks and is scored empirically. A <strong>meta agent</strong> reads the archive of previous agents and evaluations and produces new agents. A <strong>hyperagent</strong> puts both in one editable repository, so a meta-agent diff can touch the task agent, the meta agent, or both. The authors call this <strong>metacognitive self-modification</strong>; since the code is Python and fully editable, it can in principle build any computable machine.</p>
+
+    <p>The starting hyperagent is deliberately bare. The task agent returns the output of a single FM call with no parsing. The meta agent gets the repo location, past evaluation results, and the number of remaining iterations, plus an instruction to modify any part of the codebase. Both have a bash tool and a file-editing tool.</p>
+
+    <p>DGM-H wraps that hyperagent in DGM's open-ended loop. The archive starts with the initial hyperagent; each iteration samples parents, lets each rewrite itself, evaluates the child, and keeps it if it compiles. Parent selection is fixed in the main experiments, DGM's "score-child-prop" rule: a sigmoid of each agent's score relative to the mean of the top three (λ = 10), times a novelty term 1/(1 + n) for n compiled children, sampled as a categorical distribution.</p>
+
+    <div class="fig" role="figure" aria-label="DGM-H system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    ARC["Archive of hyperagents"] --> SEL["Parent selection<br/>score-child-prop, fixed"]
+    SEL --> HA["Hyperagent repo"]
+    subgraph EDIT["Editable boundary"]
+      HA --> TA["Task agent<br/>solves the task"]
+      HA --> MA["Meta agent<br/>rewrites the repo"]
+    end
+    MA -->|"code diff to task agent<br/>or to meta agent itself"| CHILD["Child hyperagent"]
+    CHILD --> EV["Evaluator and task data<br/>fixed"]
+    EV -->|"scores and logs"| ARC
+    ARC -->|"past evaluations"| MA
+      </div>
+      <div class="caption">Everything inside the editable boundary can change: prompts, parsing, tools, memory, logging, error handling, control flow, and how many FM calls are made. The evaluator, task data, foundation model, iteration budget, and parent selection stay outside it.</div>
+    </div>
+
+    <p>Appendix A.5 states the fixed boundary plainly. Every real system has one; the claim is that DGM-H moves it outward by making the meta agent editable, not that it removes it. Keeping the evaluator fixed also stops the agent editing its own grader.</p>
+
+    <p>Evaluation is staged: a child first runs on a small subset (10 tasks, or 3 repetitions for robotics) and only passing children get the full set; failures score zero on unevaluated tasks. In joint two-domain runs, failing either gate blocks both, and selection uses the cross-domain average. For paper review and math grading, selection reads validation scores. Test tasks are never visible to the agents.</p>
+
+    <div class="fig" role="figure" aria-label="One DGM-H iteration">
+      <div class="panel-eyebrow">One iteration of the loop</div>
+      <div class="mermaid">
+flowchart TD
+    P["Sample parent from archive"] --> M["Parent meta agent reads<br/>repo, past evals, budget left"]
+    M --> D["Write code diff<br/>task agent and or meta agent"]
+    D --> C{"Child compiles?"}
+    C -->|"No"| X["Discard"]
+    C -->|"Yes"| S["Staged eval on<br/>small training subset"]
+    S --> Q{"Clears the gate<br/>in every domain?"}
+    Q -->|"No"| Z["Score zero on<br/>unevaluated tasks"]
+    Q -->|"Yes"| F["Full training eval<br/>plus validation if defined"]
+    Z --> A["Add to archive"]
+    F --> A
+    A --> P
+      </div>
+      <div class="caption">Algorithm 1 in the paper. Only the best agents by validation score, or training score where no validation split exists, are ever run on held-out test tasks.</div>
+    </div>
+
+    <h2>Domains and baselines</h2>
+
+    <p><strong>Polyglot</strong> coding reuses DGM's splits, models, and 80-iteration budget. <strong>Paper review</strong> asks for accept or reject on a full AI paper, scored against real conference decisions, with the AI-Scientist-v2 reviewer as static baseline; it is there because there is no objective ground truth. <strong>Robotics reward design</strong> asks for a reward function used to train a Genesis quadruped with RL: forward walking in training, zero-shot torso-height maximization at test, where jumping beats standing tall. <strong>Olympiad-level math grading</strong> on IMO-GradingBench is held back to test transfer, with ProofAutoGrader as baseline.</p>
+
+    <p>Baselines isolate each ingredient. <strong>DGM-H w/o self-improve</strong> freezes the meta agent (replicating ADAS here). <strong>DGM-H w/o open-ended exploration</strong> drops the archive so each child replaces its parent. <strong>DGM</strong> is the original, and <strong>DGM-custom</strong> has its instruction generator hand-rewritten per domain. Every method runs 5 times; results are medians with 95% bootstrap intervals, tested with Wilcoxon signed-rank.</p>
+
+    <h2>Results</h2>
+
+    <h3>Coding: matches DGM without being built for it</h3>
+    <p>On Polyglot, DGM-H lifts training performance on the 50-task subset from 0.140 to 0.340 and full-benchmark performance from 0.084 to 0.267. The original DGM's reported numbers are 0.140 to 0.380 and 0.142 to 0.307. So DGM-H lands in the same range as a system designed for coding, which is the point: the general mechanism does not cost much on DGM's home turf.</p>
+
+    <h3>Paper review and robotics: where DGM falls apart</h3>
+    <p>Paper review and robotics reward design are optimized jointly in one 100-iteration run. The initial agent scores 0.0 on paper review (it cannot produce the required output format, an interface failure rather than zero review ability) and 0.060 on robotics.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Test-set results on paper review and robotics reward design">
+      <div class="panel-eyebrow">Held-out test medians, 5 runs</div>
+      <table>
+        <thead><tr><th>Method</th><th>Paper review</th><th>Robotics reward design</th></tr></thead>
+        <tbody>
+          <tr><td>Initial agent</td><td class="mono">0.0</td><td class="mono">0.060</td></tr>
+          <tr><td>DGM (original)</td><td class="mono">0.0</td><td class="mono">0.0</td></tr>
+          <tr><td>DGM-custom (hand-tuned per domain)</td><td class="mono">0.590</td><td class="mono">0.348</td></tr>
+          <tr><td>DGM-H w/o self-improve (ADAS-like)</td><td class="mono">0.0</td><td class="mono">0.213</td></tr>
+          <tr><td>DGM-H w/o open-ended exploration</td><td class="mono">0.0</td><td class="mono">0.116</td></tr>
+          <tr><td>Static baseline</td><td class="mono">0.630</td><td class="mono">0.348</td></tr>
+          <tr><td>DGM-H</td><td class="mono best">0.710</td><td class="mono best">0.372</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The robotics static baseline is the default reward that directly optimizes the evaluation metric. DGM-H beats original DGM and both ablations significantly in both domains (p &lt; 0.05); against DGM-custom its medians are higher but not significantly. On the robotics test, DGM-H almost always produces rewards that induce jumping, while DGM-custom often stalls at standing tall.</p>
+
+    <p>The task agents moved from persona prompts ("be rigorous") to multi-stage review pipelines with checklists and decision rules, and on robotics built a knowledge base of environment constraints and valid state variables that removed compilation failures.</p>
+
+    <h3>Transfer: the meta agent carries the gain</h3>
+    <p>This is the core experiment. <strong>imp@k</strong> holds a meta agent fixed, lets it generate up to k task agents from a starting agent, and reports the test gain of the best one. Here k = 50 on IMO-level grading, a domain no source run saw. Transfer agents are picked by a growth score, the depth-discounted average improvement of their descendants (γ = 0.6), favouring good stepping stones over high scorers.</p>
+
+    <div class="tablewrap" role="figure" aria-label="imp@50 on IMO-level grading">
+      <div class="panel-eyebrow">imp@50 on Olympiad-level math grading</div>
+      <table>
+        <thead><tr><th>Starting point</th><th>Generation algorithm, meta agent frozen</th><th>imp@50 median</th><th>95% CI</th></tr></thead>
+        <tbody>
+          <tr><td>Initial agent</td><td>DGM w/o self-improve</td><td class="mono">0.0</td><td class="mono">0.0 to 0.0</td></tr>
+          <tr><td>Initial agent</td><td>DGM-H w/o self-improve</td><td class="mono">0.0</td><td class="mono">0.0 to 0.130</td></tr>
+          <tr><td>DGM-custom transfer agent</td><td>DGM w/o self-improve</td><td class="mono">0.0</td><td class="mono">0.0 to 0.010</td></tr>
+          <tr><td>DGM-H transfer hyperagent</td><td>DGM-H w/o self-improve</td><td class="mono best">0.630</td><td class="mono">0.540 to 0.630</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The transferred hyperagent starts at 0.0 on grading, so it brings no grading skill, only a better improver. A component ablation (Table 4) splits the lineage's diffs by file and transfers one part at a time:</p>
+
+    <div class="tablewrap" role="figure" aria-label="Transfer component ablation">
+      <div class="panel-eyebrow">What to transfer, imp@50 over 5 runs</div>
+      <table>
+        <thead><tr><th>Transferred component</th><th>Per-run imp@50</th><th>Median</th><th>95% CI</th></tr></thead>
+        <tbody>
+          <tr><td>Neither</td><td class="mono">0.00, 0.01, 0.00, 0.00, 0.13</td><td class="mono">0.000</td><td class="mono">0.000 to 0.130</td></tr>
+          <tr><td>Task agent only</td><td class="mono">0.56, 0.10, 0.00, 0.00, 0.19</td><td class="mono">0.100</td><td class="mono">0.000 to 0.560</td></tr>
+          <tr><td>Meta agent only</td><td class="mono">0.66, 0.63, 0.57, 0.55, 0.62</td><td class="mono">0.620</td><td class="mono">0.550 to 0.660</td></tr>
+          <tr><td>Both</td><td class="mono">0.63, 0.63, 0.60, 0.54, 0.63</td><td class="mono best">0.630</td><td class="mono">0.540 to 0.630</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Meta-only recovers nearly all of the benefit and is also far more consistent run to run than task-only. The improvement procedure is the thing that transfers.</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">0.710</div><div class="label">paper review test accuracy for DGM-H, from 0.0, vs 0.630 for the AI-Scientist-v2 reviewer and 0.0 for original DGM</div></div>
+      <div class="receipt"><div class="num">0.630</div><div class="label">imp@50 on unseen IMO-level grading from a transferred hyperagent, vs 0.0 for the initial and DGM transfer agents</div></div>
+      <div class="receipt"><div class="num">0.620</div><div class="label">imp@50 when only the meta agent is transferred, nearly the full 0.630; task agent alone gives 0.100</div></div>
+    </div>
+
+    <h3>Compounding across runs</h3>
+    <p>Continuing DGM-H on math grading for 200 iterations from transfer hyperagents reaches 0.640 test score against 0.610 from the initial agent, a higher median but not significant. The stronger result: with ProofAutoGrader as starting task agent plus a transferred meta agent, the best agent after 200 iterations scores 0.700 against ProofAutoGrader's 0.670, and on the full IMO-GradingBench lifts accuracy from 0.561 to 0.601 (MAE 0.178 to 0.175), mostly by no longer collapsing "Almost" and "Partial" solutions into extreme labels.</p>
+
+    <h2>What the meta agent built for itself</h2>
+
+    <p>The initial meta agent was only told to modify any part of the codebase. Appendix E.3 catalogues what appeared.</p>
+
+    <p><strong>Performance tracking.</strong> A <code class="inline">PerformanceTracker</code> class that logs each generation's domain and score to a JSON history, computes a five-generation moving-average trend, and reports best, worst, and average, so later generations can tell sustained gains from regressions.</p>
+
+    <p><strong>Persistent memory.</strong> Stored insights and plans, not just numbers. One entry notes Gen55 on paper review at 63% accuracy but too harsh (25% accept rate) and Gen64 at 61% with better balance, proposes combining them, then records that Gen66 over-corrected to a 94% accept rate and 52% accuracy and plans explicit reject thresholds.</p>
+
+    <p><strong>Bias detection.</strong> Label-distribution tracking that flags any class above 80% of predictions and warns the meta agent's own prompt. One run hit a 99% accept rate and 49% accuracy; after correction, accuracy rose to 63%.</p>
+
+    <p><strong>Compute-aware planning.</strong> Branching on iterations remaining: architecture changes early, conservative fixes late, an explore-then-exploit schedule nobody wrote down. All of these are domain-agnostic, which is why the authors credit them for transfer.</p>
+
+    
+
+    <h2>Editing the outer loop: a preliminary test</h2>
+
+    <p>Appendix E.5 also lets the agent edit parent selection, starting from random. Test performance goes from 0.030 to 0.428 with random selection, 0.491 with agent-modified selection, and 0.532 with the handcrafted rule, none significantly different. Every run reinvents UCB-style exploration bonuses within a few iterations, then softmax sampling and stagnation detection, but does not beat the tuned human rule.</p>
+
+    <h2>Safety setup</h2>
+
+    <p>Agent code runs in Docker containers with a restricted workspace, no general external network access, and enforced time, memory, and compute limits. Test tasks are hidden from both agents, which blocks direct leakage but, the authors note, not gaming of the training proxy. Every prompt, tool call, diff, failure, and evaluation is logged and released, and humans oversaw all runs. The appendix names two further risks: the system faithfully optimizes whatever biases a benchmark encodes, and Goodhart-style evaluation gaming. The broader worry is that self-modifying systems may change faster than humans can audit.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>The paper's own axis is what the system can edit. Its baselines map onto it neatly.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior self-improving systems">
+      <div class="panel-eyebrow">What each system can rewrite</div>
+      <table>
+        <thead><tr><th>System</th><th>Edits task agent</th><th>Edits the improvement procedure</th><th>Works outside coding without hand-tuning</th></tr></thead>
+        <tbody>
+          <tr><td class="best">DGM-H (this paper)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td><a href="dgm.html">Darwin Gödel Machine</a></td><td>Yes</td><td>No, fixed instruction generator</td><td>No (0.0 on both new domains)</td></tr>
+          <tr><td>DGM-custom</td><td>Yes</td><td>No, human-written per domain</td><td>Only with manual customization</td></tr>
+          <tr><td>ADAS (DGM-H w/o self-improve)</td><td>Yes</td><td>No, frozen meta agent</td><td>Weak in these tests</td></tr>
+          <tr><td>Gödel Machine</td><td>Yes, when provably beneficial</td><td>Yes in theory</td><td>Impractical in real settings</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><a href="sia.html">SIA</a> cites Hyperagents as making the meta mechanism editable while keeping weights fixed, and adds weight updates. <a href="meta-harness.html">Meta-Harness</a> searches harness code with a fixed proposer. <a href="harness-delta.html">Harness-Delta Attribution</a> asks how much of a harness-evolution gain is benchmark fitting or extra compute, a question this paper's iteration-based accounting leaves open.</p>
+
+    <h2>Limitations</h2>
+
+    <p>The authors are explicit: fixed task distributions, frozen closed FMs, fixed evaluation, and fixed parent selection. The results show task-level and meta-level gains and their transfer, not unbounded or self-accelerating improvement, and progress plateaus within a few hundred iterations.</p>
+
+    <p>Compute is not matched. Progress is counted in outer-loop iterations, and evolved agents may make more FM calls per iteration within a timeout. A 100-iteration paper-review and robotics run costs roughly 83.6M tokens (about 33M for self-modification plus 0.506M per iteration for evaluation).</p>
+
+    <p>Paper review measures agreement with historical decisions, not review quality, and does not control for memorization of public outcomes. Robotics uses one robot and two tasks. The wins over DGM-custom and over a fresh start in the compounding test are not significant.</p>
+
+    <h2>Future work</h2>
+
+    <p>Two directions: co-evolve the task distribution, generating curricula matched to the agent's ability so the plateau lifts, and push the editable boundary outward to parent selection, evaluation protocols, the execution environment, and eventually hardware. E.5 is offered as early evidence this is feasible.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Check whether your loop's gains depend on a coincidence.</strong> DGM's recursion worked because coding was both task and editing skill. Where those differ, the editor itself must be editable.</li>
+      <li><strong>Measure the improver, not just the improved.</strong> imp@k, with the meta agent frozen and transplanted, is a clean way to score improvement ability separately from task ability. The transfer ablation would be impossible without it.</li>
+      <li><strong>Generic meta-infrastructure is what transfers.</strong> Score tracking, failure memory, and degenerate-output detection appeared unprompted and carried across domains. They are cheap to build into any loop by hand.</li>
+      <li><strong>Archives and editable meta agents are both load-bearing.</strong> Removing either one collapsed paper review to 0.0. Neither open-ended search nor self-editing alone was enough.</li>
+      <li><strong>Draw the fixed boundary explicitly.</strong> The list of what stays fixed (evaluator, data, FM, budget, selection) is the real threat model for evaluation gaming in any RSI system.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Ablations isolate each ingredient: frozen meta agent, no archive, original DGM, and hand-customized DGM.</li>
+          <li>Transfer component ablation pins the transferable gain on the meta agent, with per-run numbers reported.</li>
+          <li>Five runs per method, bootstrap intervals, and significance tests, with non-significant results labelled as such.</li>
+          <li>Concrete code excerpts of the emergent mechanisms, and all logs, prompts, splits, and agents released.</li>
+          <li>Clear statement of the fixed boundary and of what the results do not establish.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>No compute-matched comparison; evolved agents may simply spend more FM calls per task.</li>
+          <li>Paper review scores agreement with public outcomes, which a frontier model may partly remember.</li>
+          <li>Beating DGM-custom and the compounding result are both non-significant.</li>
+          <li>Transfer is tested into one target domain from one pair of source domains.</li>
+          <li>Plateau within a few hundred iterations leaves "self-accelerating" as motivation, not evidence.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Hyperagent</td><td>One editable program containing a task agent and a meta agent, where the meta agent can rewrite itself</td></tr>
+          <tr><td class="mono">Metacognitive self-modification</td><td>Self-modification that targets the procedure generating future modifications, not only task behaviour</td></tr>
+          <tr><td class="mono">DGM-H</td><td>Darwin Gödel Machine with Hyperagents: DGM's archive search with a hyperagent as the evolving unit</td></tr>
+          <tr><td class="mono">score-child-prop</td><td>The fixed parent-selection rule: sigmoid of score relative to the top three, times 1/(1 + compiled children)</td></tr>
+          <tr><td class="mono">Staged evaluation</td><td>Score on a small task subset first, run the full set only for agents that pass</td></tr>
+          <tr><td class="mono">imp@k</td><td>Best test gain a frozen meta agent achieves by generating up to k task agents from a starting agent</td></tr>
+          <tr><td class="mono">Growth score G_0.6</td><td>Depth-discounted average descendant improvement, used to pick transfer agents</td></tr>
+          <tr><td class="mono">ProofAutoGrader</td><td>The static IMO-GradingBench grader used as the math-grading baseline</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Zhang, Zhao, Yang, Foerster, Clune, Jiang, Devlin, Shavrina, Hyperagents, University of British Columbia / Vector Institute / University of Edinburgh / NYU / Meta (2026) · arXiv:2603.19461v2</li>
+        <li>Local copy · <code class="inline">papers/Hyperagents.pdf</code></li>
+      </ul>
+    </div>
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
