@@ -4,234 +4,30 @@
 <base href="../">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%23f2f0e9%22/%3E%3Cpath d=%22M22 28h56M22 50h38M22 72h48%22 stroke=%22%23b54332%22 stroke-width=%228%22 stroke-linecap=%22square%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <title>The State of Recursive Self-Improvement · The RSI Book</title>
 <meta name="description" content="Chapter 1 of The RSI Book, an open book. Every self-improving system is the same loop, and the loop is exactly as trustworthy as its judge.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&amp;display=swap" rel="stylesheet">
-<style>
-  :root{
-    --canvas:#F5F6F8;
-    --surface:#F5F6F7;
-    --ink:#00081B;
-    --ink-muted:rgba(0,8,27,0.62);
-    --ink-soft:rgba(0,8,27,0.5);
-    --accent:#40C2FA;
-    --accent-ink:#0E7CB0;
-    --hairline:rgba(0,8,27,0.10);
-    --card-shadow:#FFFFFF -2px -2px 4px, rgba(156,160,164,0.52) 2px 2px 2px;
-    --header-bg:rgba(245,246,248,0.92);
-    --card-hover:#FFFFFF;
-    --nav-hover:rgba(0,8,27,0.04);
-    --code-bg:rgba(0,8,27,0.05);
-    --r-lg:32px; --r-md:24px; --r-sm:16px;
-  }
-  html[data-theme="dark"]{
-    --canvas:#0B0F1A;
-    --surface:#141B2B;
-    --ink:#EAEEF6;
-    --ink-muted:rgba(234,238,246,0.66);
-    --ink-soft:rgba(234,238,246,0.48);
-    --accent:#40C2FA;
-    --accent-ink:#7FD4FB;
-    --hairline:rgba(234,238,246,0.13);
-    --card-shadow:rgba(255,255,255,0.03) -1px -1px 2px, rgba(0,0,0,0.55) 2px 2px 6px;
-    --header-bg:rgba(11,15,26,0.9);
-    --card-hover:#1C2538;
-    --nav-hover:rgba(234,238,246,0.07);
-    --code-bg:rgba(234,238,246,0.09);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
-  body{
-    background:var(--canvas); color:var(--ink);
-    font-family:'Geist',system-ui,-apple-system,sans-serif;
-    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
-    transition:background .25s ease, color .25s ease;
-  }
-  h1,h2,h3{text-wrap:balance}
-  p,li{text-wrap:pretty}
-  a{color:var(--accent-ink);text-decoration:none}
-  a:hover{text-decoration:underline}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-
-  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
-
-  header.site{
-    position:sticky;top:0;z-index:50;
-    background:var(--header-bg);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--hairline);
-  }
-  .site-inner{max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .lockup{display:flex;align-items:baseline;gap:12px}
-  .wordmark{font-weight:600;font-size:20px;letter-spacing:-0.02em}
-  .lockup .divider{color:var(--ink-soft)}
-  .book-tag{font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted);letter-spacing:0.04em}
-  .header-meta{font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted)}
-  #toc-toggle{display:none;border:1px solid var(--hairline);background:var(--surface);border-radius:64px;padding:8px 16px;font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink);cursor:pointer}
-
-  .shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:336px minmax(0,1fr);gap:64px;padding:48px 32px 96px}
-
-  aside.toc{position:sticky;top:88px;align-self:start;height:fit-content;max-height:calc(100vh - 112px);overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--hairline) transparent}
-  aside.toc::-webkit-scrollbar{width:8px}
-  aside.toc::-webkit-scrollbar-thumb{background:var(--hairline);border-radius:8px}
-  aside.toc::-webkit-scrollbar-track{background:transparent}
-  .cover{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--card-shadow);padding:28px 28px 24px;margin-bottom:28px}
-  .cover .eyebrow{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft)}
-  .cover h2{font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-0.01em;margin:10px 0 0}
-  .cover p{font-size:16px;color:var(--ink-muted);line-height:1.5}
-  .cover .edition{margin-top:16px;font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted)}
-  nav.chapters h3{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px 14px;font-weight:500}
-  nav.chapters h3.section-gap{margin-top:28px;padding-top:24px;border-top:1px solid var(--hairline)}
-  nav.chapters ol{list-style:none}
-  nav.chapters li{margin-bottom:2px}
-  nav.chapters a, nav.chapters .soon{position:relative;display:flex;gap:12px;align-items:baseline;padding:9px 14px;border-radius:var(--r-sm);font-size:15.5px;color:var(--ink-muted);line-height:1.45;transition:color .15s ease,background .15s ease}
-  nav.chapters a:hover{text-decoration:none;background:var(--nav-hover);color:var(--ink)}
-  nav.chapters a.active{background:var(--nav-hover);color:var(--ink);font-weight:500}
-  nav.chapters a.active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:18px;border-radius:3px;background:var(--accent)}
-  nav.chapters .num{font-family:'Geist Mono',monospace;font-size:13px;color:var(--ink-soft);min-width:22px;font-variant-numeric:tabular-nums;flex:none}
-  nav.chapters a:hover .num{color:var(--ink-muted)}
-  nav.chapters a.active .num{color:var(--accent-ink)}
-  nav.chapters .soon{color:var(--ink-soft);cursor:default}
-  nav.chapters .soon .pill{margin-left:auto;font-family:'Geist Mono',monospace;font-size:12px;border:1px solid var(--hairline);border-radius:64px;padding:2px 10px}
-
-  article{max-width:720px}
-  .chapter-eyebrow{font-family:'Geist Mono',monospace;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-ink)}
-  article h1{font-size:48px;font-weight:500;line-height:1.08;letter-spacing:-0.02em;margin:16px 0}
-  .standfirst{font-size:20px;line-height:1.6;color:var(--ink-muted);margin-bottom:24px}
-  .byline{font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted);margin-bottom:56px;display:flex;gap:16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--hairline)}
-  article h2{font-size:32px;font-weight:500;line-height:1.2;letter-spacing:-0.01em;margin:72px 0 20px}
-  article p{font-size:18px;line-height:1.72;margin-bottom:24px}
-  article p.lede{font-size:20px;line-height:1.65}
-
-  .loop{position:relative;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--card-shadow);padding:40px;margin:48px 0}
-  .loop .panel-eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:20px}
-  .loop pre{font-family:'Geist Mono',monospace;font-size:15px;line-height:1.8;color:var(--ink);overflow-x:auto}
-  .loop pre .c{color:var(--ink-soft)}
-  .loop pre .k{color:var(--accent-ink)}
-  .copybtn{position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);background:var(--nav-hover);border:1px solid var(--hairline);border-radius:64px;padding:5px 12px;cursor:pointer;transition:background .15s ease,color .15s ease}
-  .copybtn:hover{color:var(--ink);background:var(--code-bg)}
-  .copybtn svg{width:13px;height:13px}
-  .copybtn.copied{color:#1F9D57;border-color:rgba(31,157,87,0.4)}
-  html[data-theme="dark"] .copybtn.copied{color:#7FE0A8;border-color:rgba(127,224,168,0.4)}
-
-  .tablewrap{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--card-shadow);padding:32px;margin:40px 0;overflow-x:auto}
-  .tablewrap .panel-eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:20px}
-  table{border-collapse:collapse;width:100%;min-width:560px}
-  th{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:500;text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--hairline)}
-  td{font-size:16px;line-height:1.5;padding:14px 16px 14px 0;border-bottom:1px solid var(--hairline);vertical-align:top}
-  tr:last-child td{border-bottom:none;padding-bottom:0}
-  td.mono{font-family:'Geist Mono',monospace;font-size:14px;color:var(--accent-ink);white-space:nowrap}
-
-  .receipts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0}
-  .receipt{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--card-shadow);padding:24px}
-  .receipt .num{font-family:'Geist Mono',monospace;font-size:30px;font-weight:500;letter-spacing:-0.02em}
-  .receipt .label{font-size:14px;color:var(--ink-muted);margin-top:8px;line-height:1.45}
-
-  .callout{border-left:3px solid var(--accent);padding:8px 0 8px 28px;margin:40px 0}
-  .callout p{font-size:20px;line-height:1.6;margin:0;font-weight:500}
-
-  .refs{margin-top:72px;padding-top:32px;border-top:1px solid var(--hairline)}
-  .refs h2{font-size:24px;margin:0 0 20px}
-  .refs ul{list-style:none;margin:0}
-  .refs li{font-size:15px;color:var(--ink-muted);margin-bottom:10px;padding-left:18px;position:relative;line-height:1.55}
-  .refs li::before{content:"·";position:absolute;left:2px;color:var(--accent-ink)}
-
-  .next{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--card-shadow);padding:28px 32px;margin-top:48px}
-  .next .label{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted)}
-  .next .title{font-size:20px;font-weight:500;margin-top:6px}
-  .next .pill{font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted);border:1px solid var(--hairline);border-radius:64px;padding:8px 20px;white-space:nowrap}
-
-  footer.site{border-top:1px solid var(--hairline)}
-  .foot-inner{max-width:1280px;margin:0 auto;padding:32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:'Geist Mono',monospace;font-size:14px;color:var(--ink-muted)}
-
-  .toc-scrim{position:fixed;inset:0;z-index:44;background:rgba(0,8,27,0.4);opacity:0;pointer-events:none;transition:opacity .25s ease}
-  .toc-scrim.show{opacity:1;pointer-events:auto}
-  body.drawer-open{overflow:hidden}
-  @media (min-width:981px){ .toc-scrim{display:none} }
-  @media (max-width:980px){
-    .shell{grid-template-columns:1fr;gap:28px;padding:24px 20px 64px}
-    aside.toc{position:fixed;top:0;left:0;z-index:45;width:min(86vw,320px);height:100dvh;max-height:none;margin:0;padding:78px 16px 28px;background:var(--canvas);border-right:1px solid var(--hairline);box-shadow:2px 0 28px rgba(0,0,0,0.22);transform:translateX(-100%);transition:transform .25s ease;overflow-y:auto;display:block}
-    aside.toc.open{transform:translateX(0)}
-    #toc-toggle{display:inline-block}
-    #sidebar-toggle{display:none}
-    article{max-width:none}
-    article h1{font-size:34px}
-    .receipts{grid-template-columns:1fr}
-    .pc{grid-template-columns:1fr}
-    .nextrow{grid-template-columns:1fr}
-    .nextrow .spacer{display:none}
-    .header-meta{display:none}
-    .meta-card dl{grid-template-columns:1fr;gap:2px 0}
-    .meta-card dt{margin-top:10px}
-  }
-  @media (max-width:600px){
-    .site-inner{padding:12px 16px;gap:12px}
-    .book-tag{font-size:12px;letter-spacing:0.02em}
-    .iconbtn{width:34px;height:34px}
-    .shell{padding:20px 16px 56px;gap:24px}
-    article h1{font-size:27px;margin:12px 0}
-    article h2{font-size:22px;margin:44px 0 16px}
-    article h3{font-size:19px}
-    article p,article p.lede{font-size:16px;line-height:1.65}
-    article ul.body li,article ol.body li{font-size:16px}
-    .standfirst{font-size:17px}
-    .byline{margin-bottom:36px;gap:10px}
-    .fig,.loop,.tablewrap,.meta-card,.pc .col{padding:20px;border-radius:var(--r-md)}
-    .fig .mermaid{overflow-x:auto}
-    .codeblock pre,.out pre{font-size:12.5px;padding:16px}
-    .codeblock .filename{padding:10px 14px;font-size:11px}
-    .receipts{gap:12px}
-    .receipt{padding:20px}
-    .receipt .num{font-size:26px}
-    .callout{padding-left:20px}
-    .callout p{font-size:18px}
-    .nb-cta{padding:16px;gap:12px}
-    .recap{padding:24px}
-  }
-
-  .nextrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
-  .nextrow a.next{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--card-shadow);padding:24px 28px;color:var(--ink)}
-  .nextrow a.next:hover{text-decoration:none;background:var(--card-hover)}
-  .nextrow .label{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted)}
-  .nextrow .title{font-size:18px;font-weight:500;margin-top:6px}
-  .nextrow .spacer{visibility:hidden}
-  @media (max-width:980px){ .nextrow{grid-template-columns:1fr} .nextrow .spacer{display:none} }
-  .site-inner{justify-content:flex-start}
-  .lockup{margin-right:auto}
-  .header-right{display:flex;align-items:center;gap:12px}
-  .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--hairline);background:var(--surface);border-radius:64px;color:var(--ink);cursor:pointer;flex:none}
-  .iconbtn:hover{background:var(--nav-hover)}
-  .iconbtn svg{width:18px;height:18px}
-  .iconbtn .moon{display:block}
-  .iconbtn .sun{display:none}
-  html[data-theme="dark"] .iconbtn .moon{display:none}
-  html[data-theme="dark"] .iconbtn .sun{display:block}
-  .shell.toc-hidden{grid-template-columns:minmax(0,1fr)}
-  .shell.toc-hidden aside.toc{display:none}
-  @media (max-width:980px){ #sidebar-toggle{display:none} }
-  .fig{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--card-shadow);padding:32px;margin:48px 0}
-  .fig .panel-eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:20px}
-  .fig .mermaid{display:flex;justify-content:center;font-family:'Geist',sans-serif!important}
-  .fig .caption{font-size:14px;color:var(--ink-muted);margin-top:18px;line-height:1.5}
-</style>
-<link rel="stylesheet" href="assets/responsive.css">
-<link rel="stylesheet" href="assets/reading.css">
-<link rel="stylesheet" href="assets/chapter.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/book-theme.css">
+<link rel="stylesheet" href="assets/article.css">
 </head>
 <body class="research-chapter">
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="site-inner">
-    <button id="sidebar-toggle" class="contents-button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
     <a class="chapter-wordmark" href="index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
     <div class="chapter-location">Chapter 01 <span>·</span> Research edition</div>
     <div class="header-right">
       <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-      <button id="toc-toggle" aria-expanded="false" aria-controls="toc">Contents</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
   </div>
 </header>
@@ -242,6 +38,7 @@
     <script src="assets/sidebar.js"></script>
   </aside>
 
+  <main id="main" tabindex="-1">
   <article>
     <div class="chapter-eyebrow">Chapter 01</div>
     <h1>The State of Recursive Self-Improvement</h1>
@@ -281,50 +78,112 @@
 
     <div class="fig" role="figure" aria-label="The four-step self-improvement loop">
       <div class="panel-eyebrow">The loop, as a diagram</div>
-      <div class="loop-orbit">
-        <svg viewBox="0 0 760 520" role="img" aria-labelledby="loop-orbit-title loop-orbit-desc">
-          <title id="loop-orbit-title">The universal self-improvement loop</title>
-          <desc id="loop-orbit-desc">A clockwise loop moves from a known baseline through mutation, evaluation, and a promotion gate. A protected judge sits at the center. Accepted candidates become the next baseline; rejected candidates are reverted.</desc>
+      <div class="diagram">
+        <svg class="loop-map loop-map--wide" viewBox="0 0 600 430" role="img" aria-labelledby="loop-map-title loop-map-desc">
+          <title id="loop-map-title">The universal self-improvement loop</title>
+          <desc id="loop-map-desc">A clockwise loop runs from the baseline to a mutation, an evaluation, and a promotion gate. A protected judge at the center sends its verdict to the gate. Accepted candidates become the new baseline; rejected candidates are reverted.</desc>
           <defs>
-            <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="loop-orbit__arrow" d="M 0 0 L 10 5 L 0 10 z"/></marker>
-            <marker id="loop-arrow-accept" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="loop-orbit__arrow-accept" d="M 0 0 L 10 5 L 0 10 z"/></marker>
-            <marker id="loop-arrow-reject" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="loop-orbit__arrow-reject" d="M 0 0 L 10 5 L 0 10 z"/></marker>
+            <marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head" d="M0 0 L10 5 L0 10 z"/></marker>
+            <marker id="map-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="loop-map__head-strong" d="M0 0 L10 5 L0 10 z"/></marker>
+            <marker id="map-arrow-judge" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head-judge" d="M0 0 L10 5 L0 10 z"/></marker>
           </defs>
 
-          <path class="loop-orbit__arc" d="M 410 78 C 515 84 590 128 620 197" marker-end="url(#loop-arrow)"/>
-          <path class="loop-orbit__arc" d="M 630 250 C 600 342 505 398 410 410" marker-end="url(#loop-arrow)"/>
-          <path class="loop-orbit__arc" d="M 350 410 C 245 398 160 340 130 252" marker-end="url(#loop-arrow)"/>
-          <path class="loop-orbit__arc loop-orbit__arc--accept" d="M 136 197 C 168 122 254 82 350 78" marker-end="url(#loop-arrow-accept)"/>
+          <path class="loop-map__wire" d="M 378 57 H 496 V 189" marker-end="url(#map-arrow)"/>
+          <path class="loop-map__wire" d="M 496 247 V 383 H 382" marker-end="url(#map-arrow)"/>
+          <path class="loop-map__wire" d="M 222 383 H 140 V 251" marker-end="url(#map-arrow)"/>
+          <path class="loop-map__wire loop-map__wire--accept" d="M 104 193 V 57 H 218" marker-end="url(#map-arrow-strong)"/>
+          <path class="loop-map__wire loop-map__wire--reject" d="M 60 247 V 296" marker-end="url(#map-arrow)"/>
+          <path class="loop-map__verdict" d="M 244 220 H 186" marker-end="url(#map-arrow-judge)"/>
 
-          <path class="loop-orbit__reject" d="M 112 252 C 82 286 74 326 87 359" marker-end="url(#loop-arrow-reject)"/>
-          <text class="loop-orbit__micro loop-orbit__micro--reject" x="52" y="388">REJECT · REVERT</text>
-          <text class="loop-orbit__micro loop-orbit__micro--accept" x="172" y="115">ACCEPT · NEW BASELINE</text>
+          <text class="loop-map__micro loop-map__micro--start loop-map__micro--strong" x="114" y="79">ACCEPT</text>
+          <text class="loop-map__micro loop-map__micro--start" x="114" y="93">NEW BASELINE</text>
+          <text class="loop-map__micro" x="60" y="314">REJECT</text>
+          <text class="loop-map__micro" x="60" y="328">REVERT</text>
+          <text class="loop-map__micro loop-map__micro--judge" x="210" y="211">VERDICT</text>
 
-          <circle class="loop-orbit__node" cx="380" cy="76" r="21"/>
-          <circle class="loop-orbit__node" cx="630" cy="225" r="21"/>
-          <circle class="loop-orbit__node" cx="380" cy="414" r="21"/>
-          <circle class="loop-orbit__node loop-orbit__node--gate" cx="126" cy="225" r="21"/>
-          <text class="loop-orbit__node-number" x="380" y="80">01</text>
-          <text class="loop-orbit__node-number" x="630" y="229">02</text>
-          <text class="loop-orbit__node-number" x="380" y="418">03</text>
-          <text class="loop-orbit__node-number" x="126" y="229">04</text>
+          <g class="loop-map__step">
+            <rect x="222" y="30" width="156" height="54" rx="7"/>
+            <text class="loop-map__num" x="236" y="54">01</text>
+            <text class="loop-map__label" x="258" y="54">Baseline</text>
+            <text class="loop-map__detail" x="236" y="73">best version so far</text>
+          </g>
+          <g class="loop-map__step">
+            <rect x="418" y="193" width="156" height="54" rx="7"/>
+            <text class="loop-map__num" x="432" y="217">02</text>
+            <text class="loop-map__label" x="454" y="217">Mutate</text>
+            <text class="loop-map__detail" x="432" y="236">change one surface</text>
+          </g>
+          <g class="loop-map__step">
+            <rect x="222" y="356" width="156" height="54" rx="7"/>
+            <text class="loop-map__num" x="236" y="380">03</text>
+            <text class="loop-map__label" x="258" y="380">Evaluate</text>
+            <text class="loop-map__detail" x="236" y="399">hold conditions fixed</text>
+          </g>
+          <g class="loop-map__step">
+            <rect x="26" y="193" width="156" height="54" rx="7"/>
+            <text class="loop-map__num" x="40" y="217">04</text>
+            <text class="loop-map__label" x="62" y="217">Gate</text>
+            <text class="loop-map__detail" x="40" y="236">promote or revert</text>
+          </g>
 
-          <text class="loop-orbit__label" x="380" y="26">BASELINE</text>
-          <text class="loop-orbit__detail" x="380" y="48">best version so far</text>
-          <text class="loop-orbit__label" x="630" y="166">MUTATE</text>
-          <text class="loop-orbit__detail" x="630" y="188">change one surface</text>
-          <text class="loop-orbit__label" x="380" y="467">EVALUATE</text>
-          <text class="loop-orbit__detail" x="380" y="489">hold conditions fixed</text>
-          <text class="loop-orbit__label loop-orbit__label--gate" x="126" y="166">GATE</text>
-          <text class="loop-orbit__detail" x="126" y="188">promote or revert</text>
+          <circle class="loop-map__halo" cx="300" cy="220" r="66"/>
+          <circle class="loop-map__judge" cx="300" cy="220" r="56"/>
+          <text class="loop-map__judge-kicker" x="300" y="199">PROTECTED</text>
+          <text class="loop-map__judge-title" x="300" y="227">Judge</text>
+          <text class="loop-map__judge-detail" x="300" y="244">scores and decides</text>
+        </svg>
+        <svg class="loop-map loop-map--narrow" viewBox="0 0 360 400" role="img" aria-labelledby="loop-map-narrow-title loop-map-narrow-desc">
+          <title id="loop-map-narrow-title">The universal self-improvement loop</title>
+          <desc id="loop-map-narrow-desc">The loop runs down from the baseline to a mutation, an evaluation, and a promotion gate. A protected judge sends its verdict to the gate. Accepted candidates loop back to become the new baseline; rejected candidates are reverted.</desc>
+          <defs>
+            <marker id="narrow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head" d="M0 0 L10 5 L0 10 z"/></marker>
+            <marker id="narrow-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="loop-map__head-strong" d="M0 0 L10 5 L0 10 z"/></marker>
+            <marker id="narrow-arrow-judge" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head-judge" d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
 
-          <circle class="loop-orbit__judge-halo" cx="380" cy="244" r="108"/>
-          <circle class="loop-orbit__judge" cx="380" cy="244" r="78"/>
-          <text class="loop-orbit__judge-kicker" x="380" y="218">PROTECTED</text>
-          <text class="loop-orbit__judge-title" x="380" y="252">Judge</text>
-          <text class="loop-orbit__judge-detail" x="380" y="278">scores and decides</text>
-          <path class="loop-orbit__authority" d="M 302 244 H 155"/>
-          <text class="loop-orbit__authority-label" x="228" y="232">VERDICT</text>
+          <path class="loop-map__wire" d="M 138 72 V 100" marker-end="url(#narrow-arrow)"/>
+          <path class="loop-map__wire" d="M 138 158 V 186" marker-end="url(#narrow-arrow)"/>
+          <path class="loop-map__wire" d="M 138 244 V 272" marker-end="url(#narrow-arrow)"/>
+          <path class="loop-map__wire loop-map__wire--accept" d="M 90 330 V 352 H 24 V 45 H 54" marker-end="url(#narrow-arrow-strong)"/>
+          <path class="loop-map__wire loop-map__wire--reject" d="M 186 330 V 356" marker-end="url(#narrow-arrow)"/>
+          <path class="loop-map__verdict" d="M 292 269 V 303 H 222" marker-end="url(#narrow-arrow-judge)"/>
+
+          <text class="loop-map__micro loop-map__micro--start loop-map__micro--strong" x="30" y="370">ACCEPT</text>
+          <text class="loop-map__micro loop-map__micro--start" x="30" y="384">NEW BASELINE</text>
+          <text class="loop-map__micro" x="186" y="374">REJECT</text>
+          <text class="loop-map__micro" x="186" y="388">REVERT</text>
+          <text class="loop-map__micro loop-map__micro--judge" x="256" y="296">VERDICT</text>
+
+          <g class="loop-map__step">
+            <rect x="58" y="18" width="160" height="54" rx="7"/>
+            <text class="loop-map__num" x="72" y="42">01</text>
+            <text class="loop-map__label" x="94" y="42">Baseline</text>
+            <text class="loop-map__detail" x="72" y="61">best version so far</text>
+          </g>
+          <g class="loop-map__step">
+            <rect x="58" y="104" width="160" height="54" rx="7"/>
+            <text class="loop-map__num" x="72" y="128">02</text>
+            <text class="loop-map__label" x="94" y="128">Mutate</text>
+            <text class="loop-map__detail" x="72" y="147">change one surface</text>
+          </g>
+          <g class="loop-map__step">
+            <rect x="58" y="190" width="160" height="54" rx="7"/>
+            <text class="loop-map__num" x="72" y="214">03</text>
+            <text class="loop-map__label" x="94" y="214">Evaluate</text>
+            <text class="loop-map__detail" x="72" y="233">hold conditions fixed</text>
+          </g>
+          <g class="loop-map__step">
+            <rect x="58" y="276" width="160" height="54" rx="7"/>
+            <text class="loop-map__num" x="72" y="300">04</text>
+            <text class="loop-map__label" x="94" y="300">Gate</text>
+            <text class="loop-map__detail" x="72" y="319">promote or revert</text>
+          </g>
+
+          <circle class="loop-map__halo" cx="292" cy="213" r="64"/>
+          <circle class="loop-map__judge" cx="292" cy="213" r="56"/>
+          <text class="loop-map__judge-kicker" x="292" y="192">PROTECTED</text>
+          <text class="loop-map__judge-title" x="292" y="220">Judge</text>
+          <text class="loop-map__judge-detail" x="292" y="237">scores and decides</text>
         </svg>
       </div>
       <div class="caption">The outer loop is easy to automate. The center is the real system: a judge the candidate cannot edit, deciding whether a change becomes the next baseline.</div>
@@ -472,6 +331,7 @@
       <a class="next" href="chapters/ch02.html"><div><div class="label">Next chapter</div><div class="title">02 · The Agent</div></div></a>
 </div>
   </article>
+  </main>
 </div>
 
 <footer class="site">
@@ -481,60 +341,6 @@
   </div>
 </footer>
 
-<script>
-  const bar = document.getElementById('progress');
-  addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-  }, {passive:true});
-
-  const btn = document.getElementById('toc-toggle');
-  const toc = document.getElementById('toc');
-  let scrim = document.querySelector('.toc-scrim');
-  if(!scrim){ scrim = document.createElement('div'); scrim.className = 'toc-scrim'; document.body.appendChild(scrim); }
-  function setDrawer(open){
-    toc.classList.toggle('open', open);
-    scrim.classList.toggle('show', open);
-    document.body.classList.toggle('drawer-open', open);
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Close' : 'Contents';
-  }
-  btn.addEventListener('click', () => setDrawer(!toc.classList.contains('open')));
-  scrim.addEventListener('click', () => setDrawer(false));
-  toc.addEventListener('click', (e) => { if(e.target.closest('a')) setDrawer(false); });
-
-  const shell = document.querySelector('.shell');
-  const sidebarBtn = document.getElementById('sidebar-toggle');
-  try{ if(localStorage.getItem('rsi_sidebar') === 'hidden') shell.classList.add('toc-hidden'); }catch(e){}
-  if(sidebarBtn){
-    sidebarBtn.setAttribute('aria-expanded', !shell.classList.contains('toc-hidden'));
-    sidebarBtn.addEventListener('click', () => {
-      const hidden = shell.classList.toggle('toc-hidden');
-      sidebarBtn.setAttribute('aria-expanded', !hidden);
-      try{ localStorage.setItem('rsi_sidebar', hidden ? 'hidden' : 'open'); }catch(e){}
-    });
-  }
-
-  /* ---- copy buttons on code-style blocks ---- */
-  (function(){
-    const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-    document.querySelectorAll('.loop').forEach(block => {
-      const pre = block.querySelector('pre');
-      if(!pre) return;
-      const raw = pre.textContent.replace(/^\n/, '');
-      const b = document.createElement('button');
-      b.className = 'copybtn'; b.type = 'button';
-      b.innerHTML = COPY_SVG + '<span>Copy</span>';
-      b.addEventListener('click', async () => {
-        try{ await navigator.clipboard.writeText(raw); }
-        catch(e){ const ta=document.createElement('textarea'); ta.value=raw; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} document.body.removeChild(ta); }
-        b.classList.add('copied'); b.querySelector('span').textContent='Copied';
-        setTimeout(()=>{ b.classList.remove('copied'); b.querySelector('span').textContent='Copy'; }, 1600);
-      });
-      block.appendChild(b);
-    });
-  })();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

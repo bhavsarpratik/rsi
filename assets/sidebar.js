@@ -21,25 +21,54 @@
     },
     {
       title: 'Research',
-      items: [
-        { number: '01', label: 'autoresearch', path: 'papers/autoresearch.html' },
-        { number: '02', label: 'ReasoningBank', path: 'papers/reasoningbank.html' },
-        { number: '03', label: 'Agent0', path: 'papers/agent0.html' },
-        { number: '04', label: 'ALMA: Meta-learned Memory', path: 'papers/alma.html' },
-        { number: '05', label: 'PostTrainBench', path: 'papers/posttrainbench.html' },
-        { number: '06', label: 'Bilevel Autoresearch', path: 'papers/bilevel-autoresearch.html' },
-        { number: '07', label: 'Agentic Harness Engineering', path: 'papers/agentic-harness-engineering.html' },
-        { number: '08', label: 'LIFE-HARNESS', path: 'papers/life-harness.html' },
-        { number: '09', label: 'SkillOpt', path: 'papers/skillopt.html' },
-        { number: '10', label: 'SIA: Harness & Weight Updates', path: 'papers/sia.html' },
-        { number: '11', label: 'FluxMem: Evolving Memory', path: 'papers/fluxmem.html' },
-        { number: '12', label: 'Scaling Laws for Harnesses', path: 'papers/scaling-laws-harnesses.html' },
-        { number: '13', label: 'Meta-Agent Challenge', path: 'papers/meta-agent-challenge.html' },
-        { number: '14', label: 'Continual Learning Bench', path: 'papers/cl-bench.html' },
-        { number: '15', label: 'Self-Harness', path: 'papers/self-harness.html' },
-        { number: '16', label: 'HarnessX: Harness Foundry', path: 'papers/harnessx.html' },
-        { number: '17', label: 'AIDE²: Net-positive RSI', path: 'papers/aide2.html' },
-        { number: '18', label: 'Harness Handbook', path: 'papers/harness-handbook.html' },
+      // Grouped by what the loop improves; oldest-first (arXiv YYMM) within each group.
+      groups: [
+        {
+          title: 'Harness',
+          items: [
+            { number: '01', label: 'Meta-Harness', path: 'papers/meta-harness.html' },
+            { number: '02', label: 'Agentic Harness Engineering', path: 'papers/agentic-harness-engineering.html' },
+            { number: '03', label: 'LIFE-HARNESS', path: 'papers/life-harness.html' },
+            { number: '04', label: 'SkillOpt', path: 'papers/skillopt.html' },
+            { number: '05', label: 'Scaling Laws for Harnesses', path: 'papers/scaling-laws-harnesses.html' },
+            { number: '06', label: 'Self-Harness', path: 'papers/self-harness.html' },
+            { number: '07', label: 'HarnessX: Harness Foundry', path: 'papers/harnessx.html' },
+            { number: '08', label: 'Harness Handbook', path: 'papers/harness-handbook.html' },
+            { number: '09', label: 'Recursive Harness Self-Improvement', path: 'papers/recursive-harness-self-improvement.html' },
+          ],
+        },
+        {
+          title: 'Memory',
+          items: [
+            { number: '10', label: 'ReasoningBank', path: 'papers/reasoningbank.html' },
+            { number: '11', label: 'ALMA: Meta-learned Memory', path: 'papers/alma.html' },
+            { number: '12', label: 'FluxMem: Evolving Memory', path: 'papers/fluxmem.html' },
+            { number: '13', label: 'Self-Improvement Memory', path: 'papers/crsi-memory.html' },
+          ],
+        },
+        {
+          title: 'Model weights',
+          items: [
+            { number: '14', label: 'Agent0', path: 'papers/agent0.html' },
+            { number: '15', label: 'SIA: Harness & Weight Updates', path: 'papers/sia.html' },
+          ],
+        },
+        {
+          title: 'Research loops',
+          items: [
+            { number: '16', label: 'autoresearch', path: 'papers/autoresearch.html' },
+            { number: '17', label: 'Bilevel Autoresearch', path: 'papers/bilevel-autoresearch.html' },
+            { number: '18', label: 'AIDE²: Net-positive RSI', path: 'papers/aide2.html' },
+          ],
+        },
+        {
+          title: 'Evaluation',
+          items: [
+            { number: '19', label: 'PostTrainBench', path: 'papers/posttrainbench.html' },
+            { number: '20', label: 'Meta-Agent Challenge', path: 'papers/meta-agent-challenge.html' },
+            { number: '21', label: 'Continual Learning Bench', path: 'papers/cl-bench.html' },
+          ],
+        },
       ],
     },
   ];
@@ -95,12 +124,23 @@
     if (index > 0) heading.className = 'section-gap';
     heading.textContent = section.title;
 
-    const list = document.createElement('ol');
-    section.items.forEach(function (item) {
-      list.append(navigationItem(item, currentPath));
-    });
+    fragment.append(heading);
 
-    fragment.append(heading, list);
+    const groups = section.groups || [{ items: section.items }];
+    groups.forEach(function (group) {
+      if (group.title) {
+        const label = document.createElement('p');
+        label.className = 'nav-group';
+        label.textContent = group.title;
+        fragment.append(label);
+      }
+
+      const list = document.createElement('ol');
+      group.items.forEach(function (item) {
+        list.append(navigationItem(item, currentPath));
+      });
+      fragment.append(list);
+    });
   });
 
   mount.replaceChildren(fragment);
@@ -164,7 +204,9 @@
       const item = document.createElement('li');
       const link = document.createElement('a');
       const id = headingId(heading, index);
-      link.href = `#${id}`;
+      const sectionUrl = new URL(window.location.href);
+      sectionUrl.hash = id;
+      link.href = sectionUrl.href;
       link.textContent = heading.textContent.trim();
       link.title = heading.textContent.trim();
       item.append(link);
@@ -219,7 +261,7 @@
     if (!shell || !toc || !desktopButton) return;
 
     function update() {
-      const expanded = window.matchMedia('(max-width: 980px)').matches
+      const expanded = window.matchMedia('(max-width: 1024px)').matches
         ? toc.classList.contains('open')
         : !shell.classList.contains('toc-hidden');
       const action = expanded ? 'Hide contents' : 'Show contents';
@@ -255,7 +297,7 @@
     }
   }
 
-  const desktop = window.matchMedia('(min-width: 981px)');
+  const desktop = window.matchMedia('(min-width: 1025px)');
   const handleViewportChange = function (event) {
     if (event.matches) closeMobileDrawer();
   };
@@ -264,6 +306,8 @@
   else desktop.addListener(handleViewportChange);
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeMobileDrawer();
+    if (event.key !== 'Escape' || !document.querySelector('#toc.open')) return;
+    closeMobileDrawer();
+    document.getElementById('toc-toggle')?.focus();
   });
 })();

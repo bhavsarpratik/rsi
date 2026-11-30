@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Meta-Harness: End-to-End Optimization of Model Harnesses · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Meta-Harness (Stanford, KRAFTON, MIT), an outer loop where a coding agent searches over harness code using the full history of prior code, scores, and traces on a filesystem.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Meta-Harness: End-to-End Optimization of Model Harnesses</h1>
+    <p class="standfirst">Give a coding agent the raw code, scores, and traces of every past harness, and it out-engineers hand-built harnesses.</p>
+    <div class="byline">
+      <span>Lee, Nair, Zhang, Lee, Khattab, Finn · Stanford, KRAFTON, MIT</span>
+      <span>arXiv:2603.28052v1</span>
+      <span>Mar 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, Chelsea Finn</dd>
+        <dt>Affiliations</dt><dd>Stanford (Y. Lee, Nair, Zhang, Finn), KRAFTON (K. Lee), MIT (Khattab)</dd>
+        <dt>Base model</dt><dd>Proposer: Claude Code with Opus 4.6. Frozen task models: <code class="inline">GPT-OSS-120B</code> (text classification), <code class="inline">GPT-OSS-20B</code> plus four held-out models (math retrieval), Claude Opus 4.6 and Claude Haiku 4.5 (TerminalBench-2)</dd>
+        <dt>Tags</dt><dd>Harness · harness search · coding-agent proposer · filesystem memory · Pareto frontier · TerminalBench-2</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Meta-Harness is an outer loop that searches over harness code, the program that decides what a frozen language model stores, retrieves, and sees at each step. Its proposer is a coding agent (Claude Code on Opus 4.6) that reads a growing filesystem holding the source code, scores, and full execution traces of every harness tried so far, then writes new candidates. Nothing is summarized for it. The loop keeps a Pareto frontier over evaluated harnesses but imposes no parent-selection rule, so the agent decides what to look at and what to change.</p>
+
+    <p>That one design choice, raw history on disk instead of compressed feedback in a prompt, carries the results. It beats Agentic Context Engineering (ACE) on text classification with about 4x fewer context tokens, transfers a math retrieval harness to models never seen in search, and tops every hand-engineered Haiku 4.5 agent on TerminalBench-2.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>The paper opens with a striking claim from prior work: changing only the harness around a fixed model can produce a 6x performance gap on the same benchmark. Yet harness engineering is still manual. Practitioners read failures, tweak heuristics, and iterate over a handful of designs. The obvious tool for automating it is the text-optimization literature (OPRO, TextGrad, AlphaEvolve, GEPA, Feedback Descent, TTT-Discover).</p>
+
+    <p>The authors argue those methods compress feedback too hard for this job. Some condition only on the current candidate, some mainly on scalar scores, and some on short templates or LLM-written summaries. But harnesses act over long horizons: what to store in memory can change behavior many steps later, and compressing the trace throws away the evidence that links a late failure to an early design choice.</p>
+
+    <p>Their Table 1 puts a number on the mismatch. Measured as the full context generated by one evaluation of an artifact, the prior methods sit between 0.002 and 0.026 million tokens per iteration (OPRO 0.002, GEPA 0.008, Feedback Descent 0.012, TextGrad 0.015, AlphaEvolve 0.022, TTT-Discover 0.026). A single Meta-Harness evaluation can produce about 10 million tokens of diagnostic information, roughly three orders of magnitude more. No prompt holds that, so the question becomes how a proposer should access it.</p>
+
+    <div class="callout">
+      <p>Harness search works when the proposer can selectively inspect the raw code, scores, and execution traces of every prior candidate, rather than optimizing from lossy summaries or a hand-designed search structure.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>A harness is defined as a stateful program that wraps a fixed model and decides what context the model sees at each step. For a harness and a task instance, the system runs a rollout: the harness builds prompts, the model responds, the harness updates its state, and a task-specific reward scores the trajectory. The objective is the harness that maximizes expected reward; with several objectives, such as accuracy and context cost, candidates are compared by Pareto dominance.</p>
+
+    <p>The search loop has three steps. First, the proposer agent reads the filesystem, which contains one directory per evaluated harness with its source code, scores, and execution traces (prompts, tool calls, model outputs, state updates). Because that store is far larger than the context window, the agent queries it with ordinary terminal tools such as <code class="inline">grep</code> and <code class="inline">cat</code>. Second, it reasons about failure modes and writes new harnesses. Each candidate must pass a cheap interface validation before it is evaluated on the search set. Third, all logs from that evaluation go into a new directory and the loop repeats. After a fixed number of iterations, the Pareto frontier is evaluated once on the held-out test set. The proposer never sees test results.</p>
+
+    <div class="fig" role="figure" aria-label="Meta-Harness system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    SEED["Seed harnesses<br/>zero-shot, few-shot, ACE, MCE, Terminus"] --> FS["Filesystem<br/>one directory per harness"]
+    FS --> PROP["Proposer agent<br/>Claude Code on Opus 4.6"]
+    SKILL["Domain skill<br/>layout, rules, objectives"] --> PROP
+    PROP -->|"grep, cat, diff"| FS
+    PROP --> CAND["New harness<br/>single-file Python"]
+    CAND --> VAL{"Passes interface<br/>validation?"}
+    VAL -->|"no"| PROP
+    VAL -->|"yes"| EVAL["Evaluate on search set<br/>frozen task model"]
+    EVAL --> LOGS["Code, scores,<br/>execution traces"]
+    LOGS --> FS
+    FS --> PARETO["Pareto frontier<br/>accuracy vs context cost"]
+    PARETO --> TEST["Final held-out<br/>test evaluation"]
+      </div>
+      <div class="caption">The outer loop is deliberately thin. All diagnosis, parent choice, and edit scope are left to the proposer, which reads raw history from disk rather than receiving a prompt assembled by the loop.</div>
+    </div>
+
+    <p>Meta-Harness is itself a harness, since it decides what the proposer sees, and it is minimal on purpose: no fixed scaffold, no archive-selection heuristic, no persistent memory module. The bet is that the loop then improves automatically as coding agents get better. A footnote says the workflow only became practical after coding-agent improvements around early 2026.</p>
+
+    <h3>Implementation details</h3>
+
+    <p>Each harness is a single-file Python program covering prompting, retrieval, memory, and orchestration logic. The proposer is guided by a minimal domain skill that says where to write new harnesses, how to inspect old ones and their traces, and which files it may and may not touch. A typical run evaluates roughly 60 harnesses over 20 iterations. Discovered harnesses run from roughly 100 to 1,000 lines of code.</p>
+
+    <p>The agent does use the history. In the TerminalBench-2 run (10 iterations), it read a median of 82 files per iteration (range 69 to 99): 41% prior harness source, 40% execution traces, 6% score summaries, 13% other. That is non-Markovian access, well beyond the latest parent.</p>
+
+    <h2>The search in action</h2>
+
+    <p>Appendix A quotes the proposer's reasoning from the TerminalBench-2 search log. It reads like an engineer debugging a confounded experiment.</p>
+
+    <div class="fig" role="figure" aria-label="TerminalBench-2 search trajectory">
+      <div class="panel-eyebrow">How the proposer reasoned through ten iterations</div>
+      <div class="mermaid">
+flowchart TD
+    B["Baseline Terminus-KIRA<br/>64.4% in search run"] --> I12["Iter 1-2: bug fixes bundled<br/>with a new cleanup prompt"]
+    I12 --> R1["Both regress<br/>58.9% and 57.8%"]
+    R1 --> I3["Iter 3: diagnose shared prompt<br/>edit as the confound"]
+    I3 --> T3["Revert prompt, keep fixes<br/>63.3%, small loss"]
+    T3 --> I46["Iter 4-6: edit completion flow,<br/>prompt, and polling"]
+    I46 --> R2["All regress<br/>control flow is fragile"]
+    R2 --> I7["Iter 7: purely additive change<br/>environment snapshot"]
+    I7 --> W["Best candidate of the run"]
+    W --> I8["Iter 8: compose snapshot<br/>with marker stripping"]
+    I8 --> I10["Iter 10: reuse a lesson<br/>from an earlier run"]
+      </div>
+      <div class="caption">The winning harness came from the proposer noticing that six regressions shared one cause, edits to prompts and completion flow, and switching to a change that only adds information.</div>
+    </div>
+
+    <p>Iterations 1 and 2 each paired a plausible structural fix (stripping leaked terminal markers, removing a double-confirmation step) with the same cleanup-oriented prompt rewrite, and both regressed. In iteration 3 the proposer wrote that the fixes were "confounded with harmful prompt changes," reverted the prompt, and lost only 1.1 points, which supported the diagnosis. After three more regressions it noted that every failure had touched the completion flow, prompt, or observation processing, and proposed a purely additive change: snapshot the environment with one shell command before the first model call. That became the best candidate. An optimizer that sees one score per candidate cannot spot that two failures share a hidden variable.</p>
+
+    <h2>Results</h2>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">+7.7 pts</div><div class="label">Over ACE on online text classification (48.6 vs 40.9), with 11.4K vs 50.8K context tokens</div></div>
+      <div class="receipt"><div class="num">+4.7 pts</div><div class="label">Average gain on 200 IMO-level problems across five models, one harness, four models unseen in search</div></div>
+      <div class="receipt"><div class="num">37.6%</div><div class="label">TerminalBench-2 pass rate with Haiku 4.5, first among Haiku 4.5 agents; 76.4% with Opus 4.6</div></div>
+    </div>
+
+    <h3>Online text classification</h3>
+
+    <p>GPT-OSS-120B sees labeled examples one at a time, updates memory, and is scored on a held-out test set, across LawBench (215 classes), Symptom2Disease (22), and USPTO-50k (180). Search seeds from zero-shot, few-shot, ACE, and MCE and runs 20 iterations of two candidates.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Online text classification results">
+      <div class="panel-eyebrow">Test accuracy (%) and added context (K tokens)</div>
+      <table>
+        <thead><tr><th>Harness</th><th>USPTO</th><th>S2D</th><th>Law</th><th>Avg acc</th><th>Ctx</th></tr></thead>
+        <tbody>
+          <tr><td>Zero-shot</td><td class="mono">12.0</td><td class="mono">63.2</td><td class="mono">7.0</td><td class="mono">27.4</td><td class="mono">0</td></tr>
+          <tr><td>Few-shot (8)</td><td class="mono">14.0</td><td class="mono">67.9</td><td class="mono">21.0</td><td class="mono">34.3</td><td class="mono">2.0</td></tr>
+          <tr><td>Few-shot (32)</td><td class="mono">13.0</td><td class="mono">72.2</td><td class="mono">21.0</td><td class="mono">35.4</td><td class="mono">7.9</td></tr>
+          <tr><td>Few-shot (all)</td><td class="mono">15.0</td><td class="mono">78.3</td><td class="mono">29.0</td><td class="mono">40.8</td><td class="mono">12.3</td></tr>
+          <tr><td>MCE</td><td class="mono">14.0</td><td class="mono">83.0</td><td class="mono">23.0</td><td class="mono">40.0</td><td class="mono">28.5</td></tr>
+          <tr><td>ACE</td><td class="mono best">16.0</td><td class="mono">77.8</td><td class="mono">29.0</td><td class="mono">40.9</td><td class="mono">50.8</td></tr>
+          <tr><td>Meta-Harness</td><td class="mono">14.0</td><td class="mono best">86.8</td><td class="mono best">45.0</td><td class="mono best">48.6</td><td class="mono">11.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Against other optimizers given the same proposer (Opus 4.6 with max reasoning) and the same evaluation budget, the gap is wider. On the search set, Meta-Harness reaches the final accuracy of OpenEvolve and TTT-Discover within its first 4 evaluations, which the paper frames as 10x fewer full evaluations, and ends more than 10 points above them.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison against text optimizers">
+      <div class="panel-eyebrow">Search-set accuracy of proposed harnesses (%)</div>
+      <table>
+        <thead><tr><th>Optimizer</th><th>Median</th><th>Best</th></tr></thead>
+        <tbody>
+          <tr><td>GEPA</td><td class="mono">32.6</td><td class="mono">40.2</td></tr>
+          <tr><td>Best-of-N</td><td class="mono">34.0</td><td class="mono">44.2</td></tr>
+          <tr><td>OpenEvolve</td><td class="mono">39.1</td><td class="mono">43.3</td></tr>
+          <tr><td>TTT-Discover</td><td class="mono">34.1</td><td class="mono">45.6</td></tr>
+          <tr><td>Meta-Harness</td><td class="mono best">50.0</td><td class="mono best">56.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The harness also transfers. On nine classification datasets never seen during search, it averages 73.1% against 70.2% for ACE, is best on 6 of 9, and uses 7.3K context tokens against ACE's 11.7K. A side finding: adding few-shot examples beyond 32 hurt performance on 7 of the 9 tasks.</p>
+
+    <h3>Retrieval-augmented olympiad math</h3>
+
+    <p>Retrieval has a poor record on reasoning-heavy math, which the authors read as a retrieval-policy problem. Over a decontaminated corpus of about 535,000 solved problems, they search 40 iterations on a 250-problem olympiad set with GPT-OSS-20B (109 candidates), then test one harness on 200 IMO-level problems with GPT-OSS-20B and four models absent from search.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Retrieval-augmented math results">
+      <div class="panel-eyebrow">Pass@1 on 200 IMO-level problems (%), mean of 3 samples</div>
+      <table>
+        <thead><tr><th>Method</th><th>GPT-5.4 nano</th><th>GPT-5.4 mini</th><th>Gemini 3.1 Flash-Lite</th><th>Gemini 3 Flash</th><th>GPT-OSS-20B</th><th>Avg</th></tr></thead>
+        <tbody>
+          <tr><td>No retriever</td><td class="mono">23.0</td><td class="mono">28.8</td><td class="mono">28.6</td><td class="mono">42.6</td><td class="mono">47.6</td><td class="mono">34.1</td></tr>
+          <tr><td>Dense retrieval (k=5)</td><td class="mono">31.1</td><td class="mono">28.3</td><td class="mono best">37.1</td><td class="mono best">47.2</td><td class="mono">46.7</td><td class="mono">38.1</td></tr>
+          <tr><td>Random few-shot</td><td class="mono">23.1</td><td class="mono">24.5</td><td class="mono">31.0</td><td class="mono">40.4</td><td class="mono">41.8</td><td class="mono">32.2</td></tr>
+          <tr><td>BM25 retrieval</td><td class="mono">30.2</td><td class="mono">29.2</td><td class="mono">32.8</td><td class="mono">46.6</td><td class="mono">48.9</td><td class="mono">37.5</td></tr>
+          <tr><td>Meta-Harness</td><td class="mono best">31.7</td><td class="mono best">30.4</td><td class="mono">34.9</td><td class="mono">46.3</td><td class="mono best">50.6</td><td class="mono best">38.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The discovered harness beats no retrieval on all five models (+4.7 on average) and BM25 by 1.3 points, while avoiding the regressions dense retrieval and random few-shot show on some models. Dense retrieval with k=5 wins on both Gemini models, so this is a best-average result, not a clean sweep. The harness is a four-route BM25 program (combinatorics, geometry, number theory, default) with per-route reranking, built by merging two search lineages.</p>
+
+    <h3>TerminalBench-2</h3>
+
+    <p>TerminalBench-2 has 89 long-horizon terminal tasks. Search starts from Terminus 2 and Terminus-KIRA. Search and final evaluation use the same 89 tasks, justified as a discovery setting on a small, expensive benchmark and backed by manual review and regex audits for task-specific strings.</p>
+
+    <div class="tablewrap" role="figure" aria-label="TerminalBench-2 results">
+      <div class="panel-eyebrow">TerminalBench-2 pass rate (%), selected leaderboard entries</div>
+      <table>
+        <thead><tr><th>Base model</th><th>Harness</th><th>Automated</th><th>Pass</th></tr></thead>
+        <tbody>
+          <tr><td>Opus 4.6</td><td>Claude Code</td><td>No</td><td class="mono">58.0</td></tr>
+          <tr><td>Opus 4.6</td><td>Terminus 2</td><td>No</td><td class="mono">62.9</td></tr>
+          <tr><td>Opus 4.6</td><td>Terminus-KIRA</td><td>No</td><td class="mono">74.7</td></tr>
+          <tr><td>Opus 4.6</td><td>Capy</td><td>No</td><td class="mono">75.3</td></tr>
+          <tr><td>Opus 4.6</td><td>Meta-Harness</td><td>Yes</td><td class="mono">76.4</td></tr>
+          <tr><td>Opus 4.6</td><td>ForgeCode</td><td>No</td><td class="mono best">81.8</td></tr>
+          <tr><td>Haiku 4.5</td><td>Claude Code</td><td>No</td><td class="mono">27.5</td></tr>
+          <tr><td>Haiku 4.5</td><td>Terminus-KIRA</td><td>No</td><td class="mono">33.7</td></tr>
+          <tr><td>Haiku 4.5</td><td>Goose</td><td>No</td><td class="mono">35.5</td></tr>
+          <tr><td>Haiku 4.5</td><td>Meta-Harness</td><td>Yes</td><td class="mono best">37.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>On Opus 4.6 the result ranks second; the authors say they could not reproduce ForgeCode's 81.8% from its public code. On Haiku 4.5 the gain is larger, 2.1 points over Goose. The winning change is the environment bootstrap from iteration 7: about 80 lines on top of Terminus-KIRA that collect the working directory, an <code class="inline">/app</code> listing, installed languages, package managers, and memory, guarded by a 15-second timeout. It gains on 7 of 89 tasks, mostly ones that need domain tooling (bioinformatics, rendering, chess engines), where agents otherwise burn 2 to 4 turns probing the sandbox.</p>
+
+    <h2>What each lever changes</h2>
+
+    <p>The ablation in Table 3 isolates the proposer's information diet. With scores and code only, the median candidate reaches 34.6% and the best 41.3%. Adding LLM-written summaries does not help (34.9% median, 38.7% best). Giving raw execution traces jumps to 50.0% median and 56.7% best, and 39 runs beat zero-shot versus 26 and 23. The median full-interface candidate beats the best candidate from either ablation. Summaries do not recover the signal, and the best score drops slightly when they are added, which suggests they compress away useful detail.</p>
+
+    <p>Code-space search adds a regularizing bias, since coding models write coherent algorithms and overfitting such as hard-coded class mappings is visible on inspection. Free-form objectives let the proposer trace a frontier from a two-call draft-and-verify harness (40.1% average) to the label-primed one (48.6%). And iterating on the skill text moved search quality more than iteration count or population size.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <p>The paper discusses ADAS and GEPA directly. The Darwin Gödel Machine is not cited, and Agentic Harness Engineering and Self-Harness appeared later, so those rows are this note's placement, not the paper's.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior work">
+      <div class="panel-eyebrow">Feedback access and search structure</div>
+      <table>
+        <thead><tr><th>Method</th><th>What it optimizes</th><th>Proposer sees</th><th>Search structure</th><th>Discussed in paper</th></tr></thead>
+        <tbody>
+          <tr><td>GEPA</td><td>Prompts</td><td>One candidate's reflective trace feedback, 2K to 8K tokens per step</td><td>Fixed critique format</td><td>Yes</td></tr>
+          <tr><td>AlphaEvolve / OpenEvolve</td><td>Single stateless functions</td><td>Program database with scalar scores</td><td>Fixed mutations, tournament parents</td><td>Yes</td></tr>
+          <tr><td>ADAS</td><td>Agent designs</td><td>Archive of prior discoveries</td><td>Meta-agent over archive</td><td>Yes</td></tr>
+          <tr><td>Darwin Gödel Machine</td><td>Its own agent code</td><td>n/a</td><td>Open-ended archive of agents</td><td>No</td></tr>
+          <tr><td>Agentic Harness Engineering</td><td>Full coding-agent harness</td><td>Distilled evidence corpus with falsifiable edit predictions</td><td>Three role agents</td><td>No (later)</td></tr>
+          <tr><td>Self-Harness</td><td>Its own harness</td><td>Own failures, regression-tested edits</td><td>No stronger external model</td><td>No (later)</td></tr>
+          <tr><td class="best">Meta-Harness</td><td>Full harness code</td><td>All prior code, scores, raw traces via filesystem</td><td>Pareto frontier, no parent rule</td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The sharpest contrast is AHE: both evolve coding-agent harnesses on TerminalBench-2, but AHE leans on structure while Meta-Harness bets on raw access. They are not compared head to head.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Every result depends on one strong proposer, Claude Code on Opus 4.6, and the authors list a study across proposer agents as future work. TerminalBench-2 search and evaluation share all 89 tasks, so it is a discovery result, not a held-out one, and the 1.7-point Opus 4.6 gain over Terminus-KIRA comes with no variance. There is also a mismatch in baselines: the search log measures Terminus-KIRA at 64.4%, while the leaderboard figure is 74.7%, and the paper does not explain the gap.</p>
+
+    <p>Smaller issues: the implementation tips cite an 88-problem math search set while Section 4.2 says 250, Table 2 reports context in tokens while Table 9 uses characters, and cost per run is given only as a few hours of wall-clock time.</p>
+
+    <h2>Future work</h2>
+
+    <p>The authors name two directions: co-evolving the harness and the model weights, so each shapes the other, and a broader study across proposer agents. They frame the work as an instance of the bitter lesson: once a search space is accessible, general-purpose agents beat hand-engineered solutions.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>The self-improver's memory format decides what it can learn.</strong> Moving from scores to summaries added nothing; moving to raw traces added about 15 points. For any recursive loop, the store of past attempts should be raw, navigable, and queried on demand, not pre-digested.</li>
+      <li><strong>A coding agent can do credit assignment over its own history.</strong> The confound diagnosis in iteration 3 is exactly the step a self-improving system needs: notice that failures share a cause and isolate it. That only works when the evidence survives to the next iteration.</li>
+      <li><strong>Minimal outer loops inherit model progress.</strong> By keeping search heuristics out of the loop, gains in the proposer flow straight into gains in the harness. This is a practical form of recursion: better coding agents build better harnesses for agents.</li>
+      <li><strong>Additive edits are safer than control-flow edits.</strong> Six regressions came from touching prompts and completion logic; the winner only added information. A self-modifying system should prefer changes that cannot break what already passes.</li>
+      <li><strong>The skill file is the real control surface.</strong> Text that constrains outputs and safety, but leaves diagnosis free, mattered more than iteration count. In RSI terms, the human's job shifts from editing the system to editing the brief for the editor.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Clean ablation shows raw traces, not summaries, drive the gains.</li>
+          <li>Three very different domains, with held-out models and held-out datasets in two of them.</li>
+          <li>Matched-budget comparison with GEPA, OpenEvolve, TTT-Discover, and Best-of-N using the same proposer.</li>
+          <li>Quoted search logs make the proposer's reasoning inspectable, and the TerminalBench-2 harness is released.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Only one proposer tested; unclear how much of the result is Opus 4.6.</li>
+          <li>TerminalBench-2 search and test share all 89 tasks; no variance reported.</li>
+          <li>Unexplained gap between the 64.4% and 74.7% Terminus-KIRA baselines.</li>
+          <li>No dollar or token cost per run, and no head-to-head with structured harness evolvers like AHE.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Harness</td><td>Stateful program around a frozen model that decides what to store, retrieve, and show it</td></tr>
+          <tr><td class="mono">Search set</td><td>Task instances used to score candidates during search; test sets stay hidden</td></tr>
+          <tr><td class="mono">Pareto frontier</td><td>Candidates no other candidate beats on every objective at once, here accuracy and context cost</td></tr>
+          <tr><td class="mono">Environment bootstrap</td><td>The discovered TerminalBench-2 step that snapshots the sandbox before the first model call</td></tr>
+          <tr><td class="mono">ACE / MCE</td><td>Agentic Context Engineering and Meta Context Engineering, hand-designed context-management baselines</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Lee, Nair, Zhang, Lee, Khattab, Finn, Meta-Harness: End-to-End Optimization of Model Harnesses, Stanford / KRAFTON / MIT (2026) · arXiv:2603.28052 · <a href="https://arxiv.org/abs/2603.28052">arxiv.org/abs/2603.28052</a></li>
+        <li>Local copy · <code class="inline">papers/Meta-Harness- End-to-End Optimization of Model Harnesses.pdf</code></li>
+        <li>Surfaced via Lilian Weng, Harness Engineering for Self-Improvement, Lil'Log (2026-07-04) · <a href="https://lilianweng.github.io/posts/2026-07-04-harness/">lilianweng.github.io/posts/2026-07-04-harness/</a></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div><span aria-hidden="true">&larr;</span></a>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

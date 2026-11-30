@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Recursive Harness Self-Improvement · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Recursive Harness Self-Improvement (Sakana AI, UC Berkeley), which rewrites a multi-agent coding harness from pairwise comparisons against its own previous version.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Recursive Harness Self-Improvement</h1>
+    <p class="standfirst">Instead of spending more reasoning tokens, rewrite the prompt that tells a multi-agent coding agent how to coordinate, and judge each rewrite only against the one before it. Two iterations beat max reasoning effort at lower cost.</p>
+    <div class="byline">
+      <span>Lee, Xu, Seely et al. · Sakana AI, UC Berkeley</span>
+      <span>arXiv:2607.15524</span>
+      <span>Jul 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Hyunin Lee, Jinglue Xu, Jeffrey Seely, Donghyun Lee, Matei Zaharia, Yujin Tang</dd>
+        <dt>Affiliations</dt><dd>Sakana AI, UC Berkeley (Hyunin Lee: work done during an internship at Sakana AI)</dd>
+        <dt>Base models</dt><dd>Claude Sonnet 4.6, Claude Opus 4.7, Claude Opus 4.8 as the coding agent at <code class="inline">high</code> reasoning effort; gpt-5.5 (max) and opus-4.7 or opus-4.8 (xhigh) as pairwise judges</dd>
+        <dt>Benchmark</dt><dd>30 synthetic open-ended ML research tasks (10 each in quantitative finance, robotics, pharmacy), each producing a full code repository</dd>
+        <dt>Tags</dt><dd>Harness · recursive self-improvement · pairwise self-comparison · multi-agent contracts · test-time scaling</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Recursive Harness Self-Improvement (RHI) treats the harness as a block of text: a prompt that lists the agents a coding agent should spawn, what each one returns to the orchestrator, and the order of hand-offs between them. Each iteration runs the agent once with the current harness, asks an LLM judge whether the new repository beats the previous iteration's repository, appends that verdict to a running history, and has an optimizer LLM rewrite the harness from the history.</p>
+
+    <p>Across three Claude models, a high-effort agent with a twice-revised harness beats the same model at its highest test-time scaling setting. On Opus 4.8 that includes <code class="inline">ultracode</code>, the provider's built-in dynamic multi-agent mode, at 60% lower cost. Output tokens stay roughly flat while cache reads and writes fall, which the authors read as evidence that RHI wins by routing less context between agents, not by thinking longer.</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Under model and harness co-evolution, a better harness produces better execution traces, and those traces can become training data for the next model. The authors call this harness-in-the-loop learning and focus on the first half of that loop: for a fixed model, how do you make the harness produce better traces?</p>
+
+    <p>Provider harnesses (Claude Code, Codex and similar) have to serve every user, so updating them is slow and expensive. User-built harnesses (skills, subagents, workflow files) can be specialized per task, but only if optimizing them is cheap. Existing optimizers (Meta-Harness, ADAS, AFlow, GEPA) mostly search over populations of candidates, and each extra candidate costs a full black-box agent run plus pairwise judging, and the paper cites Wang et al. (2026) showing that once search cost is counted, automatic harness evolution does not reliably beat plain parallel sampling or sequential refinement at a fixed budget.</p>
+
+    <div class="callout">
+      <p>Compare each harness only against its own predecessor, keep the verdicts as a history, and let an LLM rewrite the harness's coordination contracts from that history. A few such steps lift a fixed model past its own maximum-reasoning setting.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>The ideal objective is a harness's expected pairwise win rate against a distribution of competing harnesses, which costs on the order of M squared comparisons per step. RHI swaps the competitor distribution for a point mass on the previous harness, so each iteration costs exactly one agent execution and one judge call, with the previous output cached. The authors argue this is still a sound ascent signal: if win probability depends only on a latent utility gap, any revision that beats its predecessor more than half the time also raises the ideal objective. A single comparison is noisy, so the optimizer is conditioned on the whole comparison history, which the paper calls a "momentum-semantic signal".</p>
+
+    <p>The harness itself is a prompt with three parts. Agent candidates give each agent a role, an instruction, and a contract (the structured "output to orchestrator" schema). The orchestrator-subagent workflow lists the hops, meaning the order of delegation, recall, and re-delegation. Auxiliary rules (acceptance gates, fallbacks, recall triggers) accumulate over iterations.</p>
+
+    <div class="fig" role="figure" aria-label="RHI system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    TASK["Task prompt x"] --> AGENT["Coding agent<br/>fixed model, high effort"]
+    H["Harness H_i<br/>roles, instructions,<br/>contracts, hops"] --> AGENT
+    AGENT --> OUT["Repository y_i"]
+    OUT --> JUDGE["Evaluator L_eval<br/>sees rubric x_eval"]
+    PREV["Cached repository y_i-1"] --> JUDGE
+    JUDGE --> PF["Preference: win, tie, or loss"]
+    PF --> HIST["Self-comparison history D_x"]
+    HIST --> OPT["Harness optimizer L_harness<br/>never sees x_eval"]
+    H --> OPT
+    OPT --> NEXT["Harness H_i+1"]
+    NEXT -.-> H
+      </div>
+      <div class="caption">The rubric only reaches the optimizer through the judge's verdicts and rationales. The optimizer prompt tells it to edit only the multi-agent design block, with priority on contracts and hops.</div>
+    </div>
+
+    <div class="fig" role="figure" aria-label="RHI algorithm loop">
+      <div class="panel-eyebrow">Algorithm 1, one iteration across n tasks</div>
+      <div class="mermaid">
+flowchart TD
+    START["Run every task with H_0"] --> LOOP["Iteration i"]
+    LOOP --> RUN["For each task j:<br/>run agent with H_i,j"]
+    RUN --> CMP["Judge y_i,j against y_i-1,j"]
+    CMP --> APP["Append verdict to D_j"]
+    APP --> RATE["Improvement rate s_i<br/>= share of tasks that won"]
+    RATE --> GATE{"s_i below epsilon?"}
+    GATE -->|"yes"| STOP["Stop, return harnesses"]
+    GATE -->|"no"| UPD["H_i+1 = L_harness of H_i and D<br/>per task"]
+    UPD --> LOOP
+      </div>
+      <div class="caption">There is no population, no branch merging, and no explicit accept or reject step. A losing revision is not rolled back; its loss goes into the history that the next rewrite reads.</div>
+    </div>
+
+    <h2>Method details</h2>
+
+    <p><strong>Benchmark.</strong> An LLM turned three real job postings (a quant researcher role, a robotics frontier-AI role, and a pharma synthesis-planning ML role) into 30 research-style tasks. Every task demands a complete repository with the same core deliverables: <code class="inline">research_report.md</code>, PNG figures, <code class="inline">metrics.json</code>, and <code class="inline">index.json</code>, plus task-specific files such as ablation summaries.</p>
+
+    <p><strong>Judging.</strong> The judge sees only the task-specified deliverables, truncated identically for both sides, and capped at roughly 30 to 40% of its context window to avoid context rot. It scores deliverable coverage, numerical rigor, reproducibility, presentation, engineering quality, and task alignment. Sonnet 4.6 and Opus 4.8 runs use two judge configurations; Opus 4.7 uses six (gemini-3.1-pro, gpt-5.5 at three effort levels, opus-4.7 at two). Every comparison is repeated over three seeds.</p>
+
+    <p><strong>Optimizer prompt.</strong> The optimizer is told it is a principal prompt engineer, that it may edit only the multi-agent design block, and that it should favor things single agents cannot do: parallel specialists, cross-agent critique, agent-to-agent communication, and reconciliation loops. Its two named priorities are stronger "output to orchestrator" contracts and more orchestrator-subagent hops with explicit recall. It receives the task, the current harness, file excerpts from the last repository, and the judge's verbatim rationale with a tally of recurring defects. The paper does not name the optimizer's model.</p>
+
+    <p><strong>What the harness turns into.</strong> Appendix B traces one pharmacy task on Sonnet 4.6. The initial harness lists agents with roles and instructions but no numbered workflow. By H[3] it specifies 17 hops (Hop 0 to Hop 16) with named contracts, a reconciliation loop, and targeted patch recalls. By H[4] it has 24 hops. The harness grows; the agent's output tokens do not.</p>
+
+    <h2>Results</h2>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">20 / 30</div><div class="label">Tasks where Sonnet 4.6 high + H[2] beat Sonnet 4.6 max</div></div>
+      <div class="receipt"><div class="num">60%</div><div class="label">Lower cost for Opus 4.8 high + H[2] than Opus 4.8 ultracode, while winning more comparisons</div></div>
+      <div class="receipt"><div class="num">1 to 2</div><div class="label">RHI iterations needed to beat every same-model test-time scaling baseline</div></div>
+    </div>
+
+    <div class="tablewrap" role="figure" aria-label="Cost and cache usage against the strongest test-time scaling baseline">
+      <div class="panel-eyebrow">Normalized to each model's high-effort run (1.0)</div>
+      <table>
+        <thead><tr><th>Model, comparison</th><th>Baseline cost</th><th>RHI cost</th><th>Cost cut</th><th>Baseline cache r/w</th><th>RHI cache r/w</th><th>Cache cut</th></tr></thead>
+        <tbody>
+          <tr><td>Sonnet 4.6: H[2] vs max</td><td class="mono">2.56</td><td class="mono best">2.38</td><td class="mono">7%</td><td class="mono">4.91</td><td class="mono best">3.31</td><td class="mono">33%</td></tr>
+          <tr><td>Opus 4.7: H[1] vs max</td><td class="mono">2.60</td><td class="mono best">2.11</td><td class="mono">18%</td><td class="mono">3.37</td><td class="mono best">2.11</td><td class="mono">37%</td></tr>
+          <tr><td>Opus 4.8: H[2] vs max</td><td class="mono">2.19</td><td class="mono best">1.69</td><td class="mono">23%</td><td class="mono">2.51</td><td class="mono best">1.69</td><td class="mono">32%</td></tr>
+          <tr><td>Opus 4.8: H[2] vs ultracode</td><td class="mono">4.15</td><td class="mono best">1.69</td><td class="mono">60%</td><td class="mono">4.74</td><td class="mono best">1.69</td><td class="mono">64%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Claim 1: the test-time scaling ceiling moves</h3>
+    <p>On Sonnet 4.6, H[2] wins 20 of 30 comparisons against max, and H[3] and H[4] keep winning. On Opus 4.7 the starting harness H[0] loses to both xhigh and max, and a single iteration flips both. On Opus 4.8, H[0] roughly ties xhigh, and H[2] beats xhigh, max, and ultracode. The ultracode win matters most: ultracode pairs xhigh reasoning with a built-in workflow that spawns subagents on its own, and an RHI-written prompt still beats it.</p>
+
+    <h3>Claim 2: not explained by longer outputs</h3>
+    <p>Output tokens stay between 1.71 and 1.86 for Sonnet 4.6 across H[0] to H[4], and between 1.42 and 1.81 for Opus 4.8 across H[0] to H[2], while win counts rise. For Opus 4.7 output tokens rise together with performance over only two iterations, and the authors call that case inconclusive.</p>
+
+    <h3>Claim 3: cheaper through less cache traffic</h3>
+    <p>Cache read and write volume falls 32% to 64% against the strongest baselines, and in Claude-style agents cache traffic drives much of the bill. The authors caution that the bigger Opus savings more likely reflect diminishing returns from extra reasoning on strong models than RHI scaling with model strength.</p>
+
+    <h3>Ablation: not a substitute for a bigger model</h3>
+    <p>Sonnet 4.6 high with RHI improves steadily and plateaus around 2 to 4 iterations, but it does not consistently close the gap to Opus 4.7 high or xhigh. RHI raises the ceiling of same-family test-time scaling. It does not replace train-time scaling.</p>
+
+    <h3>Why multi-agent at all</h3>
+    <p>An Elo study in Appendix A compares four settings. Telling the agent to "create an agent team" without a harness scores lower Elo than a single agent while costing substantially more. Adding the initial harness H[0] to that team reverses the result. Folding the same roles into one agent as personas helps, but trails real multi-agent execution. The built-in team failed for lack of specified coordination, not for using multiple agents.</p>
+
+    <h2>What each lever changes</h2>
+
+    <p>The authors embed every harness component and track how each one moves. The first update is the big one: full-harness cosine similarity is 0.82 from H[0] to H[1], then 0.97, 0.98, and 0.99 for later steps, while similarity to H[0] keeps falling (0.82, 0.78, 0.76, 0.75). Contracts show the clearest task-specific clustering and settle fastest (consecutive similarity 0.48, 0.66, 0.69, 0.72). Roles barely move (0.28, 0.31, 0.33, 0.31), likely because most tasks need the same jobs.</p>
+
+    <p>From that the paper proposes an implicit objective. One term, f_ext, rewards mutual information between the task and the components the optimizer prompt emphasizes (contracts and hops). The other, f_int, penalizes task-conditional total correlation across all components, so the same information does not get repeated in every field. Both trends appear in the measurements. Debiased task information in contracts rises from 0.99 to 1.34 nats and in hops from 1.96 to 2.54 (text-embedding-3-large, H[1] to H[4]), while roles fall from 0.47 to 0.33. Debiased task-conditional total correlation falls from 4.84 to 3.63 nats on the same encoder and from 3.51 to 2.62 on all-mpnet-base-v2.</p>
+
+    <p>The intuition the authors offer is sparse attention. A shared conversation log is dense attention, where every agent sees everything. A contract tells each agent what it must return and what downstream agents will read, which works like a task-specific sparsity pattern over inter-agent messages. Less redundant context per agent means fewer cached tokens moving around.</p>
+
+    <h2>Where it sits among prior work</h2>
+    <div class="tablewrap" role="figure" aria-label="Comparison with other harness optimization methods">
+      <div class="panel-eyebrow">Editable object, signal, and search shape</div>
+      <table>
+        <thead><tr><th>Method</th><th>What gets edited</th><th>Update signal</th><th>Candidates per step</th></tr></thead>
+        <tbody>
+          <tr><td>Meta-Harness</td><td>Executable harness code</td><td>Scores and traces of all prior candidates</td><td>Population, Pareto frontier</td></tr>
+          <tr><td><a href="self-harness.html">Self-Harness</a></td><td>Harness, by the operating model</td><td>Verifier pass counts on held-in and held-out splits</td><td>Several branches, merged if compatible</td></tr>
+          <tr><td><a href="agentic-harness-engineering.html">AHE</a></td><td>Prompt, tools, middleware, memory</td><td>Observability over traces, falsifiable edits</td><td>Agent-proposed edits, verified</td></tr>
+          <tr><td><a href="harnessx.html">HarnessX</a></td><td>Typed, composable harness parts</td><td>Execution traces, co-evolved with the model</td><td>Meta-agent search</td></tr>
+          <tr><td><a href="life-harness.html">LIFE-HARNESS</a></td><td>Runtime interface layer of a frozen agent</td><td>Interface failures in deterministic environments</td><td>n/a</td></tr>
+          <tr><td class="best">RHI</td><td>Prompt-level multi-agent design: contracts and hops</td><td>LLM pairwise preference vs previous harness only</td><td>One, trajectory-local</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The paper places itself closest to Self-Harness: both compare against the current harness rather than a population. The difference is the signal. Self-Harness uses a deterministic regression gate that needs a verifier, while RHI uses a judge's preference, which works for open-ended outputs like a research repository with no single correct answer. RHI also edits far less than AHE or HarnessX: no tools, middleware, or code, only the text saying who does what and what they hand back, which is why it runs on a black-box coding agent.</p>
+
+    <h2>Limitations</h2>
+    <p>Every result rests on an LLM judge comparing truncated deliverables, on a synthetic benchmark the authors built, so the gains are preferences under one rubric rather than verified task success. All coding agents are Claude models, and cost is read from the agent's internal cost function, so the cache-driven savings may not transfer to providers that price differently. The Opus 4.7 run has only two iterations, and its output-token evidence is inconclusive by the authors' own reading. The embedding and information-theoretic analyses are correlational: the authors say plainly that they do not identify the optimizer's true objective. Fast contract stabilization may simply reflect that the optimizer prompt asks for contract edits, a possibility the authors raise themselves. The optimizer's model and the stopping threshold used are not reported.</p>
+
+    <h2>Future work</h2>
+    <p>The stated next step is the second half of the co-evolution loop: taking the better execution traces RHI produces and training them into future foundation models. They also call for more specific evaluator feedback so roles, instructions, and hops improve as fast as contracts, and offer the f_ext and f_int objective as a testable target for future harness optimizers.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>Self-comparison is a cheap recursion step.</strong> Judging each version only against its own predecessor costs one run and one comparison per iteration, and the paper argues it still pushes in the same direction as a full population ranking. For a budget-limited RSI loop, it is the cheapest way to ask whether the last change helped.</li>
+      <li><strong>Keep the history, not just the last verdict.</strong> One pairwise verdict is noisy. Feeding the optimizer the accumulated verdicts and rationales, with recurring defects counted, is what lets a few steps converge. A self-improver's memory of its own revisions is its optimizer state.</li>
+      <li><strong>Hide the rubric from the improver.</strong> The optimizer never sees the evaluation prompt and learns about it only through judged outcomes. That separation is a simple guard against an improver writing to the grader instead of improving the work.</li>
+      <li><strong>Coordination is a lever separate from compute.</strong> RHI beats max reasoning while output tokens stay flat and cache traffic falls. How a fixed model splits work and passes information is a different axis from how long it thinks.</li>
+      <li><strong>Harness recursion has a ceiling set by the model.</strong> Sonnet with RHI does not catch Opus. Improving the harness alone plateaus within a few steps, which is why the paper frames better traces as fuel for the weight-update half of the loop it leaves for future work.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Constant per-iteration cost, one run plus one comparison, with gains in one or two steps.</li>
+          <li>Beats max effort and the provider's ultracode multi-agent mode at lower cost.</li>
+          <li>Separates coordination gains from token spend by tracking output, cache, and cost together.</li>
+          <li>Works on a black-box agent with no code access, and on open-ended tasks with no verifier.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>LLM-judge preference on a synthetic benchmark; no ground-truth task success.</li>
+          <li>Only Claude coding agents; cache-based savings tied to one pricing model.</li>
+          <li>Information-theoretic story is correlational and shaped by the optimizer prompt.</li>
+          <li>Optimizer model and stopping threshold unreported; no gap closed to stronger models.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Contract</td><td>The structured output schema an agent returns to the orchestrator or to other agents</td></tr>
+          <tr><td class="mono">Hop</td><td>One step in the orchestrator-subagent workflow, including recalls and re-delegations</td></tr>
+          <tr><td class="mono">ultracode</td><td>Claude Code setting combining xhigh reasoning with a built-in dynamic multi-agent workflow</td></tr>
+          <tr><td class="mono">Total correlation</td><td>Shared information across several variables; here a proxy for redundancy between harness components</td></tr>
+          <tr><td class="mono">Harness-in-the-loop learning</td><td>Optimizing harnesses both for current performance and for the quality of traces used to train future models</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Lee, Xu, Seely, Lee, Zaharia, Tang, Recursive Harness Self-Improvement, Sakana AI / UC Berkeley (2026) · arXiv:2607.15524 · <a href="https://arxiv.org/abs/2607.15524">arxiv.org/abs/2607.15524</a></li>
+        <li>Local copy · <code class="inline">papers/Recursive Harness Self-Improvement.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div></a>
+      <span class="spacer"></span>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

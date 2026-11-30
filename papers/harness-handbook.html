@@ -3,35 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%A5%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <title>Harness Handbook: Finding What an Agent Must Change · Research Papers</title>
 <meta name="description" content="A critical reading note on Harness Handbook, a behavior-centric map that helps coding agents locate every source site involved in an agent-harness change.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/book-page.css">
-<link rel="stylesheet" href="../assets/responsive.css">
-<link rel="stylesheet" href="../assets/reading.css">
-<link rel="stylesheet" href="../assets/chapter.css">
-<link rel="stylesheet" href="../assets/research.css">
-<style>
-  @media(max-width:600px){
-    .fig.behavior-map .mermaid{justify-content:flex-start}
-    .fig.behavior-map .mermaid svg{min-width:720px!important;max-width:none!important;height:auto}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
 </head>
 <body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="site-inner">
-    <button id="sidebar-toggle" class="contents-button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
     <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
     <div class="chapter-location">Research notes <span>·</span> 2026</div>
     <div class="header-right">
       <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-      <button id="toc-toggle" aria-expanded="false" aria-controls="toc">Contents</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
     </div>
   </div>
 </header>
@@ -42,6 +37,7 @@
     <script src="../assets/sidebar.js"></script>
   </aside>
 
+  <main id="main" tabindex="-1">
   <article>
     <div class="chapter-eyebrow">Research Paper Deep-Dive</div>
     <h1>Harness Handbook: Finding What an Agent Must Change</h1>
@@ -213,42 +209,11 @@ flowchart LR
       <a class="next" href="../chapters/ch03.html"><div><div class="label">Continue with the book</div><div class="title">Anatomy of an RSI system</div></div></a>
     </div>
   </article>
+  </main>
 </div>
 
 <footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
 
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-  window.mermaid=mermaid;
-  const lightVars={primaryColor:'#FFFFFF',primaryTextColor:'#00081B',primaryBorderColor:'#0E7CB0',lineColor:'#0E7CB0',secondaryColor:'#EAF7FE',tertiaryColor:'#F5F6F7',fontSize:'15px'};
-  const darkVars={primaryColor:'#1C2538',primaryTextColor:'#EAEEF6',primaryBorderColor:'#7FD4FB',lineColor:'#7FD4FB',secondaryColor:'#22304A',tertiaryColor:'#141B2B',fontSize:'15px'};
-  window.renderMermaid=function(){
-    const dark=document.documentElement.getAttribute('data-theme')==='dark';
-    document.querySelectorAll('.mermaid').forEach(function(el){if(!el.dataset.src)el.dataset.src=el.textContent;el.removeAttribute('data-processed');el.innerHTML=el.dataset.src;});
-    mermaid.initialize({startOnLoad:false,theme:'base',fontFamily:"'Geist', sans-serif",flowchart:{curve:'linear'},themeVariables:dark?darkVars:lightVars});
-    mermaid.run({querySelector:'.mermaid'});
-  };
-  window.renderMermaid();
-</script>
-<script>
-  const bar=document.getElementById('progress');
-  addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';},{passive:true});
-  const btn=document.getElementById('toc-toggle');
-  const toc=document.getElementById('toc');
-  let scrim=document.querySelector('.toc-scrim');
-  if(!scrim){scrim=document.createElement('div');scrim.className='toc-scrim';document.body.appendChild(scrim);}
-  function setDrawer(open){toc.classList.toggle('open',open);scrim.classList.toggle('show',open);document.body.classList.toggle('drawer-open',open);btn.setAttribute('aria-expanded',open);btn.textContent=open?'Close':'Contents';}
-  btn.addEventListener('click',()=>setDrawer(!toc.classList.contains('open')));
-  scrim.addEventListener('click',()=>setDrawer(false));
-  toc.addEventListener('click',e=>{if(e.target.closest('a'))setDrawer(false);});
-  const root=document.documentElement;
-  const themeBtn=document.getElementById('theme-toggle');
-  function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('rsi_theme',t);}catch(e){}if(themeBtn)themeBtn.setAttribute('aria-pressed',t==='dark');if(window.renderMermaid)window.renderMermaid();}
-  if(themeBtn){themeBtn.setAttribute('aria-pressed',root.getAttribute('data-theme')==='dark');themeBtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));}
-  const shell=document.querySelector('.shell');
-  const sidebarBtn=document.getElementById('sidebar-toggle');
-  try{if(localStorage.getItem('rsi_sidebar')==='hidden')shell.classList.add('toc-hidden');}catch(e){}
-  if(sidebarBtn){sidebarBtn.addEventListener('click',()=>{const hidden=shell.classList.toggle('toc-hidden');try{localStorage.setItem('rsi_sidebar',hidden?'hidden':'open');}catch(e){}});}
-</script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

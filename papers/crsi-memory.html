@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Self-Improvement Memory (CRSI) · Research Papers</title>
+<meta name="description" content="A deep-dive reading note on Self-Improvement Memory (Google), a structured record of harness edits, predictions, and outcomes that lets recursive self-improvement continue across new benchmarks and models.">
+<script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book-theme.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body class="research-chapter research-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="site-inner">
+    <button id="sidebar-toggle" class="contents-button" type="button" aria-label="Toggle book contents" aria-controls="toc" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Contents</span></button>
+    <a class="chapter-wordmark" href="../index.html" aria-label="The RSI Book, home"><span class="chapter-wordmark__index">RSI</span><span class="chapter-wordmark__copy"><strong>The RSI Book</strong></span></a>
+    <div class="chapter-location">Research notes <span>·</span> 2026</div>
+    <div class="header-right">
+      <a href="https://github.com/bhavsarpratik/rsi" class="header-link" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <nav class="chapters" aria-label="Navigation" data-sidebar></nav>
+    <script src="../assets/sidebar.js"></script>
+  </aside>
+
+  <main id="main" tabindex="-1">
+  <article>
+    <div class="chapter-eyebrow">Paper Deep-Dive</div>
+    <h1>Self-Improvement Memory Enables Continual Recursive Self-Improvement</h1>
+    <p class="standfirst">When the model or benchmark changes, carry the optimizer's notebook, not just the harness it produced.</p>
+    <div class="byline">
+      <span>Yu, Xia, Pan et al. · Google Cloud AI, Google DeepMind, Penn State</span>
+      <span>arXiv:2611.18856v1</span>
+      <span>Nov 2026</span>
+    </div>
+    <div class="note-credit">Reading note by <strong>PRATIK BHAVSAR</strong></div>
+
+    <div class="meta-card">
+      <dl>
+        <dt>Authors</dt><dd>Xin Yu, Fei Xia, Jiaqi Pan, Youbao Tang, Chengzhi Liu, Adams Yu, Sicong Jiang, Yanfei Chen, Lingzhou Xue, Ting Yu</dd>
+        <dt>Affiliations</dt><dd>Google Cloud AI, Google DeepMind, Google Cloud AI Research, The Pennsylvania State University (Xin Yu: work done during an internship at Google)</dd>
+        <dt>Base model</dt><dd>Gemini 3.8 Flash as policy, proposer, and selector; Claude Opus 5.5 as the source policy in cross-model runs; Grok 4.20 Reasoning added in the shared-harness study</dd>
+        <dt>Tags</dt><dd>Memory · continual RSI · harness optimization · cross-model transfer · cross-dataset transfer</dd>
+      </dl>
+    </div>
+
+    <p class="lede">Harness optimization loops (propose an edit, run it, keep the winner) are almost always studied inside one fixed setting: one policy model, one benchmark. This paper asks what happens when that setting changes and optimization has to keep going. Its answer is Self-Improvement Memory (SIM), a structured log kept for the harness optimizer rather than the task-solving agent. SIM files every selected edit under the harness problem it was meant to fix, with the rationale, the tasks it was predicted to fix, the tasks it actually fixed, and where it happened. Carried with the evolved harness into a new benchmark or model, it beats continuing from the harness alone in all ten matched comparisons, and by a mean of 2.36 points across ten independent coding source runs (p=0.003).</p>
+
+    <h2>The problem it attacks</h2>
+
+    <p>Recent harness work (<a href="meta-harness.html">Meta-Harness</a>, <a href="agentic-harness-engineering.html">AHE</a>, RRSI, <a href="self-harness.html">Self-Harness</a>) shows that an LLM optimizer can improve the code around a frozen model using execution traces. But the setting never stays fixed. Models get replaced, one harness may have to serve several models, and agents meet new task distributions. Optimization needs to resume, and the question is what to resume from.</p>
+
+    <p>The obvious answer is the evolved harness itself, and the paper shows it is often a weak start. An Opus-evolved workspace harness, run with Gemini 3.8 Flash, scores 68.41 held-out, below the plain seed at 73.89. A text-classification harness evolved from the FewShotAll seed starts the new target suite at 72.92, below that seed's 75.72. Source optimization raised held-out source scores by 2.75 to 6.41 points in all six cross-dataset settings, yet that did not guarantee a better target start.</p>
+
+    <p>The deeper issue is that code does not explain itself. A harness does not say why a completion check was added, what failure it was meant to stop, or whether it worked. Without that history, the target optimizer repeats failed attempts or edits inherited components without knowing their purpose. The paper calls the setting <strong>Continual Recursive Self-Improvement (CRSI)</strong>: harness optimization that continues after a benchmark or policy change, as long as the harness interface stays executable.</p>
+
+    <div class="callout">
+      <p>The evolved harness tells the next optimizer what was built. Self-Improvement Memory tells it why, what was expected, and what actually happened, and that second record is what lets optimization keep improving after the model or benchmark changes.</p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <p>The base loop follows Meta-Harness. A setting is a policy model <code class="inline">M</code> plus a benchmark <code class="inline">X</code> split into disjoint evolve and held-out halves. Each round runs the current harness on the evolve set. An LLM proposer reads the feedback (scores, traces, errors) and run history and writes <code class="inline">k</code> candidate harnesses. An LLM selector screens them, runs the survivors, and picks one by weighing performance, complexity, domain specificity, and regression risk, or keeps the current harness. Only evolve-set feedback reaches the optimizer.</p>
+
+    <p>SIM adds one object. Each entry is keyed by a root-cause hypothesis, such as "premature completion", and holds an ordered list of attempts. Each attempt stores the modification and its rationale, predicted and observed task outcomes, and provenance (domain, benchmark, policy, round). Predictions of which tasks an edit will fix are written <em>before</em> evaluation and checked afterward, so misses are recorded as well as hits.</p>
+
+    <p>Three rules make it work. The proposer gets the complete SIM in its system prompt and the selector reads the same record, with no retrieval or truncation. Every proposal must cite an existing root cause or name a new one. Only the chosen candidate is written back, with its measured outcome even when it regressed. Updates append and never overwrite.</p>
+
+    <div class="fig" role="figure" aria-label="CRSI system architecture">
+      <div class="panel-eyebrow">System architecture</div>
+      <div class="mermaid">
+flowchart TD
+    SEED["Seed harness H0<br/>empty SIM"] --> SRC["Source RSI<br/>policy M_S on benchmark X_S"]
+    SRC --> OUT["Evolved harness H_S<br/>plus memory M_S"]
+    OUT --> SHIFT{"Setting change"}
+    SHIFT -->|"Cross-dataset"| DS["Same policy<br/>new benchmark X_T"]
+    SHIFT -->|"Cross-model"| MD["New policy M_T<br/>same benchmark and split"]
+    DS --> TGT["Target RSI<br/>10 rounds, 5 candidates each"]
+    MD --> TGT
+    TGT --> FINAL["Final harness<br/>plus extended SIM"]
+      </div>
+      <div class="caption">Source RSI starts with an empty SIM and produces both a harness and a memory. Full SIM carries both into target RSI, where new attempts keep appending to the same record.</div>
+    </div>
+
+    <p>Target RSI starts from the pair <code class="inline">(H_S, M_S)</code>. The optimizer uses each edit's rationale and outcome to decide whether it still applies, and can retain, revise, replace, or remove it while the memory keeps the old records.</p>
+
+    <div class="fig" role="figure" aria-label="One optimization round with SIM">
+      <div class="panel-eyebrow">One round with SIM</div>
+      <div class="mermaid">
+flowchart TD
+    RUN["Evaluator runs policy in H_t<br/>on evolve tasks"] --> FB["Feedback F_t<br/>scores, traces, errors"]
+    FB --> PROP["Proposer reads code, history,<br/>and full SIM"]
+    PROP --> CAND["k candidates<br/>each cites a root cause<br/>and predicts fixed tasks"]
+    CAND --> SEL{"Selector reads SIM<br/>screens, runs, picks"}
+    SEL -->|"Edit chosen"| REC["Append attempt to SIM<br/>rationale, predicted vs observed,<br/>provenance"]
+    SEL -->|"Nothing chosen"| KEEP["Keep H_t<br/>SIM unchanged"]
+    REC --> NEXT["H_t+1"]
+    KEEP --> NEXT
+    NEXT --> RUN
+      </div>
+      <div class="caption">Held-out evaluation sits outside this loop. Only the selected edit is recorded, together with its measured outcome, even when that outcome is a regression.</div>
+    </div>
+
+    <h2>Experimental design</h2>
+
+    <p>Four conditions share the target policy, tasks, 10 rounds, and 5 candidates per round. <strong>Cold Start</strong> uses the seed harness, no SIM. <strong>Harness Transfer</strong> uses the source-evolved harness, no SIM (the setup prior work studies). <strong>Problem-Only Memory</strong> adds root causes only. <strong>Full SIM</strong> adds the complete record. The last three share one starting harness, so their differences isolate the memory.</p>
+
+    <div class="tablewrap" role="figure" aria-label="Domains and transitions">
+      <div class="panel-eyebrow">Four domains</div>
+      <table>
+        <thead><tr><th>Domain</th><th>Source</th><th>Target</th><th>Seeds</th><th>Metric</th></tr></thead>
+        <tbody>
+          <tr><td>Coding</td><td>Terminal-Bench 2.1 (89 tasks)</td><td>Terminal-Bench 4 (66 tasks)</td><td>AHE minimal, Terminus-2</td><td>pass@1</td></tr>
+          <tr><td>Text classification</td><td>3-dataset suite (412 examples)</td><td>8-dataset suite (1,000 examples)</td><td>NoMemory, FewShotAll</td><td>accuracy</td></tr>
+          <tr><td>Agentic workspace</td><td>Harvey LAB (160 tasks)</td><td>JobBench + GDPval + APEX-Agents (765 tasks)</td><td>ReAct over MCP</td><td>mean of rubric, win rate, pass@1</td></tr>
+          <tr><td>Engineering design</td><td>EngDesign (67 tasks)</td><td>Frontier-Eng (47 tasks)</td><td>ReAct over MCP</td><td>pass rate / medal</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Tasks are split roughly in half into evolve and held-out sets, with five rollouts per task. Gemini 3.8 Flash is the cross-dataset policy and the proposer and selector throughout. For cross-model runs, Claude Opus 5.5 is the source policy and Gemini 3.8 Flash continues on the same benchmark and split. One caveat: except for the paired coding study, every condition is a single RSI run, so the main tables are point estimates.</p>
+
+    <h2>Results</h2>
+
+    <h3>Cross-dataset: six settings</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Cross-dataset CRSI results">
+      <div class="panel-eyebrow">Held-out target scores, before / after target RSI</div>
+      <table>
+        <thead><tr><th>Domain / seed</th><th>Cold Start</th><th>Harness Transfer</th><th>Problem-Only</th><th>Full SIM</th></tr></thead>
+        <tbody>
+          <tr><td>Coding / AHE</td><td class="mono">16.36 / 19.39</td><td class="mono">18.18 / 20.61</td><td class="mono">18.18 / 18.79</td><td class="mono best">18.18 / 24.85</td></tr>
+          <tr><td>Coding / Terminus-2</td><td class="mono">18.18 / 19.39</td><td class="mono">19.39 / 19.39</td><td class="mono">19.39 / 20.61</td><td class="mono best">19.39 / 21.82</td></tr>
+          <tr><td>Text cls. / NoMemory</td><td class="mono">68.60 / 72.00</td><td class="mono">71.40 / 71.00</td><td class="mono">71.40 / 73.40</td><td class="mono best">71.40 / 73.60</td></tr>
+          <tr><td>Text cls. / FewShotAll</td><td class="mono">75.72 / 75.92</td><td class="mono">72.92 / 74.12</td><td class="mono">72.92 / 75.52</td><td class="mono best">72.92 / 77.92</td></tr>
+          <tr><td>Workspace / ReAct</td><td class="mono">73.89 / 82.98</td><td class="mono">74.93 / 85.07</td><td class="mono">74.93 / 85.54</td><td class="mono best">74.93 / 87.89</td></tr>
+          <tr><td>Engineering / ReAct</td><td class="mono">39.13 / 40.87</td><td class="mono">39.13 / 42.61</td><td class="mono">39.13 / 42.61</td><td class="mono best">39.13 / 46.96</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Full SIM finishes highest in all six. Its margin over Harness Transfer runs from 2.43 points (Terminus-2) to 4.35 (engineering), and over Problem-Only Memory from 0.20 (NoMemory) to 6.06 (AHE). Root causes alone are a mixed bag: Problem-Only Memory ends anywhere from 1.82 points below Harness Transfer to 2.40 above it. The diagnosis by itself is not the useful part; the attached evidence is.</p>
+
+    <p>On FewShotAll, harness-only continuation (74.12) finishes below Cold Start (75.92): inheriting the harness without its history was worse than starting over, while Full SIM from the same start reaches 77.92. On NoMemory, Cold Start gains more than Full SIM (3.40 versus 2.20 points) but finishes lower, which is why Harness Transfer is the direct control.</p>
+
+    <h3>Cross-model: Opus to Gemini</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Cross-model CRSI results">
+      <div class="panel-eyebrow">Opus 5.5 source, Gemini 3.8 Flash target, before / after</div>
+      <table>
+        <thead><tr><th>Domain / seed</th><th>Cold Start</th><th>Harness Transfer</th><th>Problem-Only</th><th>Full SIM</th></tr></thead>
+        <tbody>
+          <tr><td>Coding / AHE</td><td class="mono">16.36 / 19.39</td><td class="mono">13.94 / 18.18</td><td class="mono">13.94 / 20.61</td><td class="mono best">13.94 / 21.82</td></tr>
+          <tr><td>Text cls. / FewShotAll</td><td class="mono">78.32 / 82.72</td><td class="mono">77.72 / 80.20</td><td class="mono">77.72 / 81.32</td><td class="mono best">77.72 / 83.80</td></tr>
+          <tr><td>Workspace / ReAct</td><td class="mono">73.89 / 82.98</td><td class="mono">68.41 / 73.42</td><td class="mono">68.41 / 79.22</td><td class="mono best">68.41 / 84.75</td></tr>
+          <tr><td>Engineering / ReAct</td><td class="mono">39.13 / 40.87</td><td class="mono">34.78 / 42.61</td><td class="mono">34.78 / 46.96</td><td class="mono best">34.78 / 50.43</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Every Opus-evolved harness starts below Gemini's own seed, by 0.60 points (text classification) up to 5.48 (workspace), and harness-only continuation still finishes below Cold Start in three of four domains. Full SIM finishes highest in all four, beating Harness Transfer by 3.60 to 11.33 points; in workspace both start at 68.41 and Full SIM reaches 84.75 against 73.42.</p>
+
+    <h3>Paired study: ten independent coding runs</h3>
+
+    <p>The authors repeat source RSI ten times from Terminus-2 on TB2.1, then continue each evolved harness on TB4 twice, with and without SIM. SIM wins 9 of 10 pairs; the one loss is by 0.61 points. From a shared mean start of 18.36, SIM ends at 21.70 and no-SIM at 19.33. The mean paired advantage is 2.36 points (95% CI 1.05 to 3.68, paired t(9) = 4.06, p = 0.003; signed-rank p = 0.006; effect size d_z = 1.28).</p>
+
+    <div class="receipts">
+      <div class="receipt"><div class="num">+2.36</div><div class="label">Mean paired gain over harness-only continuation across ten coding source runs, 9 of 10 pairs positive (p=0.003)</div></div>
+      <div class="receipt"><div class="num">+11.33</div><div class="label">Workspace, Opus to Gemini: 84.75 with Full SIM vs 73.42 harness-only, from the same 68.41 start</div></div>
+      <div class="receipt"><div class="num">10 / 10</div><div class="label">Matched settings (six cross-dataset, four cross-model) where Full SIM beats both harness-only and root-cause-only continuation</div></div>
+    </div>
+
+    <h3>Across model generations</h3>
+
+    <div class="tablewrap" role="figure" aria-label="Generation chain on TB2.1">
+      <div class="panel-eyebrow">Held-out TB2.1 across Gemini generations</div>
+      <table>
+        <thead><tr><th>Gemini model</th><th>Seed</th><th>Fresh RSI</th><th>CRSI</th></tr></thead>
+        <tbody>
+          <tr><td>2.5 Flash</td><td class="mono">17.8</td><td class="mono">21.4</td><td class="mono best">22.4</td></tr>
+          <tr><td>3.5 Flash</td><td class="mono">70.2</td><td class="mono">73.3</td><td class="mono best">76.8</td></tr>
+          <tr><td>3.8 Flash</td><td class="mono">87.2</td><td class="mono">88.9</td><td class="mono best">90.5</td></tr>
+          <tr><td>4 Argon</td><td class="mono">89.7</td><td class="mono best">95.6</td><td class="mono">94.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>CRSI passes harness and SIM down a chain of Gemini releases on TB2.1; Fresh RSI restarts from the seed each time. The first row shares a seed, so only the later three are transfers. Continuation wins on 3.5 Flash (+3.5) and 3.8 Flash (+1.6) and loses on 4 Argon (0.8 lower), where a fresh search beat inherited structure.</p>
+
+    <h3>One harness for three models</h3>
+
+    <p>On the text-classification target suite, one harness serving Grok 4.20 Reasoning, Claude Opus 5.5, and Gemini 3.8 Flash was built by unified synthesis (pooling feedback from all three each round). It reaches 75.24 held-out, matching per-model harnesses at 75.20 and beating the shared seed at 73.28; sequential CRSI reaches 74.20. Each procedure ran once, so this is descriptive.</p>
+
+    <h2>What SIM actually changes</h2>
+
+    <p>Both Full SIM and Harness Transfer inherit the same completion gate from Terminus-2 source RSI, a check that blocks the agent from declaring a task done without execution evidence. With SIM, the proposer reads why the gate exists and how it performed, keeps it, and adds checks for TB4's new requirements, such as whether a feasible solution is also optimal. Without SIM, the run tightens the gate, repairs completion deadlocks twice, and misattributes the inherited gate to its own first round. The requirement transferred; the implementation needed revision, and only the run with the history knew which was which.</p>
+
+    <p>Entry P3 shows evidence piling up under one diagnosis: a deliverable can be internally correct yet break the verifier's external contract. A source-round prompt guideline fixed 1 of 4 predicted tasks; target rounds 5 and 6 fixed 0 of 2 and then 1 of 2. All three attempts, misses included, stay together for later rounds. Entry P8 likewise keeps a replaced attempt and its unresolved predictions, history the final harness alone would erase.</p>
+
+    <p>Memory also protects what already works. In the AHE trace, all transfer conditions start at 90.22 on held-out TB2.1. After target RSI, Full SIM has lost 3 of 225 successful rollouts there, Problem-Only Memory 4, and Harness Transfer 6, while Full SIM gains far more on TB4 than Problem-Only Memory (6.67 versus 0.61 points).</p>
+
+    <p>Not everything should carry over. Shell and process layers and BM25 retrieval transfer as is; retrieval budgets and intervention thresholds need recalibrating; parser repairs tuned to one model's output quirks do not transfer across models at all.</p>
+
+    <h2>Where it sits among prior work</h2>
+
+    <div class="tablewrap" role="figure" aria-label="Comparison with prior memory and harness work">
+      <div class="panel-eyebrow">What is remembered, and for whom</div>
+      <table>
+        <thead><tr><th>System</th><th>What it retains</th><th>Memory serves</th><th>Use after a setting change</th></tr></thead>
+        <tbody>
+          <tr><td class="best">SIM (this paper)</td><td>Root causes linked to edits, predicted and observed outcomes, provenance</td><td>Harness optimizer</td><td>Continued optimization, cross-dataset and cross-model</td></tr>
+          <tr><td>Meta-Harness</td><td>Candidate harness artifacts</td><td>Harness optimizer</td><td>Harness transfer only</td></tr>
+          <tr><td>RRSI</td><td>Edit histories</td><td>Harness optimizer</td><td>Harness transfer only</td></tr>
+          <tr><td>HarnessBank</td><td>Candidate harnesses grouped by problem</td><td>Harness optimizer</td><td>n/a</td></tr>
+          <tr><td>Harness2</td><td>Improvement library</td><td>Harness optimizer</td><td>Reused across benchmarks</td></tr>
+          <tr><td><a href="reasoningbank.html">ReasoningBank</a></td><td>Reasoning strategies from past tasks</td><td>Task-solving agent</td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>HarnessBank also groups by problem, but stores candidate harnesses rather than attempt histories. What sets SIM apart is pairing predictions with observed outcomes under each diagnosis, and the controlled test: same starting harness, same budgets, with and without the record. Where <a href="sia.html">SIA</a> adds weight updates as a second lever, SIM keeps the policy frozen and gives the optimizer a memory instead.</p>
+
+    <h2>Limitations</h2>
+
+    <p>Independent repetitions exist only for coding; every other domain is one run per condition. All settings keep a compatible harness interface, and the optimizer's planning and search procedures are held fixed. SIM is evaluated as a whole procedure, so inherited memory and target-time recording are not separated. Beyond what the authors flag: SIM is fed in full with no retrieval, which will not scale indefinitely, and Gemini 3.8 Flash is policy, proposer, selector, and workspace judge at once, so judge bias (which the ethics statement raises) applies.</p>
+
+    <h2>Future work</h2>
+
+    <p>The authors propose more repeated runs, longer chains of transitions, and letting continual optimization also adapt planning, token allocation, and tool interfaces rather than only harness code.</p>
+
+    <h2>Learnings</h2>
+    <ol class="body">
+      <li><strong>An RSI loop's artifact is not its whole output.</strong> The reasoning behind the evolved harness is a second product, and losing it costs real points at the next transition. An improver that only passes on code forgets why that code exists.</li>
+      <li><strong>Memory for the improver differs from memory for the agent.</strong> ReasoningBank-style memory helps the policy solve tasks; SIM helps the optimizer decide which edits to keep. For recursive self-improvement, the second is what compounds across generations.</li>
+      <li><strong>Record predictions before measuring, and keep the misses.</strong> A pre-registered "this edit will fix these tasks" turns each attempt into a falsifiable claim, and a root-cause label without that evidence (Problem-Only Memory) gives mixed results.</li>
+      <li><strong>Transfer the requirement, re-derive the implementation.</strong> In the completion-gate case the reusable unit is the intent ("demand evidence before declaring done"), while the concrete check is rebuilt for the new setting.</li>
+      <li><strong>Inherited structure can lose to fresh search on a stronger model.</strong> The Gemini 4 Argon row warns that continuation is not free; a long RSI chain should be able to tell when to start over.</li>
+    </ol>
+
+    <div class="pc">
+      <div class="col pros">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Clean controls: three conditions share the starting harness and budgets, so memory is the only variable.</li>
+          <li>Ten-run paired study with a confidence interval and two significance tests.</li>
+          <li>Four domains, both transition types, plus a generation chain and a shared-harness study.</li>
+          <li>Case studies trace specific SIM entries, not only aggregate scores.</li>
+        </ul>
+      </div>
+      <div class="col cons">
+        <h4>Open questions</h4>
+        <ul>
+          <li>Single runs outside coding; some margins (0.20 on NoMemory) may be noise.</li>
+          <li>Full SIM in the prompt with no retrieval: what happens after many transitions?</li>
+          <li>No cost accounting for the longer optimizer prompts.</li>
+          <li>Inherited memory and target-time recording are not separated.</li>
+          <li>Only compatible-interface transitions are tested.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Glossary</h2>
+    <div class="tablewrap" role="figure" aria-label="Glossary of terms">
+      <div class="panel-eyebrow">Less-obvious terms</div>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">CRSI</td><td>Continual Recursive Self-Improvement: resuming harness optimization after the benchmark or policy model changes, with a compatible harness interface</td></tr>
+          <tr><td class="mono">SIM</td><td>Self-Improvement Memory: per-root-cause log of selected edits with rationale, predicted and observed outcomes, and provenance</td></tr>
+          <tr><td class="mono">Provenance</td><td>Where an attempt happened: domain, benchmark, policy model, and round</td></tr>
+          <tr><td class="mono">Completion gate</td><td>A harness check that blocks the agent from declaring a task done without evidence such as successful command execution</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs" id="refs">
+      <h2>Source</h2>
+      <ul>
+        <li>Yu, Xia, Pan, Tang, Liu, Yu, Jiang, Chen, Xue, Yu, Self-Improvement Memory Enables Continual Recursive Self-Improvement, Google Cloud AI / Google DeepMind / The Pennsylvania State University (2026) · arXiv:2611.18856v1 · <a href="https://arxiv.org/abs/2611.18856">arxiv.org/abs/2611.18856</a></li>
+        <li>Local copy · <code class="inline">papers/Self-Improvement Memory Enables Continual Recursive Self-Improvement.pdf</code></li>
+      </ul>
+    </div>
+
+    <div class="nextrow">
+      <a class="next" href="../index.html#research"><div><div class="label">Research papers</div><div class="title">Back to all research papers</div></div></a>
+      <span class="spacer"></span>
+    </div>
+  </article>
+  </main>
+</div>
+
+<footer class="site"><div class="foot-inner"><div><strong>The RSI Book</strong><span>Research notes on recursive self-improvement.</span></div><a href="../index.html">Book home <span aria-hidden="true">↑</span></a></div></footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

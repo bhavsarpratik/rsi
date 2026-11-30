@@ -3,160 +3,312 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e9">
-  <title>The RSI Book · Research edition</title>
+  <meta name="theme-color" content="#faf9f7">
+  <title>The RSI Book · Recursive self-improvement for AI agents</title>
   <meta name="description" content="A practical research guide to recursive self-improvement in AI agents: mechanisms, evaluations, failure modes, and evidence.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%23f2f0e9%22/%3E%3Cpath d=%22M22 28h56M22 50h38M22 72h48%22 stroke=%22%23b54332%22 stroke-width=%228%22 stroke-linecap=%22square%22/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff825e%22/%3E%3Cpath d=%22M24 30h52M24 50h36M24 70h44%22 stroke=%22%2321160f%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem('rsi_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/book-theme.css">
   <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="The RSI Book research edition, home">
-      <span class="wordmark-index">RSI</span>
-      <span>The RSI Book</span>
-    </a>
-    <nav aria-label="Primary navigation">
-      <a href="#chapters">Chapters</a>
-      <a href="#research">Research notes</a>
-    </nav>
-    <a class="header-action" href="chapters/ch01.html">Begin reading <span aria-hidden="true">→</span></a>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="wordmark" href="index.html">
+        <span class="book-mark" aria-hidden="true">RSI</span>
+        <strong>The RSI Book</strong>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#chapters">Chapters</a>
+        <a href="#research">Research notes</a>
+      </nav>
+      <div class="topbar-right">
+        <a class="header-link" href="https://github.com/bhavsarpratik/rsi">GitHub <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero page-grid" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Open research book <span>·</span> 2026 edition</p>
-        <h1 id="hero-title">Recursive self-improvement, examined as an engineering discipline.</h1>
-        <p class="standfirst">A practical guide to agents that learn from failure, change their own systems, and produce evidence that the new version is genuinely better.</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="chapters/ch01.html">Read chapter one <span aria-hidden="true">→</span></a>
-          <a class="secondary-link" href="#research">Browse the research</a>
+  <main id="main" tabindex="-1">
+    <div class="frame">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Every <span class="nowrap">self-improving</span> system is the same loop.</h1>
+          <p class="hero-lede">The loop is exactly as trustworthy as its judge. This book shows how to build one: an agent that learns from its failures, rewrites its own instructions, and has to prove every change to a judge it cannot edit.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="chapters/ch01.html">Start reading</a>
+            <a class="button" href="#research">Browse research notes</a>
+          </div>
+          <div class="hero-byline">
+            <span class="author"><small>Written by</small> Pratik Bhavsar</span>
+            <span>3 chapters</span>
+            <span>21 research notes</span>
+          </div>
         </div>
-        <dl class="publication-meta">
-          <div><dt>Scope</dt><dd>Mechanisms, evaluation, safety</dd></div>
-          <div><dt>Contents</dt><dd>3 chapters · 18 research notes</dd></div>
-          <div><dt>Access</dt><dd>Open source · Free to read</dd></div>
-        </dl>
-      </div>
 
-      <aside class="thesis" aria-labelledby="thesis-title">
-        <div class="thesis-heading">
-          <span>Working thesis</span>
-          <span>01</span>
+        <figure class="hero-figure">
+          <figcaption class="panel-eyebrow">The loop, as a diagram</figcaption>
+          <div class="diagram">
+            <svg class="loop-map loop-map--wide" viewBox="0 0 600 430" role="img" aria-labelledby="loop-map-title loop-map-desc">
+              <title id="loop-map-title">The universal self-improvement loop</title>
+              <desc id="loop-map-desc">A clockwise loop runs from the baseline to a mutation, an evaluation, and a promotion gate. A protected judge at the center sends its verdict to the gate. Accepted candidates become the new baseline; rejected candidates are reverted.</desc>
+              <defs>
+                <marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head" d="M0 0 L10 5 L0 10 z"/></marker>
+                <marker id="map-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="loop-map__head-strong" d="M0 0 L10 5 L0 10 z"/></marker>
+                <marker id="map-arrow-judge" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head-judge" d="M0 0 L10 5 L0 10 z"/></marker>
+              </defs>
+
+              <path class="loop-map__wire" d="M 378 57 H 496 V 189" marker-end="url(#map-arrow)"/>
+              <path class="loop-map__wire" d="M 496 247 V 383 H 382" marker-end="url(#map-arrow)"/>
+              <path class="loop-map__wire" d="M 222 383 H 140 V 251" marker-end="url(#map-arrow)"/>
+              <path class="loop-map__wire loop-map__wire--accept" d="M 104 193 V 57 H 218" marker-end="url(#map-arrow-strong)"/>
+              <path class="loop-map__wire loop-map__wire--reject" d="M 60 247 V 296" marker-end="url(#map-arrow)"/>
+              <path class="loop-map__verdict" d="M 244 220 H 186" marker-end="url(#map-arrow-judge)"/>
+
+              <text class="loop-map__micro loop-map__micro--start loop-map__micro--strong" x="114" y="79">ACCEPT</text>
+              <text class="loop-map__micro loop-map__micro--start" x="114" y="93">NEW BASELINE</text>
+              <text class="loop-map__micro" x="60" y="314">REJECT</text>
+              <text class="loop-map__micro" x="60" y="328">REVERT</text>
+              <text class="loop-map__micro loop-map__micro--judge" x="210" y="211">VERDICT</text>
+
+              <g class="loop-map__step">
+                <rect x="222" y="30" width="156" height="54" rx="7"/>
+                <text class="loop-map__num" x="236" y="54">01</text>
+                <text class="loop-map__label" x="258" y="54">Baseline</text>
+                <text class="loop-map__detail" x="236" y="73">best version so far</text>
+              </g>
+              <g class="loop-map__step">
+                <rect x="418" y="193" width="156" height="54" rx="7"/>
+                <text class="loop-map__num" x="432" y="217">02</text>
+                <text class="loop-map__label" x="454" y="217">Mutate</text>
+                <text class="loop-map__detail" x="432" y="236">change one surface</text>
+              </g>
+              <g class="loop-map__step">
+                <rect x="222" y="356" width="156" height="54" rx="7"/>
+                <text class="loop-map__num" x="236" y="380">03</text>
+                <text class="loop-map__label" x="258" y="380">Evaluate</text>
+                <text class="loop-map__detail" x="236" y="399">hold conditions fixed</text>
+              </g>
+              <g class="loop-map__step">
+                <rect x="26" y="193" width="156" height="54" rx="7"/>
+                <text class="loop-map__num" x="40" y="217">04</text>
+                <text class="loop-map__label" x="62" y="217">Gate</text>
+                <text class="loop-map__detail" x="40" y="236">promote or revert</text>
+              </g>
+
+              <circle class="loop-map__halo" cx="300" cy="220" r="66"/>
+              <circle class="loop-map__judge" cx="300" cy="220" r="56"/>
+              <text class="loop-map__judge-kicker" x="300" y="199">PROTECTED</text>
+              <text class="loop-map__judge-title" x="300" y="227">Judge</text>
+              <text class="loop-map__judge-detail" x="300" y="244">scores and decides</text>
+            </svg>
+            <svg class="loop-map loop-map--narrow" viewBox="0 0 360 400" role="img" aria-labelledby="loop-map-narrow-title loop-map-narrow-desc">
+              <title id="loop-map-narrow-title">The universal self-improvement loop</title>
+              <desc id="loop-map-narrow-desc">The loop runs down from the baseline to a mutation, an evaluation, and a promotion gate. A protected judge sends its verdict to the gate. Accepted candidates loop back to become the new baseline; rejected candidates are reverted.</desc>
+              <defs>
+                <marker id="narrow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head" d="M0 0 L10 5 L0 10 z"/></marker>
+                <marker id="narrow-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="loop-map__head-strong" d="M0 0 L10 5 L0 10 z"/></marker>
+                <marker id="narrow-arrow-judge" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="loop-map__head-judge" d="M0 0 L10 5 L0 10 z"/></marker>
+              </defs>
+
+              <path class="loop-map__wire" d="M 138 72 V 100" marker-end="url(#narrow-arrow)"/>
+              <path class="loop-map__wire" d="M 138 158 V 186" marker-end="url(#narrow-arrow)"/>
+              <path class="loop-map__wire" d="M 138 244 V 272" marker-end="url(#narrow-arrow)"/>
+              <path class="loop-map__wire loop-map__wire--accept" d="M 90 330 V 352 H 24 V 45 H 54" marker-end="url(#narrow-arrow-strong)"/>
+              <path class="loop-map__wire loop-map__wire--reject" d="M 186 330 V 356" marker-end="url(#narrow-arrow)"/>
+              <path class="loop-map__verdict" d="M 292 269 V 303 H 222" marker-end="url(#narrow-arrow-judge)"/>
+
+              <text class="loop-map__micro loop-map__micro--start loop-map__micro--strong" x="30" y="370">ACCEPT</text>
+              <text class="loop-map__micro loop-map__micro--start" x="30" y="384">NEW BASELINE</text>
+              <text class="loop-map__micro" x="186" y="374">REJECT</text>
+              <text class="loop-map__micro" x="186" y="388">REVERT</text>
+              <text class="loop-map__micro loop-map__micro--judge" x="256" y="296">VERDICT</text>
+
+              <g class="loop-map__step">
+                <rect x="58" y="18" width="160" height="54" rx="7"/>
+                <text class="loop-map__num" x="72" y="42">01</text>
+                <text class="loop-map__label" x="94" y="42">Baseline</text>
+                <text class="loop-map__detail" x="72" y="61">best version so far</text>
+              </g>
+              <g class="loop-map__step">
+                <rect x="58" y="104" width="160" height="54" rx="7"/>
+                <text class="loop-map__num" x="72" y="128">02</text>
+                <text class="loop-map__label" x="94" y="128">Mutate</text>
+                <text class="loop-map__detail" x="72" y="147">change one surface</text>
+              </g>
+              <g class="loop-map__step">
+                <rect x="58" y="190" width="160" height="54" rx="7"/>
+                <text class="loop-map__num" x="72" y="214">03</text>
+                <text class="loop-map__label" x="94" y="214">Evaluate</text>
+                <text class="loop-map__detail" x="72" y="233">hold conditions fixed</text>
+              </g>
+              <g class="loop-map__step">
+                <rect x="58" y="276" width="160" height="54" rx="7"/>
+                <text class="loop-map__num" x="72" y="300">04</text>
+                <text class="loop-map__label" x="94" y="300">Gate</text>
+                <text class="loop-map__detail" x="72" y="319">promote or revert</text>
+              </g>
+
+              <circle class="loop-map__halo" cx="292" cy="213" r="64"/>
+              <circle class="loop-map__judge" cx="292" cy="213" r="56"/>
+              <text class="loop-map__judge-kicker" x="292" y="192">PROTECTED</text>
+              <text class="loop-map__judge-title" x="292" y="220">Judge</text>
+              <text class="loop-map__judge-detail" x="292" y="237">scores and decides</text>
+            </svg>
+          </div>
+          <p class="hero-caption">The outer loop is easy to automate. The center is the real system: a judge the candidate cannot edit, deciding whether a change becomes the next baseline. <a href="chapters/ch01.html">From Chapter 1</a></p>
+        </figure>
+      </section>
+    </div>
+
+    <section class="section" id="chapters" aria-labelledby="chapters-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="chapters-title">Chapters</h2>
+          <p>Start with a map of the field, build the loop in Python, then take a working system apart.</p>
         </div>
-        <h2 id="thesis-title">Every self-improving system reduces to one loop.</h2>
-        <div class="equation" role="img" aria-label="Propose a change, evaluate it, keep it only if proved">
-          <span>propose(change)</span>
-          <b aria-hidden="true">→</b>
-          <span>evaluate(change)</span>
-          <b aria-hidden="true">→</b>
-          <span>keep(if proved)</span>
-        </div>
-        <p>The loop is easy to build. The hard part is a judge the system cannot edit, persuade, or quietly route around.</p>
-      </aside>
+
+        <ol class="chapter-track">
+          <li>
+            <a href="chapters/ch01.html">
+              <span class="node" aria-hidden="true">01</span>
+              <span class="chapter-time">12 min read</span>
+              <strong>The State of Recursive Self-Improvement</strong>
+              <span class="chapter-desc">Map the field to one shared loop, and see where evaluation breaks down under optimization pressure.</span>
+            </a>
+          </li>
+          <li>
+            <a href="chapters/ch02.html">
+              <span class="node" aria-hidden="true">02</span>
+              <span class="chapter-time">50 min read</span>
+              <strong>Build Your First Agent Improvement Loop</strong>
+              <span class="chapter-desc">Turn a repeated failure into a runnable Python system with deterministic evaluation, memory, anti-cheating audits, and a cost meter. Seven parts and a notebook.</span>
+            </a>
+          </li>
+          <li>
+            <a href="chapters/ch03.html">
+              <span class="node" aria-hidden="true">03</span>
+              <span class="chapter-time">20 min read</span>
+              <strong>Anatomy of a Recursive Self-Improvement System</strong>
+              <span class="chapter-desc">Separate the mutable artifact, the improvement engine, the evidence ledger, and the protected promotion gate.</span>
+            </a>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section class="chapters section-shell" id="chapters" aria-labelledby="chapters-title">
-      <header class="section-header compact">
-        <p>01 / Reading path</p>
-        <h2 id="chapters-title">Read the chapters</h2>
-      </header>
+    <section class="section section-surface" id="research" aria-labelledby="research-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="research-title">Research notes</h2>
+          <p>Twenty-one close readings of what each system changes, how it measures progress, and what its results actually establish.</p>
+        </div>
 
-      <div class="chapter-list">
-        <a href="chapters/ch01.html">
-          <span class="item-number">01</span>
-          <div>
-            <h3>The State of Recursive Self-Improvement</h3>
-            <p>Map the field to a common loop and locate the evaluation problem at its center.</p>
+        <div class="notes">
+          <!-- Keep these lists in sync with the research section in assets/sidebar.js. -->
+          <div class="picks">
+            <p class="panel-eyebrow">If you read only three</p>
+            <a class="pick" href="papers/autoresearch.html">
+              <span class="chip">Research loops</span>
+              <strong>autoresearch</strong>
+              <span class="pick-desc">Andrej Karpathy’s overnight loop edits one training file and keeps only the changes that improve a fixed validation metric.</span>
+            </a>
+            <a class="pick" href="papers/reasoningbank.html">
+              <span class="chip">Memory</span>
+              <strong>ReasoningBank</strong>
+              <span class="pick-desc">How reusable strategies are distilled from both successful and failed agent trajectories, without weight updates.</span>
+            </a>
+            <a class="pick" href="papers/cl-bench.html">
+              <span class="chip">Evaluation</span>
+              <strong>CL-BENCH</strong>
+              <span class="pick-desc">A no-learning control that separates what an agent actually learned from what its base model already knew.</span>
+            </a>
           </div>
-          <span class="item-meta">12 min · Survey</span>
-          <span class="item-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="chapters/ch02.html">
-          <span class="item-number">02</span>
-          <div>
-            <h3>Build Your First Agent Improvement Loop</h3>
-            <p>Turn a repeated failure into a small system you can run, measure, and inspect.</p>
+
+          <div class="index">
+            <div class="index-col">
+              <section class="index-group" aria-labelledby="group-harness">
+                <h3 id="group-harness">Harness <span>9</span></h3>
+                <p>Prompts, tools, skills, and scaffold code</p>
+                <ul>
+                  <li><a href="papers/meta-harness.html"><span class="num">01</span>Meta-Harness</a></li>
+                  <li><a href="papers/agentic-harness-engineering.html"><span class="num">02</span>Agentic Harness Engineering</a></li>
+                  <li><a href="papers/life-harness.html"><span class="num">03</span>LIFE-HARNESS</a></li>
+                  <li><a href="papers/skillopt.html"><span class="num">04</span>SkillOpt</a></li>
+                  <li><a href="papers/scaling-laws-harnesses.html"><span class="num">05</span>Scaling Laws for Harnesses</a></li>
+                  <li><a href="papers/self-harness.html"><span class="num">06</span>Self-Harness</a></li>
+                  <li><a href="papers/harnessx.html"><span class="num">07</span>HarnessX: Harness Foundry</a></li>
+                  <li><a href="papers/harness-handbook.html"><span class="num">08</span>Harness Handbook</a></li>
+                  <li><a href="papers/recursive-harness-self-improvement.html"><span class="num">09</span>Recursive Harness Self-Improvement</a></li>
+                </ul>
+              </section>
+            </div>
+            <div class="index-col">
+              <section class="index-group" aria-labelledby="group-memory">
+                <h3 id="group-memory">Memory <span>4</span></h3>
+                <p>Stored experience, distilled rules, and evolving context</p>
+                <ul>
+                  <li><a href="papers/reasoningbank.html"><span class="num">10</span>ReasoningBank</a></li>
+                  <li><a href="papers/alma.html"><span class="num">11</span>ALMA: Meta-learned Memory</a></li>
+                  <li><a href="papers/fluxmem.html"><span class="num">12</span>FluxMem: Evolving Memory</a></li>
+                  <li><a href="papers/crsi-memory.html"><span class="num">13</span>Self-Improvement Memory</a></li>
+                </ul>
+              </section>
+              <section class="index-group" aria-labelledby="group-weights">
+                <h3 id="group-weights">Model weights <span>2</span></h3>
+                <p>Training on self-generated data, and joint harness and weight loops</p>
+                <ul>
+                  <li><a href="papers/agent0.html"><span class="num">14</span>Agent0</a></li>
+                  <li><a href="papers/sia.html"><span class="num">15</span>SIA: Harness &amp; Weight Updates</a></li>
+                </ul>
+              </section>
+            </div>
+            <div class="index-col">
+              <section class="index-group" aria-labelledby="group-loops">
+                <h3 id="group-loops">Research loops <span>3</span></h3>
+                <p>Agents running end-to-end empirical ML research</p>
+                <ul>
+                  <li><a href="papers/autoresearch.html"><span class="num">16</span>autoresearch</a></li>
+                  <li><a href="papers/bilevel-autoresearch.html"><span class="num">17</span>Bilevel Autoresearch</a></li>
+                  <li><a href="papers/aide2.html"><span class="num">18</span>AIDE²: Net-positive RSI</a></li>
+                </ul>
+              </section>
+              <section class="index-group" aria-labelledby="group-evaluation">
+                <h3 id="group-evaluation">Evaluation <span>3</span></h3>
+                <p>Benchmarks, gain protocols, and anti-cheating measurements</p>
+                <ul>
+                  <li><a href="papers/posttrainbench.html"><span class="num">19</span>PostTrainBench</a></li>
+                  <li><a href="papers/meta-agent-challenge.html"><span class="num">20</span>Meta-Agent Challenge</a></li>
+                  <li><a href="papers/cl-bench.html"><span class="num">21</span>Continual Learning Bench</a></li>
+                </ul>
+              </section>
+            </div>
           </div>
-          <span class="item-meta">Tutorial · Code</span>
-          <span class="item-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="chapters/ch03.html">
-          <span class="item-number">03</span>
-          <div>
-            <h3>Anatomy of a Recursive Self-Improvement System</h3>
-            <p>Separate the worker, writer, judge, and gate; then improve from failure traces.</p>
-          </div>
-          <span class="item-meta">System design</span>
-          <span class="item-arrow" aria-hidden="true">↗</span>
-        </a>
+        </div>
       </div>
     </section>
-
-    <section class="research section-shell" id="research" aria-labelledby="research-title">
-      <header class="section-header">
-        <p>02 / Research index</p>
-        <h2 id="research-title">Notes from the active literature</h2>
-        <p class="section-summary">Each note asks the same questions: what changed, who judged it, what improved, and which conclusion the evidence does not yet support.</p>
-      </header>
-
-      <div class="research-list" role="list">
-        <a href="papers/autoresearch.html" role="listitem">
-          <span class="paper-id">R·01</span>
-          <div><h3>autoresearch</h3><p>A minimal autonomous research loop over one editable training file.</p></div>
-          <span class="paper-topic">Code evolution</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="papers/reasoningbank.html" role="listitem">
-          <span class="paper-id">R·02</span>
-          <div><h3>ReasoningBank</h3><p>Distilling useful strategies from successful and failed trajectories.</p></div>
-          <span class="paper-topic">Memory</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="papers/life-harness.html" role="listitem">
-          <span class="paper-id">R·08</span>
-          <div><h3>LIFE-HARNESS</h3><p>Adapting the interface around a model from execution failures.</p></div>
-          <span class="paper-topic">Harness</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="papers/sia.html" role="listitem">
-          <span class="paper-id">R·10</span>
-          <div><h3>SIA</h3><p>Co-optimizing the agent harness and underlying model weights.</p></div>
-          <span class="paper-topic">Harness + weights</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="papers/cl-bench.html" role="listitem">
-          <span class="paper-id">R·14</span>
-          <div><h3>CL-BENCH</h3><p>Measuring whether an agent actually learned beyond its base model.</p></div>
-          <span class="paper-topic">Evaluation</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a href="papers/harnessx.html" role="listitem">
-          <span class="paper-id">R·16</span>
-          <div><h3>HarnessX</h3><p>Treating the agent harness as a composable, evolvable object.</p></div>
-          <span class="paper-topic">Harness evolution</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div>
-      <strong>The RSI Book</strong>
-      <span>An open book on recursive self-improvement.</span>
+  <footer class="colophon">
+    <div class="frame colophon-inner">
+      <div>
+        <p class="colophon-title">The RSI Book</p>
+        <p class="colophon-text">Written by Pratik Bhavsar and released under the MIT License. Plain HTML with no build step; the code and the notebook are on GitHub.</p>
+      </div>
+      <div class="colophon-actions">
+        <a class="button button-primary" href="chapters/ch01.html">Start reading</a>
+        <a class="button" href="https://github.com/bhavsarpratik/rsi">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <nav aria-label="Footer navigation">
-      <a href="chapters/ch01.html">Read</a>
-      <a href="#research">Research</a>
-      <a href="https://github.com/bhavsarpratik/rsi" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
   </footer>
 </body>
 </html>
