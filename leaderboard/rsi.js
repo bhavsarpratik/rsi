@@ -107,7 +107,7 @@ function renderInsights() {
     exp.E1?.signals?.valuation?.rho != null && { title: "Valuation is belief, not proof", body: `Valuation per person is the best money signal we have, and it still barely agrees with loop evidence (ρ = ${exp.E1.signals.valuation.rho.toFixed(2)} across ${exp.E1.signals.valuation.n} startups). ${exp.E1.signals.valuation.top} tops it with no public loop at all. The belief-vs-evidence chart shows where the two disagree.` },
     { title: "The top of the board rests on self-report", body: `${topClaim} of the ten highest-scoring startups lose more than 15 points if only independently checkable evidence counts. The loop is mostly claimed, not yet shown.` },
     (mix.superlinear || mix.linear || mix.sublinear) && { title: "Compounding teams are rare", body: `Of the companies with dated revenue and headcount, ${mix.superlinear || 0} are superlinear (revenue per person up 50%+ a year), ${mix.linear || 0} linear and ${mix.sublinear || 0} sublinear.` },
-    exp.E9?.stockVsIndex?.rho != null && { title: "Stock prices cannot see the loop", body: `Among listed companies, loop evidence and one-year stock return correlate at ρ = ${exp.E9.stockVsIndex.rho.toFixed(2)}. Revenue per person from filings is the cleaner public signal.` },
+    exp.E9?.stockVsIndex?.rho != null && { title: "Stock prices cannot see the loop", body: `Among public companies, loop evidence and one-year stock return correlate at ρ = ${exp.E9.stockVsIndex.rho.toFixed(2)}. Revenue per person from filings is the cleaner public signal.` },
   ].filter(Boolean);
   const curated = state.db.insights || [];
   $("[data-insights]").innerHTML = [...curated, ...computed].slice(0, 4).map((i) => `
@@ -349,7 +349,7 @@ function renderBoard({ animate = false } = {}) {
     const v = (r) => perPerson(r.company, state.per) ?? -1;
     shownRanked = [...shownRanked].sort((a, b) => v(b) - v(a));
   }
-  $("[data-result-line]").textContent = `${shownRanked.length} of ${ranked.length} ranked ${state.tab} companies shown${shownWatch.length ? `, plus ${shownWatch.length} on the watchlist` : ""}.${state.sort === "per" ? ` Sorted by ${perLabel().toLowerCase()}; the numbers stay the RSI rank.` : ""}`;
+  $("[data-result-line]").textContent = `${shownRanked.length} of ${ranked.length} ranked ${state.tab === "listed" ? "public" : "private"} companies shown${shownWatch.length ? `, plus ${shownWatch.length} on the watchlist` : ""}.${state.sort === "per" ? ` Sorted by ${perLabel().toLowerCase()}; the numbers stay the RSI rank.` : ""}`;
   $("[data-per-label]").textContent = perLabel();
   $$("[data-sort]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
   $$("[data-per]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.per === state.per));

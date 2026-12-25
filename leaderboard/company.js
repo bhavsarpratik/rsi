@@ -125,7 +125,7 @@ async function main() {
     <tr><th scope="row">${label}</th><td class="num">${mval(k, m[k].value)}</td><td><span class="grade" data-g="${m[k].grade || "D"}">${m[k].grade || "?"}</span></td><td>${fmtDate(m[k].date)}</td><td><a class="src" href="${esc(m[k].url)}" target="_blank" rel="noopener">Source</a>${m[k].note ? `<small>${esc(m[k].note)}</small>` : ""}</td></tr>`).join("");
 
   host.innerHTML = `
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="${href(`../leaderboard.html?tab=${tab}`)}">RSI Index</a> / <a href="${href(`../leaderboard.html?tab=${tab}`)}">${c.listed ? "Listed" : "Unlisted"}</a> / <span aria-current="page">${esc(c.name)}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${href(`../leaderboard.html?tab=${tab}`)}">RSI Index</a> / <a href="${href(`../leaderboard.html?tab=${tab}`)}">${c.listed ? "Public companies" : "Private & startups"}</a> / <span aria-current="page">${esc(c.name)}</span></nav>
     <header class="profile-head">
       <div>
         <h1 class="profile-title">${esc(c.name)}${c.ticker ? ` <small>${esc(c.exchange ? `${c.exchange}: ` : "")}${esc(c.ticker)}</small>` : ""}</h1>

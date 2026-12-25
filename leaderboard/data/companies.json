@@ -4,11 +4,11 @@
  "changelog": [
   {
    "date": "2026-12-24",
-   "text": "Valuation per person replaced funding per person as the belief signal inside the leverage pillar (still at most 60%, still gated by loop evidence). Listed companies' reported revenue now counts there too. The board gained a sortable money-per-person column (valuation or revenue), and the belief-vs-evidence chart moved to the top of the page."
+   "text": "Valuation per person replaced funding per person as the belief signal inside the leverage pillar (still at most 60%, still gated by loop evidence). Public companies' reported revenue now counts there too. The board gained a sortable money-per-person column (valuation or revenue), and the belief-vs-evidence chart moved to the top of the page."
   },
   {
    "date": "2026-12-20",
-   "text": "Method v2: 178 companies (137 unlisted, 41 listed), split into tabs. Added revenue-per-person trajectories (superlinear, linear, sublinear) with 12-month projections, a page per company with the reasoning behind each verdict, 13 curated startup lists for cross-checking, and stress tests E9–E11 on listed companies. Stock returns since an IPO under a year old are kept apart from one-year returns."
+   "text": "Method v2: 178 companies (137 private, 41 public), split into tabs. Added revenue-per-person trajectories (superlinear, linear, sublinear) with 12-month projections, a page per company with the reasoning behind each verdict, 13 curated startup lists for cross-checking, and stress tests E9–E11 on public companies. Stock returns since an IPO under a year old are kept apart from one-year returns."
   },
   {
    "date": "2026-12-20",

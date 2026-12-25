@@ -18,7 +18,7 @@ if (errors.length) {
   console.error(`✗ ${errors.length} data errors:\n  ` + errors.join("\n  "));
   process.exit(1);
 }
-console.log(`✓ ${allCompanies.length} companies valid; ranking ${companies.length} unlisted (${companies.filter((c) => c.status === "removed").length} removed)\n`);
+console.log(`✓ ${allCompanies.length} companies valid; ranking ${companies.length} private (${companies.filter((c) => c.status === "removed").length} removed)\n`);
 
 const NAME = Object.fromEntries(allCompanies.map((c) => [c.id, c.name]));
 const nm = (id) => NAME[id] || id;
@@ -51,7 +51,7 @@ const VERDICTS = {
   E6: "Bands are drawn under every rank. Mid-table order depends on the weights; the top three do not.",
   E7: "v0 failed: a rumor-only science lab ranked as adjacent. v1 requires partial-loop evidence first.",
   E8: "Companies that fall here carry a 'Hangs on one item' flag on the board.",
-  E9: "Stock prices are narrative; revenue per head from filings is the clean public signal. The listed tab ranks on both.",
+  E9: "Stock prices are narrative; revenue per head from filings is the clean public signal. The Public companies tab ranks on both.",
   E10: "Trajectory is shown next to the index, never folded into it: revenue says a team is lean, not that its AI improves AI.",
   E11: "Every company with two dated revenue and headcount points gets a class; the rest say so.",
 };
@@ -84,7 +84,7 @@ const signalStats = Object.fromEntries(Object.entries(signals).map(([k, f]) => {
 }));
 const sLine = Object.entries(signalStats).map(([k, v]) => `${k} per person ρ = ${v.rho?.toFixed(2)} (n=${v.n}, ${v.watchInTop8} of its top 8 have no evidence)`).join("; ");
 log("E1 · Money per person vs loop evidence",
-  `Rank correlation with the RSI Index across unlisted companies with data: ${sLine}. Valuation per person is the strongest money signal and still puts ${signalStats.valuation.top} first.`,
+  `Rank correlation with the RSI Index across private companies with data: ${sLine}. Valuation per person is the strongest money signal and still puts ${signalStats.valuation.top} first.`,
   { rho: signalStats.valuation.rho, signals: signalStats });
 
 // E2. Pillar ablations: which pillar actually moves the ranking?
@@ -173,7 +173,7 @@ const e9a = spearman(lr.map((x) => [x.r.index, x.stock]));
 const e9b = spearman(lr.map((x) => [x.r.index, x.t.perHeadGrowth]));
 const e9c = spearman(lr.map((x) => [x.stock, x.t.perHeadGrowth]));
 log("E9 · Can stock prices or revenue see RSI?",
-  `Among listed companies: index vs 1-year stock return ${fmtRho(e9a)}; index vs revenue-per-head growth ${fmtRho(e9b)}; stock return vs revenue-per-head growth ${fmtRho(e9c)}.`,
+  `Among public companies: index vs 1-year stock return ${fmtRho(e9a)}; index vs revenue-per-head growth ${fmtRho(e9b)}; stock return vs revenue-per-head growth ${fmtRho(e9c)}.`,
   { stockVsIndex: e9a, perHeadVsIndex: e9b, stockVsPerHead: e9c });
 
 // E10. Do research loops show up in revenue per head? Compare trajectory by tier across every company with data.

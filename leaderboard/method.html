@@ -77,7 +77,7 @@
         The index asks whether AI runs the research loop. Trajectory asks a business question: is each person's
         output compounding? It uses revenue per person, annualized, between the latest revenue point and the earliest
         one six to 36 months before it. Headcount is interpolated on a log scale to the same dates and is never
-        stretched more than 12 months past a real data point. The same test works for listed companies, using
+        stretched more than 12 months past a real data point. The same test works for public companies, using
         reported revenue and employees.
       </p>
       <dl class="tiers" data-trajectories></dl>
@@ -91,7 +91,7 @@
       </p>
       <p class="stress-lede">
         The 12-month projection assumes growth halves, because fast growth reverts. The band runs from a quarter to
-        three quarters of the trend. It is a projection, not a forecast. Stock price is shown for listed companies
+        three quarters of the trend. It is a projection, not a forecast. Stock price is shown for public companies
         but never scored: over one year it tracks rates and sentiment more than output per person.
       </p>
     </section>
@@ -129,7 +129,7 @@
         <ol>
           <li>Add one file, <code>rsi/data/companies/&lt;id&gt;.json</code>, with metrics, dated series and graded evidence. Every item needs a source URL, a date and a grade. Write an <code>rsi_note</code>: the verdict, what is missing and what to watch.</li>
           <li>Run <code>node rsi/tools/build.mjs</code>. It rejects missing sources, matches the company against the curated lists, rebuilds the bundle and reruns every stress test.</li>
-          <li>Add a line to the update log in <code>rsi/data/meta.json</code>. To remove a company, set <code>"status": "removed"</code> with a reason; it stays listed below the board.</li>
+          <li>Add a line to the update log in <code>leaderboard/data/meta.json</code>. To remove a company, set <code>"status": "removed"</code> with a reason; it stays listed below the board.</li>
         </ol>
       </div>
     </section>

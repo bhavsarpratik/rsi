@@ -42,5 +42,5 @@ try {
 
 writeFileSync(join(dataDir, "companies.json"), JSON.stringify({ ...meta, companies }, null, 1));
 const listed = companies.filter((c) => c.listed).length;
-console.log(`✓ Bundled ${companies.length} companies (${companies.length - listed} unlisted, ${listed} listed)\n`);
+console.log(`✓ Bundled ${companies.length} companies (${companies.length - listed} private, ${listed} public)\n`);
 await import("./experiments.mjs");

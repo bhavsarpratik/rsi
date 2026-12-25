@@ -3,7 +3,7 @@
   "experiments": [
     {
       "name": "E1 · Money per person vs loop evidence",
-      "finding": "Rank correlation with the RSI Index across unlisted companies with data: valuation per person ρ = 0.15 (n=45, 3 of its top 8 have no evidence); funding per person ρ = 0.13 (n=50, 4 of its top 8 have no evidence); revenue per person ρ = 0.10 (n=30, 5 of its top 8 have no evidence). Valuation per person is the strongest money signal and still puts Safe Superintelligence first.",
+      "finding": "Rank correlation with the RSI Index across private companies with data: valuation per person ρ = 0.15 (n=45, 3 of its top 8 have no evidence); funding per person ρ = 0.13 (n=50, 4 of its top 8 have no evidence); revenue per person ρ = 0.10 (n=30, 5 of its top 8 have no evidence). Valuation per person is the strongest money signal and still puts Safe Superintelligence first.",
       "verdict": "Valuation per person replaced funding per person as the belief signal: it covers loss-making labs and agrees with evidence a little more. It counts as 60% of leverage, only as far as AI is shown doing the work, and is shown beside the score rather than ranked.",
       "rho": 0.15111989459815547,
       "signals": {
@@ -816,8 +816,8 @@
     },
     {
       "name": "E9 · Can stock prices or revenue see RSI?",
-      "finding": "Among listed companies: index vs 1-year stock return ρ = 0.00 (n=36); index vs revenue-per-head growth ρ = 0.07 (n=34); stock return vs revenue-per-head growth ρ = 0.15 (n=33).",
-      "verdict": "Stock prices are narrative; revenue per head from filings is the clean public signal. The listed tab ranks on both.",
+      "finding": "Among public companies: index vs 1-year stock return ρ = 0.00 (n=36); index vs revenue-per-head growth ρ = 0.07 (n=34); stock return vs revenue-per-head growth ρ = 0.15 (n=33).",
+      "verdict": "Stock prices are narrative; revenue per head from filings is the clean public signal. The Public companies tab ranks on both.",
       "stockVsIndex": {
         "rho": 0.004890604890604888,
         "n": 36
