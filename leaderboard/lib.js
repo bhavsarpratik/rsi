@@ -1,4 +1,4 @@
-// Shared helpers for the RSI Index pages (results, company, method, forecast). Paths resolve against this file's folder, leaderboard/.
+// Shared helpers for the RSI Leaderboard pages (results, company, method, forecast). Paths resolve against this file's folder, leaderboard/.
 import { GENERATION_TESTS, GRADES, STAGES, bestGrade } from "./score.js";
 
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -156,7 +156,7 @@ export const NAV = (active) => `
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="logo" href="${href("../index.html")}" aria-label="The RSI Book home"><span class="logo-mark" aria-hidden="true">/</span><span>The RSI Book</span></a>
-      <nav class="nav-links" aria-label="RSI Index">
+      <nav class="nav-links" aria-label="RSI Leaderboard">
         <a href="${href("../leaderboard.html")}"${active === "results" ? ' aria-current="page"' : ""}>Results</a>
                 <a href="${href("./forecast.html")}"${active === "forecast" ? ' aria-current="page"' : ""}>Forecast</a>
         <a href="${href("./method.html")}"${active === "method" ? ' aria-current="page"' : ""}>Method</a>

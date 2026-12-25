@@ -1,4 +1,4 @@
-# RSI Index data schema (v2)
+# RSI Leaderboard data schema (v2)
 
 One JSON file per company in `rsi/data/companies/<id>.json`. `node rsi/tools/build.mjs` validates them, bundles them into `rsi/data/companies.json` for the page, and reruns the stress tests.
 

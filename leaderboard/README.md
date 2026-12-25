@@ -1,4 +1,4 @@
-# RSI Index
+# RSI Leaderboard
 
 A public-evidence leaderboard of AI companies, ranked on how much of the AI research loop their AI already runs, with a second view on whether each person's output is compounding. Served at `/leaderboard.html` on thersibook.com, beside the RSI Book.
 
@@ -6,7 +6,7 @@ A public-evidence leaderboard of AI companies, ranked on how much of the AI rese
 
 | Path | What it shows |
 |---|---|
-| `/leaderboard.html` | Results: the board (unlisted and listed tabs, top 15 with Show all, filters, sort by RSI Index or money per person), the 2x2s, loop coverage, takeaways and breakdown charts |
+| `/leaderboard.html` | Results: the board (Private & startups and Public companies tabs, top 15 with Show all, filters, sort by RSI Index or money per person), the 2x2s, loop coverage, takeaways and breakdown charts |
 | `/leaderboard/company.html?id=<id>` | One company: verdict, what is missing, what to watch, tier gates, score breakdown, revenue and headcount charts, every graded source |
 | `/leaderboard/method.html` | Pillars, grades, tier gates, trajectory classes, stress tests, curated lists, update log |
 | `/leaderboard/forecast.html` | Frontier indicators with projections, and what others forecast |

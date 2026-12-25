@@ -1,4 +1,4 @@
-// RSI Index scoring engine. Pure functions, no DOM: runs in the browser and in Node.
+// RSI Leaderboard scoring engine (computes the RSI Index). Pure functions, no DOM: runs in the browser and in Node.
 // One source of truth for the page (rsi/rsi.js) and the experiments (rsi/tools/experiments.mjs).
 
 // Evidence grades. A claim is worth only as much as you can check it.

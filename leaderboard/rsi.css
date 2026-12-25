@@ -1,4 +1,4 @@
-/* RSI Index. Builds on base.css tokens (copied from pratik.ai/site.css). */
+/* RSI Leaderboard. Builds on base.css tokens (copied from pratik.ai/site.css). */
 .rsi { --tier-strong: #ff825e; --tier-partial: #e8b58f; --tier-speculative: #8f8276; --tier-adjacent: #7fa6a0; }
 .rsi .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rsi h2 { font: 600 clamp(30px, 4vw, 52px)/1 var(--display); letter-spacing: -0.045em; margin: 0; }
