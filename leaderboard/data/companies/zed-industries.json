@@ -1,0 +1,82 @@
+{
+  "id": "zed-industries",
+  "name": "Zed Industries",
+  "url": "https://zed.dev",
+  "hq": "Boulder, US",
+  "region": "US",
+  "founded": "2021",
+  "founders": "Nathan Sobo and team behind GitHub's Atom editor",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Zed makes a fast open-source code editor with built-in AI agents and real-time collaboration. It is a tool for humans and agents to write code together; it trains no model and publishes no share of its own code written by agents. Not RSI, and the smallest commercial footprint in this group (Dealroom estimates under $1M revenue).",
+    "missing": "Any revenue disclosure or measured share of Zed's own code written by its agents.",
+    "watch_for": "A new round after the Aug 2025 Sequoia-led Series B, or a paid-plan revenue figure."
+  },
+  "one_liner": "Open-source AI code editor from Atom's creators; Sequoia-led $32M Series B. Tool for coders, no model loop, not RSI.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 42000000,
+      "date": "2025-08-20",
+      "url": "https://dealroom.co/companies/zed/",
+      "grade": "D",
+      "note": "$32M Series B (Sequoia) plus $10M Series A; 'over $42M' total"
+    },
+    "valuation_usd": {
+      "value": 128000000,
+      "date": "2025-08",
+      "url": "https://dealroom.co/companies/zed/",
+      "grade": "D",
+      "note": "Dealroom figure for Series B"
+    },
+    "headcount": {
+      "value": 57,
+      "date": "2026",
+      "url": "https://dealroom.co/companies/zed/",
+      "grade": "D",
+      "note": "Dealroom; +46% over one year"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2023-03",
+        "value": 10000000,
+        "url": "https://dealroom.co/companies/zed/",
+        "grade": "D",
+        "note": "Series A at $40M valuation"
+      },
+      {
+        "date": "2025-08",
+        "value": 42000000,
+        "url": "https://dealroom.co/companies/zed/",
+        "grade": "D",
+        "note": "After Series B"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Zed is a released open-source editor with built-in agent features.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/companies/zed/",
+      "date": "2026"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Dealroom lists revenue under $1M and no company figure exists, so commercial traction is unproven.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/companies/zed/",
+      "date": "2026"
+    }
+  ]
+}

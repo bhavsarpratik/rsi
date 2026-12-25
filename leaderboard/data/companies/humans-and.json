@@ -1,0 +1,56 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "humans-and",
+  "name": "Humans&",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Georges Harik (early Google) with alumni of Anthropic, xAI and Google",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Human-centric AI lab building models for people to collaborate; $480M seed at $4.48B, no public loop evidence.",
+  "rsi_note": {
+    "verdict": "Humans& is a well-funded lab building AI to help people collaborate, an explicitly human-in-the-loop pitch. It has published no evidence of AI doing its research, training or evaluation, so it sits on the watchlist. Its significance is capital: one of the largest seed rounds ever, at a $4.48B valuation.",
+    "missing": "A released model or paper, and any statement on how much of its R&D is automated.",
+    "watch_for": "Its first model or product release."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 480000000,
+      "date": "2026-01-20",
+      "url": "https://techcrunch.com/2026/01/20/humans-a-human-centric-ai-startup-founded-by-anthropic-xai-google-alums-raised-480m-seed-round",
+      "grade": "C",
+      "note": "Seed led by SV Angel and Georges Harik"
+    },
+    "valuation_usd": {
+      "value": 4480000000,
+      "date": "2026-01-20",
+      "url": "https://siliconangle.com/2026/01/20/newly-launched-ai-startup-humans-raises-480m-round-backed-nvidia-gv/",
+      "grade": "C"
+    },
+    "headcount": {
+      "value": 20,
+      "date": "2026-01-20",
+      "url": "https://siliconangle.com/2026/01/20/newly-launched-ai-startup-humans-raises-480m-round-backed-nvidia-gv/",
+      "grade": "C",
+      "note": "About 20 employees at announcement"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Pitch is AI that helps people work together, like an AI messaging app; no published model, paper or automation claim.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/01/20/newly-launched-ai-startup-humans-raises-480m-round-backed-nvidia-gv/",
+      "date": "2026-01-20"
+    }
+  ]
+}

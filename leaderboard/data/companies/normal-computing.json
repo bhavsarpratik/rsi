@@ -1,0 +1,76 @@
+{
+  "id": "normal-computing",
+  "name": "Normal Computing",
+  "url": "https://normalcomputing.com",
+  "founders": "Faris Sbahi (CEO, ex-Google X), with co-founders from Google Brain, Palantir and X",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "one_liner": "Sells AI chip-design software to top chipmakers and says it uses the same tools to build its own AI chips. How much AI did is not shown.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 85000000,
+      "date": "2026-03-25",
+      "url": "https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/",
+      "grade": "B",
+      "note": "'More than $85M' total, including a $50M round led by Samsung Catalyst"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Says Normal EDA is used by half of the world's top 10 chip design firms (unnamed) and gets custom silicon to market 2x faster.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/",
+      "date": "2026-03-25"
+    },
+    {
+      "signal": "claim",
+      "grade": "B",
+      "text": "Taped out CN101, billed as the first thermodynamic computing chip, for AI inference. No source says its AI tools designed it.",
+      "source": "Normal Computing blog",
+      "url": "https://normalcomputing.com/blog/normal-computing-announces-tape-out-of-worlds-first-thermodynamic-computing-chip",
+      "date": "2025-08"
+    },
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Fortune reports it uses its own chip-design software internally to build its experimental AI hardware. No detail on how much the AI did.",
+      "source": "Fortune",
+      "url": "https://fortune.com/2026/03/25/normal-computing-raises-50m-from-samsung-catalyst-ai-chip-costs-power-demands/",
+      "date": "2026-03-25"
+    }
+  ],
+  "listed": false,
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2022",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2023-06-13",
+        "value": 8500000,
+        "url": "https://prnewswire.com/news-releases/normal-computing-raises-8-5m-in-seed-funding-to-enable-ai-solutions-for-critical-enterprise-and-government-applications-301849058.html",
+        "grade": "B",
+        "note": "Seed led by Celesta Capital and First Spark Ventures; closed January 2023"
+      },
+      {
+        "date": "2026-03-25",
+        "value": 85000000,
+        "url": "https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/",
+        "grade": "B",
+        "note": "'More than $85M' after a $50M round led by Samsung Catalyst"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Normal Computing sells AI software that helps engineers design and verify chips, which it says more than half of the top 10 chip companies use, and it has taped out its own experimental AI chip (CN101, a 'thermodynamic' inference chip). In March 2026 Fortune reported that it uses its own design software internally to build that hardware, which is the rough shape of AI helping build AI hardware. It is still weak evidence of a loop: the company has not said what share of the chip its AI designed, and CN101 targets running models rather than training them.",
+    "missing": "A disclosure of how much of a Normal chip its AI tools designed, or a chip that is then used to train or run its own models.",
+    "watch_for": "A second tapeout or first silicon results for a Normal chip, with the role of its AI tools described."
+  }
+}

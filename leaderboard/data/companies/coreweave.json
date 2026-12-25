@@ -1,0 +1,102 @@
+{
+  "id": "coreweave",
+  "name": "CoreWeave",
+  "url": "https://www.coreweave.com",
+  "listed": true,
+  "ticker": "CRWV",
+  "exchange": "NASDAQ",
+  "hq": "Livingston, USA",
+  "region": "US",
+  "founded": "2017",
+  "founders": "Michael Intrator, Brian Venturo, Brannin McBee (ex-commodities traders)",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "CoreWeave rents GPU clusters to AI labs, so it sells the compute that recursive loops consume, but nothing it does is itself self-improving. Revenue per employee is very high (about $2.3M in 2025) because the business is capital-intensive: the output comes from GPUs and debt, not from staff. Headcount more than doubled in 2025.",
+    "missing": "Not applicable as an RSI candidate; evidence of AI running its own data center operations would be relevant.",
+    "watch_for": "The fiscal 2026 10-K: backlog, debt load and headcount growth."
+  },
+  "one_liner": "GPU cloud renting compute to OpenAI and other labs; revenue $5.1B in 2025 with 2,189 staff. Capital-heavy, not an AI loop.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 9885904000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: FY2025 + 2026 YTD - 2025 YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 2189,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 31250000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/coreweave/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -43.0,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/CRWV/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2024-12",
+        "value": 1915000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 5131000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 9885904000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: FY2025 + 2026 YTD - 2025 YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-12",
+        "value": 881,
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525067651/d899798d424b4.htm",
+        "grade": "A",
+        "note": "IPO prospectus (424B4)"
+      },
+      {
+        "date": "2025-12",
+        "value": 2189,
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount grew from 881 (Dec 2024) to 2,189 (Dec 2025); revenue scales with GPU capex, not with an internal AI loop.",
+      "source": "CoreWeave 2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "date": "2026-03-02"
+    }
+  ]
+}

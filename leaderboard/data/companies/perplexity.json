@@ -1,0 +1,84 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "perplexity",
+  "name": "Perplexity",
+  "url": "https://www.perplexity.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Aravind Srinivas (ex-OpenAI, DeepMind), Denis Yarats, Johnny Ho, Andy Konwinski",
+  "domain": "Search & knowledge",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "AI answer engine and browser, estimated at about $1B annualized revenue by Nov 2026. Post-trains models, but no self-improvement loop shown.",
+  "rsi_note": {
+    "verdict": "Perplexity runs an AI answer engine, a browser (Comet) and agent products on top of its own post-trained models and third-party ones. Revenue has compounded fast, from about $63M at the end of 2024 to an estimated $1B run-rate by November 2026. No public evidence in this review shows its AI building its own product or training its own models.",
+    "missing": "Disclosure of how much of its engineering or model post-training is done by agents.",
+    "watch_for": "A priced round or filing that confirms the $1B run-rate."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 20000000000,
+      "date": "2025-09",
+      "url": "https://sacra.com/c/perplexity/",
+      "grade": "D",
+      "note": "$200M raise; later rounds reported but not verified here"
+    },
+    "funding_usd": {
+      "value": 2000000000,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/perplexity-ai/?list=ai50",
+      "grade": "C",
+      "note": "Forbes: 'almost $2 billion'"
+    },
+    "arr_usd": {
+      "value": 1000000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/c/perplexity/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 380,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/perplexity-ai/?list=ai50",
+      "grade": "C",
+      "note": "A LinkedIn-based tracker shows 1,491 in December 2026; methods differ"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2023-12",
+        "value": 7000000,
+        "url": "https://sacra.com/c/perplexity/",
+        "grade": "D"
+      },
+      {
+        "date": "2024-12",
+        "value": 63000000,
+        "url": "https://sacra.com/c/perplexity/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 232000000,
+        "url": "https://sacra.com/c/perplexity/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-11",
+        "value": 1000000000,
+        "url": "https://sacra.com/c/perplexity/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

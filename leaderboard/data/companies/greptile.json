@@ -1,0 +1,82 @@
+{
+  "id": "greptile",
+  "name": "Greptile",
+  "url": "https://www.greptile.com",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Daksh Gupta (CEO, Georgia Tech 2023), YC W24",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Greptile builds AI code review that indexes a whole codebase and comments on pull requests; it says it reviews and tests over 1% of all PRs opened on GitHub each day. That is a product loop running on third-party models, and the company publishes neither revenue nor how much of its own code its agents write. Not RSI.",
+    "missing": "Any disclosed revenue, headcount, or share of Greptile's own code written or reviewed by its agents.",
+    "watch_for": "A revenue disclosure after the Oct 2026 Menlo-led Series B."
+  },
+  "one_liner": "AI code reviewer covering 1%+ of GitHub PRs daily, per the company; $750M valuation. Product loop, no revenue disclosed.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 750000000,
+      "date": "2026-10-19",
+      "url": "https://www.greptile.com/blog/series-b",
+      "grade": "B",
+      "note": "$50M Series B led by Menlo Ventures"
+    },
+    "funding_usd": {
+      "value": 79100000,
+      "date": "2026-10-19",
+      "url": "https://sacra.com/c/greptile",
+      "grade": "D",
+      "note": "Derived: Sacra's $29.1M seed+A plus the $50M Series B"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2024-06",
+        "value": 4100000,
+        "url": "https://sacra.com/c/greptile",
+        "grade": "D",
+        "note": "Seed led by Initialized"
+      },
+      {
+        "date": "2025-09",
+        "value": 29100000,
+        "url": "https://sacra.com/c/greptile",
+        "grade": "D",
+        "note": "After $25M Series A led by Benchmark"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Greptile's reviewer is a released product; company says it reviews and tests over 1% of all GitHub PRs opened daily.",
+      "source": "Greptile",
+      "url": "https://www.greptile.com/blog/series-b",
+      "date": "2026-10-19"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Greptile disclosed no revenue or team size with its $750M Series B; usage share is the only scale figure.",
+      "source": "Greptile",
+      "url": "https://www.greptile.com/blog/series-b",
+      "date": "2026-10-19"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Growth story leans on extreme hours (9am to 11pm, weekends) per the CEO, i.e. human effort, not an automated loop.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2025/07/18/benchmark-in-talks-to-lead-series-a-for-greptile-valuing-ai-code-reviewer-at-180m-sources-say",
+      "date": "2025-07-18"
+    }
+  ]
+}

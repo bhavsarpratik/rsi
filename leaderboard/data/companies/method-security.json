@@ -1,0 +1,32 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "method-security",
+  "name": "Method Security",
+  "url": "https://method.security",
+  "founded": "2023",
+  "founders": "Sam Jones, Sean Hacker, Daniel Kelly (ex-US government cyber operators; Palantir, Shield AI)",
+  "region": "US",
+  "domain": "Security",
+  "lists": [],
+  "one_liner": "Autonomous cyber operations for enterprises and the US government; $140M Series B at $1.4B in Dec 2026. Autonomy, not RSI.",
+  "rsi_note": {
+    "verdict": "Method Security runs AI agents that emulate attackers and do continuous red-teaming for critical enterprises and US government customers. It markets 'autonomous cyber', but autonomy in the field is different from AI improving itself, and the company has published no evidence of such a loop.",
+    "missing": "Any evidence that its agents improve their own models or tooling from engagements.",
+    "watch_for": "Government contract awards following its FedRAMP High authorization."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 1400000000,
+      "date": "2026-12-03",
+      "url": "https://method.security/blog/series-b",
+      "grade": "B",
+      "note": "$140M Series B led by Elad Gil and Thrive"
+    }
+  },
+  "evidence": []
+}

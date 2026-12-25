@@ -1,0 +1,122 @@
+{
+  "id": "tsmc",
+  "name": "TSMC",
+  "url": "https://www.tsmc.com",
+  "listed": true,
+  "ticker": "TSM",
+  "exchange": "NYSE (ADR); TWSE 2330",
+  "hq": "Hsinchu, Taiwan",
+  "region": "Asia",
+  "founded": "1987",
+  "founders": "Morris Chang",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "TSMC manufactures the accelerators every AI lab trains on, so it sits underneath any recursive loop, but there is no public evidence that AI designs its processes or that its own AI feeds back into its fabs at scale. Revenue per employee rose from about $0.92M in 2023 to $1.34M in 2025 on AI demand, per its 20-F filings. That is operating leverage from demand, not self-improvement.",
+    "missing": "A disclosed process node, yield ramp or fab flow where AI systems did most of the engineering, with numbers.",
+    "watch_for": "The 2026 20-F (spring 2027): whether headcount growth stays well below revenue growth as N2 ramps."
+  },
+  "one_liner": "Makes most of the world's AI chips; revenue grew 65% from 2023 to 2025 while staff grew 18%. Supplies the loop, does not run one.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 121423000000,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "grade": "A",
+      "note": "US$ convenience translation in 20-F (year-end rate); NT$3,809,054M reported"
+    },
+    "headcount": {
+      "value": 90557,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 1841000000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/tsmc/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 11.5,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/TSM/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 73670400000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000119312523107214/d428519d20f.htm",
+        "grade": "A",
+        "note": "US$ convenience translation in 20-F (year-end rate); reported in NT$"
+      },
+      {
+        "date": "2023-12",
+        "value": 70598800000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000119312524099840/d592628d20f.htm",
+        "grade": "A",
+        "note": "US$ convenience translation in 20-F (year-end rate); reported in NT$"
+      },
+      {
+        "date": "2024-12",
+        "value": 88268000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000119312525083423/d896993d20f.htm",
+        "grade": "A",
+        "note": "US$ convenience translation in 20-F (year-end rate); reported in NT$"
+      },
+      {
+        "date": "2025-12",
+        "value": 121423000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "grade": "A",
+        "note": "US$ convenience translation in 20-F (year-end rate); NT$3,809,054M reported"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 73090,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000119312523107214/d428519d20f.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 76478,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000119312524099840/d592628d20f.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 83825,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000119312525083423/d896993d20f.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 90557,
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount rose from 76,478 (2023) to 90,557 (2025); growth is driven by AI chip demand and fab build-out, with no AI-designed process disclosed.",
+      "source": "TSMC 2025 Form 20-F",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "date": "2026-04-16"
+    }
+  ]
+}

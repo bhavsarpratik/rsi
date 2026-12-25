@@ -1,0 +1,165 @@
+{
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "listed": true,
+  "region": "China",
+  "lists": [],
+  "id": "tencent",
+  "name": "Tencent",
+  "url": "https://www.tencent.com",
+  "ticker": "0700",
+  "exchange": "HKEX",
+  "hq": "Shenzhen, China",
+  "founded": "1998",
+  "founders": "Pony Ma and four co-founders",
+  "category": "Consumer internet",
+  "target": "product",
+  "domain": "Consumer",
+  "rsi_note": {
+    "verdict": "Tencent runs WeChat, games and a cloud, and builds its own Hunyuan (now 'Hy') models. Its loop evidence is AI coding at scale: its 2025 R&D report said AI contributed 50% of new code, and in June 2026 cloud chief Tang Daosheng said most of its code this year was AI-generated. That code builds products; nothing public shows Hy models improving the next Hy model.",
+    "missing": "A precise, audited share of merged code written by AI, and any evidence that Hy models generate training data, run experiments or write kernels for later Hy models.",
+    "watch_for": "The Hy4 model release and Tencent's 2026 annual results in March 2027, including any updated AI-code figure."
+  },
+  "one_liner": "Says AI wrote 50% of new code in 2025 and 'most' code in 2026; the loop builds products, not its Hy models.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 119664679583,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/quote/hkg/0700/financials/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026: RMB 802,950M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+    },
+    "headcount": {
+      "value": 119398,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+      "grade": "B",
+      "note": "S&P Global data via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 393589743590,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/quote/hkg/0700/statistics/",
+      "grade": "C",
+      "note": "HK$3.07T (rounded) at HK$341.00. Converted at 7.80 HKD/USD"
+    },
+    "stock_1y_pct": {
+      "value": -43.64,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/quote/hkg/0700/statistics/",
+      "grade": "C",
+      "note": "52-week price change, excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 82645603577,
+        "url": "https://stockanalysis.com/quote/hkg/0700/financials/",
+        "grade": "B",
+        "note": "RMB 554,552M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2023-12",
+        "value": 90762295082,
+        "url": "https://stockanalysis.com/quote/hkg/0700/financials/",
+        "grade": "B",
+        "note": "RMB 609,015M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2024-12",
+        "value": 98398956781,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf",
+        "grade": "A",
+        "note": "RMB 660,257M, 2025 annual results announcement. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2025-12",
+        "value": 112036661699,
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf",
+        "grade": "A",
+        "note": "RMB 751,766M, 2025 annual results announcement. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2026-09",
+        "value": 119664679583,
+        "url": "https://stockanalysis.com/quote/hkg/0700/financials/",
+        "grade": "B",
+        "note": "TTM RMB 802,950M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 108436,
+        "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2023-12",
+        "value": 105417,
+        "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2024-12",
+        "value": 110558,
+        "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2025-12",
+        "value": 115849,
+        "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2026-09",
+        "value": 119398,
+        "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "2025 R&D Big Data Report: AI contributed 50% of new code (65% in Tencent Cloud via CodeBuddy); 90%+ of engineers use AI coding tools.",
+      "source": "Tiger Brokers (Deep News)",
+      "url": "https://www.itiger.com/news/1197913507",
+      "date": "2025-10-25"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Tang Daosheng: most of Tencent's code this year is AI-generated; engineers now guide and correct what AI writes.",
+      "source": "Jiemian",
+      "url": "https://m.jiemian.com/article/14538865.html",
+      "date": "2026-06-05"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The 2025 figure counts 'AI-assisted' code, and the 2026 'most code' remark gives no number or method.",
+      "source": "Jiemian",
+      "url": "https://m.jiemian.com/article/14538865.html",
+      "date": "2026-06-05"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Revenue per employee rose only ~27% from 2022 to 2025 (RMB 5.1M to 6.5M) while headcount grew again, not a sign of a compounding loop.",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/quote/hkg/0700/employees/",
+      "date": "2026-09-30"
+    }
+  ]
+}

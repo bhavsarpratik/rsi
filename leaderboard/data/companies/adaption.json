@@ -1,0 +1,85 @@
+{
+  "id": "adaption",
+  "name": "Adaption Labs",
+  "listed": false,
+  "hq": "San Francisco, CA, US",
+  "region": "US",
+  "founders": "Sara Hooker (ex-Cohere), Sudip Roy",
+  "category": "Research automation",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "rsi_note": {
+    "verdict": "Adaption's AutoScientist automates fine-tuning: it builds training data, picks settings, trains a model and checks the result, then repeats. That is AI doing part of AI development, but for customers' models and with humans setting goals, and the gains (win rates 'more than doubled') come from internal tests only. It is a narrow tooling loop, not a lab improving its own AI.",
+    "missing": "Results on a public benchmark, or evidence AutoScientist improves Adaption's own models across generations.",
+    "watch_for": "A technical report with baselines for AutoScientist, or a priced follow-on round after the $50M seed."
+  },
+  "one_liner": "AutoScientist automates fine-tuning end to end, tuning both data and model; claims win rates more than doubled. Internal evals only.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 50000000,
+      "date": "2026-02-04",
+      "url": "https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/",
+      "grade": "B",
+      "note": "Seed led by Emergence Capital"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-02",
+        "value": 50000000,
+        "url": "https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/",
+        "grade": "B",
+        "note": "Seed led by Emergence Capital"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "AutoScientist curates data, sets training configs and runs fine-tuning, replacing a multi-week, multi-team process.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/05/13/adaption-aims-big-with-autoscientist-an-ai-tool-that-helps-models-train-themselves/",
+      "date": "2026-05-13"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "Evaluation of each fine-tuning round is part of the automated loop; goal-setting stays human.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/05/13/adaption-aims-big-with-autoscientist-an-ai-tool-that-helps-models-train-themselves/",
+      "date": "2026-05-13"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "C",
+      "text": "Named deployments: Harvey (task completion up ~6x) and Wisedocs (review time down 50%), per the company.",
+      "source": "AIWeekly",
+      "url": "https://aiweekly.co/alerts/adaption-autoscientist-doubles-model-win-rates-in-one-loop",
+      "date": "2026-05-14"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "C",
+      "text": "Claims win rates more than doubled across models in one loop; one summary says 48% to 64% against its own researchers.",
+      "source": "AIWeekly",
+      "url": "https://aiweekly.co/alerts/adaption-autoscientist-doubles-model-win-rates-in-one-loop",
+      "date": "2026-05-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Win rate is not defined against a public benchmark, and the claims come from internal evals.",
+      "source": "AIWeekly",
+      "url": "https://aiweekly.co/alerts/adaption-autoscientist-doubles-model-win-rates-in-one-loop",
+      "date": "2026-05-14"
+    }
+  ]
+}

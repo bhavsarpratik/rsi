@@ -1,0 +1,93 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "together-ai",
+  "name": "Together AI",
+  "url": "https://www.together.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Vipul Ved Prakash (CEO), Ce Zhang, Percy Liang (Stanford), Chris Re (Stanford)",
+  "category": "AI infrastructure",
+  "target": "hardware",
+  "domain": "Compute & infra",
+  "one_liner": "Open-model cloud whose AI agents now rewrite the GPU kernels it serves on; claims a 28% win over hand-written megakernels.",
+  "rsi_note": {
+    "verdict": "Together rents GPUs and serves open models for others. The RSI-relevant part is Together Compiler: agents generate the forward-pass kernel code its inference engine runs, and the company reports this beat its own hand-tuned megakernels by 28% on B200. That is AI improving the substrate AI runs on, but it optimizes inference for customers, not Together's own model training, and all numbers are self-reported.",
+    "missing": "Independent benchmarks, or evidence that agent-written kernels run across most production traffic and feed back into training runs.",
+    "watch_for": "General availability of Together Compiler and third-party leaderboard results on its agent-generated kernels."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 800000000,
+      "date": "2026-07-01",
+      "url": "https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation",
+      "grade": "B",
+      "note": "Series C led by Aramco Ventures; some trackers report a larger total"
+    },
+    "valuation_usd": {
+      "value": 8300000000,
+      "date": "2026-07-01",
+      "url": "https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation",
+      "grade": "B"
+    },
+    "arr_usd": {
+      "value": 1150000000,
+      "date": "2026-06-30",
+      "url": "https://www.kucoin.com/news/flash/together-ai-completes-800m-funding-annual-revenue-hits-1-15b",
+      "grade": "C",
+      "note": "Company figure is annual bookings, not recognized revenue"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 618000000,
+        "url": "https://sacra.com/c/together-ai/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-02",
+        "value": 1000000000,
+        "url": "https://sacra.com/c/together-ai/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 1150000000,
+        "url": "https://www.kucoin.com/news/flash/together-ai-completes-800m-funding-annual-revenue-hits-1-15b",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Together Compiler: agents rewrite and fuse forward-pass GPU kernels; reports 2,118 vs 1,649 tok/s on B200 over hand-written megakernels.",
+      "source": "Together AI blog",
+      "url": "https://www.together.ai/blog/road-to-together-compiler",
+      "date": "2026-11-16"
+    },
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Ablation: removing an expert-curated knowledge base improved agent kernels by 25-31%; a naive 'make it fast' prompt beat expert strategies.",
+      "source": "Together AI blog",
+      "url": "https://www.together.ai/blog/road-to-together-compiler",
+      "date": "2026-11-16"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Final evaluation and deployment runs are automatic but must be kicked off and reviewed by a human; Compiler is still early access.",
+      "source": "The New Stack",
+      "url": "https://thenewstack.io/together-compiler-gpu-optimization/",
+      "date": "2026-11"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "amd",
+  "name": "AMD",
+  "url": "https://www.amd.com",
+  "listed": true,
+  "ticker": "AMD",
+  "exchange": "NASDAQ",
+  "hq": "Santa Clara, USA",
+  "region": "US",
+  "founded": "1969",
+  "founders": "Jerry Sanders and co-founders; CEO Lisa Su since 2014",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "AMD sells GPUs that AI labs train and serve models on, which makes it an input to others' loops rather than a loop itself. Revenue per employee rose from about $0.92M (2024) to $1.12M (2025) and kept climbing in 2026 on data center demand, per its filings. There is no public evidence AI designs AMD's chips or writes most of its ROCm software.",
+    "missing": "A disclosed AMD chip or software stack where AI did most of the design or code, with numbers.",
+    "watch_for": "The fiscal 2026 10-K (early 2027): headcount versus the near-doubling of revenue."
+  },
+  "one_liner": "Instinct GPUs for AI labs; TTM revenue $45.4B (Sep 2026), up from $25.8B in 2024 with headcount up ~11%.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 45436000000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 31000,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K"
+    },
+    "market_cap_usd": {
+      "value": 848780000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/amd/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 100.3,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/AMD/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 23601000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000047/amd-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 22680000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000012/amd-20231230.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 25785000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 34639000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 45436000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 25000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000047/amd-20221231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2023-12",
+        "value": 26000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000012/amd-20231230.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2024-12",
+        "value": 28000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2025-12",
+        "value": 31000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount grew from ~28,000 to ~31,000 in 2025 while revenue grew 34%; gains come from GPU demand, with no AI-built product disclosed.",
+      "source": "AMD 2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "date": "2026-02-04"
+    }
+  ]
+}

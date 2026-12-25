@@ -1,0 +1,135 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "url": "https://www.spotify.com",
+  "listed": true,
+  "ticker": "SPOT",
+  "exchange": "NYSE",
+  "hq": "Stockholm, Sweden",
+  "region": "Europe",
+  "founded": "2006",
+  "founders": "Daniel Ek, Martin Lorentzon",
+  "category": "Consumer internet",
+  "target": "product",
+  "domain": "Consumer",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Spotify says AI now writes much of its code: on its February 2026 earnings call the co-CEO said its most senior engineers had not written a line of code since December, using Claude Code through an internal system called Honk. Average headcount fell from 9,123 (2023) to 7,287 (2025) while revenue grew about 30% in euros, so revenue per employee rose sharply. The AI builds Spotify's app, not better AI, so this is strong product-side automation, not recursion.",
+    "missing": "Measured share of merged code written by agents, and whether it shows up in shipping speed.",
+    "watch_for": "The 2026 Form 20-F (February 2027): average headcount versus revenue."
+  },
+  "one_liner": "Says its best engineers haven't written code since Dec 2025 (Claude Code + internal Honk). Revenue per head up ~70% 2023-25.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 19420000000,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+      "grade": "A",
+      "note": "EUR 17,186M reported; converted at ECB annual average 1.12998 USD/EUR"
+    },
+    "headcount": {
+      "value": 7287,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+      "grade": "A",
+      "note": "Average full-time employees for the year"
+    },
+    "market_cap_usd": {
+      "value": 123060000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/spotify/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 6.2,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/SPOT/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 12349000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000163992023000004/ck0001639920-20221231.htm",
+        "grade": "A",
+        "note": "EUR 11,727M reported; converted at ECB annual average 1.05305 USD/EUR"
+      },
+      {
+        "date": "2023-12",
+        "value": 14324000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000163992024000004/ck0001639920-20231231.htm",
+        "grade": "A",
+        "note": "EUR 13,247M reported; converted at ECB annual average 1.08127 USD/EUR"
+      },
+      {
+        "date": "2024-12",
+        "value": 16964000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000163992025000003/ck0001639920-20241231.htm",
+        "grade": "A",
+        "note": "EUR 15,673M reported; converted at ECB annual average 1.08238 USD/EUR"
+      },
+      {
+        "date": "2025-12",
+        "value": 19420000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+        "grade": "A",
+        "note": "EUR 17,186M reported; converted at ECB annual average 1.12998 USD/EUR"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 8359,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000163992024000004/ck0001639920-20231231.htm",
+        "grade": "A",
+        "note": "Average full-time employees for the year"
+      },
+      {
+        "date": "2023-12",
+        "value": 9123,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000163992024000004/ck0001639920-20231231.htm",
+        "grade": "A",
+        "note": "Average full-time employees for the year"
+      },
+      {
+        "date": "2024-12",
+        "value": 7691,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+        "grade": "A",
+        "note": "Average full-time employees for the year"
+      },
+      {
+        "date": "2025-12",
+        "value": 7287,
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm",
+        "grade": "A",
+        "note": "Average full-time employees for the year"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Co-CEO says top engineers have not written code since December; they generate and supervise code via Claude Code and the internal Honk system.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/02/12/spotify-says-its-best-developers-havent-written-a-line-of-code-since-december-thanks-to-ai/",
+      "date": "2026-02-12"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Skeptics note the claim came from an earnings call with no measured data, shortly after a US price rise.",
+      "source": "TechSpot",
+      "url": "https://www.techspot.com/news/111318-spotify-top-engineers-havent-written-code-months-ai.html",
+      "date": "2026-02-13"
+    }
+  ]
+}

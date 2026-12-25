@@ -1,0 +1,109 @@
+{
+  "id": "lila-sciences",
+  "name": "Lila Sciences",
+  "url": "https://www.lila.ai",
+  "listed": false,
+  "hq": "Cambridge, MA, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Geoffrey von Maltzahn (CEO), Noubar Afeyan (chair), Molly Gibson and others; built inside Flagship Pioneering",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Science",
+  "lists": [
+    "CNBC Disruptor 50 2026",
+    "sibuilders.io RSI map"
+  ],
+  "rsi_note": {
+    "verdict": "Lila builds 'AI Science Factories': labs where AI models propose experiments in biology, chemistry and materials, robots run them, and the results train the next round. That is a closed loop, but it improves scientific discoveries, not AI itself, so it is not recursive self-improvement of AI. Its strongest evidence is company-stated results (for example, mRNA designs it calls 3x more efficient), with no data released.",
+    "missing": "Published data or peer-reviewed papers from its autonomous labs, and any sign the loop is used to improve Lila's own models.",
+    "watch_for": "Whether the reported ~$2B Series B at about $8.5B pre-money closes, and the first peer-reviewed paper from an AI Science Factory."
+  },
+  "one_liner": "Pursues 'scientific superintelligence' with autonomous wet labs for life and materials science; applies AI to science, not to AI.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 550000000,
+      "date": "2025-10",
+      "url": "https://finance.yahoo.com/news/exclusive-ai-lab-lila-sciences-101645837.html",
+      "grade": "C",
+      "note": "About $550M total; reported talks for ~$2B at ~$8.5B pre-money (Jun 2026) not confirmed"
+    },
+    "valuation_usd": {
+      "value": 1300000000,
+      "date": "2025-10",
+      "url": "https://finance.yahoo.com/news/exclusive-ai-lab-lila-sciences-101645837.html",
+      "grade": "C",
+      "note": "'More than $1.3B'"
+    }
+  },
+  "series": {
+    "headcount": [
+      {
+        "date": "2025-12",
+        "value": 249,
+        "url": "https://research.contrary.com/company/lila-sciences",
+        "grade": "D",
+        "note": "Contrary Research profile"
+      },
+      {
+        "date": "2026-10",
+        "value": 565,
+        "url": "https://siliconvalleyinvestclub.com/vi/companies/lila/",
+        "grade": "D",
+        "note": "LinkedIn Top Startups 2026 count via aggregator; same page also shows 318"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-03",
+        "value": 200000000,
+        "url": "https://www.fiercebiotech.com/biotech/new-flagship-backed-ai-firm-aims-build-scientific-superintelligence",
+        "grade": "B",
+        "note": "Seed"
+      },
+      {
+        "date": "2025-09",
+        "value": 435000000,
+        "url": "https://www.fiercebiotech.com/biotech/flagships-lila-sciences-lands-235m-expand-ai-powered-autonomous-research-labs",
+        "grade": "B",
+        "note": "$235M Series A"
+      },
+      {
+        "date": "2025-10",
+        "value": 550000000,
+        "url": "https://finance.yahoo.com/news/exclusive-ai-lab-lila-sciences-101645837.html",
+        "grade": "C",
+        "note": "$115M Series A extension with Nvidia"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Mission: scientific superintelligence, with autonomous labs running experiments.",
+      "source": "sibuilders.io",
+      "url": "https://sibuilders.io/",
+      "date": "2025-10-14"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "CEO says its AI Science Factory runs closed-loop experiments and found mRNA designs 3x more efficient and catalysts far cheaper than platinum.",
+      "source": "Contrary Research",
+      "url": "https://research.contrary.com/company/lila-sciences",
+      "date": "2025-12-18"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Scientists still supervise the lab equipment, and Lila had released no data behind its claimed findings as of December 2025.",
+      "source": "Contrary Research",
+      "url": "https://research.contrary.com/company/lila-sciences",
+      "date": "2025-12-18"
+    }
+  ]
+}

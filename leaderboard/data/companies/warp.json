@@ -1,0 +1,81 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "region": "US",
+  "lists": [],
+  "id": "warp",
+  "name": "Warp",
+  "url": "https://www.warp.dev",
+  "hq": "New York, US",
+  "founded": "2020",
+  "founders": "Zach Lloyd",
+  "one_liner": "Agentic terminal; its Oz agent reportedly writes 60% of Warp's PRs, and factories file PRs to fix their own failures.",
+  "rsi_note": {
+    "verdict": "Warp builds an agentic terminal and 'software factories'. It reportedly said its Oz agent writes 60% of Warp's pull requests, and it publishes a pattern where an improvement agent reviews failed runs and opens PRs to fix skills and harness config, routed to human maintainers. That improves the tooling around models, not the models, so it is a product loop.",
+    "missing": "A primary-source, dated share of merged code by agents and any absolute revenue figure.",
+    "watch_for": "Adoption of its Open Factory Spec and any new funding disclosure."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 73000000,
+      "date": "2023-06",
+      "url": "https://sacra.com/c/warp",
+      "grade": "D",
+      "note": "Seed, $17M Series A (2022), $50M Series B led by Sequoia (2023)"
+    },
+    "headcount": {
+      "value": 100,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/warp",
+      "grade": "D",
+      "note": "Aggregator; same page mixes in funding from a different 'Warp'"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2022-04",
+        "value": 23000000,
+        "url": "https://latent.space/wiki/warp-3041b44f/",
+        "grade": "D"
+      },
+      {
+        "date": "2023-06",
+        "value": 73000000,
+        "url": "https://latent.space/wiki/warp-3041b44f/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "D",
+      "text": "At the Oz launch the CEO reportedly said Oz writes 60% of Warp's pull requests.",
+      "source": "Latent Space wiki (AI-generated)",
+      "url": "https://latent.space/wiki/warp-3041b44f/",
+      "date": "2026-02-10"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "Warp documents LLM-judge scorers plus a scheduled agent that reviews failed runs and opens PRs to fix skills and setup.",
+      "source": "Warp",
+      "url": "https://www.warp.dev/blog/build-self-improving-software-factory",
+      "date": "2026-12-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Warp's dashboard numbers in that post are illustrative examples, and improvement PRs go to human code owners.",
+      "source": "Warp",
+      "url": "https://www.warp.dev/blog/build-self-improving-software-factory",
+      "date": "2026-12-09"
+    }
+  ]
+}

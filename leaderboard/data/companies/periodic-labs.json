@@ -1,0 +1,85 @@
+{
+  "id": "periodic-labs",
+  "name": "Periodic Labs",
+  "listed": false,
+  "hq": "Menlo Park, CA, US",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Liam Fedus (ex-OpenAI VP of research, ChatGPT co-creator), Ekin Dogus Cubuk (ex-Google DeepMind, led GNoME)",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Science",
+  "lists": [
+    "Forbes AI 50 Brink List 2026"
+  ],
+  "rsi_note": {
+    "verdict": "Periodic Labs pairs an AI scientist with robotic labs to search for new materials, with a high-temperature superconductor as its stated goal. The loop, if it works, improves materials science rather than AI, so it is not recursive self-improvement of AI. Its strongest public facts are its founders' track record and a $300M seed; it has published no lab results.",
+    "missing": "Any published experimental result from its autonomous labs, and evidence that its AI's own training improves from that lab data.",
+    "watch_for": "Confirmation of the reported $500M+ round at about $7.5B led by AMP, and its first published materials discovery."
+  },
+  "one_liner": "AI scientist plus robotic labs hunting new materials; $300M seed from ex-OpenAI and DeepMind founders, no lab results published yet.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 300000000,
+      "date": "2025-09-30",
+      "url": "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science",
+      "grade": "B",
+      "note": "Seed led by a16z. Forbes (May 2026, anonymous sources) reported a $500M+ round at ~$7.5B led by AMP; not confirmed closed"
+    },
+    "valuation_usd": {
+      "value": 1300000000,
+      "date": "2025-09-30",
+      "url": "https://www.forbes.com.au/news/innovation/forbes-ai-50-brink-list-20-startups-shaping-the-future-of-ai/",
+      "grade": "C",
+      "note": "Seed post-money as reported by Forbes"
+    },
+    "headcount": {
+      "value": 64,
+      "date": "2026-06-12",
+      "url": "https://research.contrary.com/company/periodic-labs",
+      "grade": "D",
+      "note": "Aggregator; other aggregators range 57 to 95"
+    }
+  },
+  "series": {
+    "headcount": [
+      {
+        "date": "2026-06",
+        "value": 64,
+        "url": "https://research.contrary.com/company/periodic-labs",
+        "grade": "D",
+        "note": "Contrary Research profile"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-09",
+        "value": 300000000,
+        "url": "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science",
+        "grade": "B",
+        "note": "Seed led by a16z"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Plans an AI scientist paired with autonomous labs that synthesize and test materials, aiming first at superconductors.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science",
+      "date": "2025-09-30"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No experimental results from its labs had been published as of mid-2026; the superconductor goal is unmet.",
+      "source": "Contrary Research",
+      "url": "https://research.contrary.com/company/periodic-labs",
+      "date": "2026-06-12"
+    }
+  ]
+}

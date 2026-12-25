@@ -1,0 +1,101 @@
+{
+  "id": "ibm",
+  "name": "IBM",
+  "url": "https://www.ibm.com",
+  "listed": true,
+  "ticker": "IBM",
+  "exchange": "NYSE",
+  "hq": "Armonk, USA",
+  "region": "US",
+  "founded": "1911",
+  "founders": "Charles Flint (CTR); CEO Arvind Krishna",
+  "category": "IT services",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "IBM sells watsonx AI software and consulting, and its CEO said in 2023 that about 30% of back-office roles (roughly 7,800) could be replaced by AI over five years, slowing hiring for them. Revenue grew slowly from $60.5B (2022) to $67.5B (2025). IBM's 10-K does not state total headcount, so revenue per employee cannot be tracked from filings, and there is no evidence of AI improving IBM's own AI.",
+    "missing": "A filed headcount figure, and evidence of revenue growing as AI replaces back-office roles.",
+    "watch_for": "The fiscal 2026 10-K (February 2027)."
+  },
+  "one_liner": "Said in 2023 it would slow hiring for ~7,800 back-office roles AI could do; revenue growth ~4%/yr. Headcount not in 10-K.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 69868000000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "market_cap_usd": {
+      "value": 261400000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/ibm/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -11.6,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/IBM/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 60530000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000155837023002376/ibm-20221231x10k.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 61860000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114324000012/ibm-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 62753000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114325000015/ibm-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 67535000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 69868000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "CEO said about 30% of non-customer-facing roles, roughly 7,800, could be replaced by AI and automation within five years; hiring slowed.",
+      "source": "Bloomberg",
+      "url": "https://www.bloomberg.com/news/articles/2023-05-01/ibm-to-pause-hiring-for-back-office-jobs-that-ai-could-kill",
+      "date": "2023-05-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "IBM said there was no blanket hiring pause and it was actively hiring for thousands of revenue-generating roles.",
+      "source": "Fortune",
+      "url": "https://fortune.com/2023/05/01/ibm-ceo-ai-artificial-intelligence-back-office-jobs-pause-hiring/",
+      "date": "2023-05-01"
+    }
+  ]
+}

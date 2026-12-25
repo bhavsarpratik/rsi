@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Method · RSI Index</title>
+  <meta name="description" content="How the RSI Index scores companies: five pillars, graded evidence, tier gates, revenue-per-person trajectories, and the stress tests that changed the method." />
+  <meta property="og:title" content="RSI Index · Who is closest to AI that builds AI" />
+  <meta property="og:description" content="Private AI companies ranked on public evidence of recursive self-improvement: loop closure, compounding, autonomy, leverage and verifiability." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thersibook.com/leaderboard/method.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ptkbhv" />
+  <meta name="theme-color" content="#1b1815" />
+  <link rel="canonical" href="https://thersibook.com/leaderboard/method.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff5532'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23101113' stroke-width='5' stroke-dasharray='80 30'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..650&amp;family=Geist+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="rsi.css" />
+  <script type="module" src="method.js"></script>
+</head>
+<body class="rsi">
+  <a class="skip" href="#main">Skip to content</a>
+  <div data-nav="method"></div>
+  <main id="main">
+    <section class="wrap method method-top" id="method" aria-labelledby="method-title">
+      <div class="method-intro">
+        <h1 id="method-title" class="method-h1">How the index works</h1>
+        <p>
+          Five pillars, each scored 0 to 1 from graded evidence, weighted into a 0–100 index. Every
+          number on this page traces to a dated public source. Tiers are gates, not cutoffs: a company
+          cannot reach the strong tier on its own say-so.
+        </p>
+        <aside class="changes" aria-labelledby="changes-title">
+          <h3 id="changes-title">What the stress tests changed</h3>
+          <p>Version 0 of this method broke in four places. Each fix came from a run below.</p>
+          <ol>
+            <li><strong>Capital stopped buying rank.</strong> Funding per head lifted labs with no loop evidence by up to 10 places. Leverage now counts only as far as AI is shown doing the work.</li>
+            <li><strong>No evidence, no rank.</strong> Fourteen companies tied at zero. They now sit on an unranked watchlist instead of padding the table.</li>
+            <li><strong>Adjacent must be earned.</strong> A science lab with only a mission statement was labelled adjacent. That label now needs the same evidence as a partial loop.</li>
+            <li><strong>Partial means two stages.</strong> A 28-point cutoff left OpenAI and Recursive out despite AI running two or more stages. Partial now means two stages with specific evidence.</li>
+          </ol>
+        </aside>
+      </div>
+      <div class="pillars" data-pillars></div>
+      <div class="method-grid">
+        <div>
+          <h3>Evidence grades</h3>
+          <table class="grades" data-grades></table>
+        </div>
+        <div>
+          <h3>Tier gates</h3>
+          <dl class="tiers" data-tiers></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap rsi-legend" aria-label="How to read a loop">
+      <figure class="legend-glyph" data-legend-glyph aria-hidden="true"></figure>
+      <div class="legend-copy">
+        <h2>How to read a loop</h2>
+        <p>
+          Each company gets a ring. The outer five arcs are the stages of AI research. An arc lights up when
+          there is evidence that AI, not people, does that stage; brighter means easier to verify. The inner
+          ring holds Ali Ghodsi's four tests for runaway self-improvement: each model built with less compute,
+          in less time, more capable, again and again. A full, bright ring would be strong RSI. Nobody has one.
+        </p>
+        <ul class="grade-key" data-grade-key></ul>
+      </div>
+    </section>
+
+    <section class="wrap method traj-method" id="trajectory" aria-labelledby="traj-title">
+      <h2 id="traj-title">Superlinear, linear, sublinear</h2>
+      <p class="stress-lede">
+        The index asks whether AI runs the research loop. Trajectory asks a business question: is each person's
+        output compounding? It uses revenue per person, annualized, between the latest revenue point and the earliest
+        one six to 36 months before it. Headcount is interpolated on a log scale to the same dates and is never
+        stretched more than 12 months past a real data point. The same test works for listed companies, using
+        reported revenue and employees.
+      </p>
+      <dl class="tiers" data-trajectories></dl>
+      <h3 class="belief-method-h">Money per person: belief beside evidence</h3>
+      <p class="stress-lede">
+        The board ranks only evidence. Next to the score it shows one money column, valuation per person or revenue per
+        person, and either can sort the board. Revenue per person shows who gets the most out of AI as a business.
+        Valuation per person shows how much investors believe in each person's work, and it covers loss-making labs.
+        Neither proves that AI is improving AI, which is why the belief-vs-evidence chart puts them on separate axes:
+        the gap between the two is where the story is. If a lab does close the loop, both should rise afterwards.
+      </p>
+      <p class="stress-lede">
+        The 12-month projection assumes growth halves, because fast growth reverts. The band runs from a quarter to
+        three quarters of the trend. It is a projection, not a forecast. Stock price is shown for listed companies
+        but never scored: over one year it tracks rates and sentiment more than output per person.
+      </p>
+    </section>
+
+    <section class="wrap stress" id="stress" aria-labelledby="stress-title">
+      <h2 id="stress-title">Stress tests</h2>
+      <p class="stress-lede">
+        A ranking is only useful if it survives attempts to break it. Each run below re-ranks the same
+        data a different way. Rerun them with <code>node rsi/tools/experiments.mjs</code>.
+      </p>
+      <ol class="experiments" data-experiments></ol>
+      <h3>Flaws the method cannot fix</h3>
+      <ul class="flaws">
+        <li><strong>Labs hide their best loops.</strong> Frontier labs disclose less than startups that need to raise. Absence of evidence is scored as zero, so secretive leaders rank low.</li>
+        <li><strong>Headcount is a guess.</strong> LinkedIn misses contractors and stealth hires. Human leverage can swing by 2× on one bad headcount.</li>
+        <li><strong>Valuation is belief.</strong> Valuation per person is the best money signal we have and the only one that works for labs with no revenue, but it prices potential, not proof: it puts Safe Superintelligence first with no public loop. So it counts as at most 60% of the leverage pillar, only as far as AI is shown doing the work, and is shown beside the score rather than ranked.</li>
+        <li><strong>Grades are judgement calls.</strong> One reviewer assigns them. The stability bands show how far each rank moves if any non-verified claim is worth one grade less.</li>
+        <li><strong>Self-improvement elsewhere looks similar.</strong> AI that runs science or builds a product is a real loop but not RSI, so it is marked adjacent and capped.</li>
+      </ul>
+    </section>
+
+    <section class="wrap stress" id="lists" aria-labelledby="lists-title">
+      <h2 id="lists-title">Curated lists we cross-check</h2>
+      <p class="stress-lede">Startup lists by editors, investors and analysts. Being on many lists measures attention, not a working loop, so list membership is shown on profiles but never scored.</p>
+      <div class="table-wrap"><table class="mtable" data-lists></table></div>
+    </section>
+
+    <section class="wrap log" id="log" aria-labelledby="log-title">
+      <div>
+        <h2 id="log-title">Update log</h2>
+        <ol class="changelog" data-changelog></ol>
+      </div>
+      <div class="howto">
+        <h3>Add or update a company</h3>
+        <ol>
+          <li>Add one file, <code>rsi/data/companies/&lt;id&gt;.json</code>, with metrics, dated series and graded evidence. Every item needs a source URL, a date and a grade. Write an <code>rsi_note</code>: the verdict, what is missing and what to watch.</li>
+          <li>Run <code>node rsi/tools/build.mjs</code>. It rejects missing sources, matches the company against the curated lists, rebuilds the bundle and reruns every stress test.</li>
+          <li>Add a line to the update log in <code>rsi/data/meta.json</code>. To remove a company, set <code>"status": "removed"</code> with a reason; it stays listed below the board.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap rsi-foot">
+    <p>Built by <a href="https://pratik.ai">Pratik Bhavsar</a>. Public information only; nothing here is investment advice. Corrections with a source are welcome on <a href="https://x.com/ptkbhv">X</a>.</p>
+  </footer>
+</body>
+</html>

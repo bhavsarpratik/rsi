@@ -1,0 +1,74 @@
+{
+  "id": "thinking-machines-lab",
+  "name": "Thinking Machines Lab",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "Raised $2B, sells the Tinker fine-tuning API and open Inkling models, but no public RSI statements or R&D automation figures.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 2000000000,
+      "date": "2025-07-15",
+      "url": "https://thenextweb.com/news/thinking-machines-lab-6bn-round-nvidia-accel",
+      "grade": "B",
+      "note": "Seed led by a16z; 2026 raise at a $40B pre-money valuation was in talks, not confirmed"
+    },
+    "valuation_usd": {
+      "value": 12000000000,
+      "date": "2025-07-15",
+      "url": "https://thenextweb.com/news/thinking-machines-lab-6bn-round-nvidia-accel",
+      "grade": "C"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-09",
+      "url": "https://aimagazine.com/news/thinking-machines-lab-hits-a-us-100m-run-rate-on-tinker",
+      "grade": "D",
+      "note": "'Above $100M' run-rate from Tinker; single unconfirmed source"
+    }
+  },
+  "evidence": [],
+  "listed": false,
+  "url": "https://thinkingmachines.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Mira Murati (ex-OpenAI CTO), with John Schulman, Barret Zoph, Lilian Weng, Luke Metz (ex-OpenAI)",
+  "domain": "Foundation models",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "series": {
+    "headcount": [
+      {
+        "date": "2025-02",
+        "value": 30,
+        "url": "https://en.wikipedia.org/wiki/Thinking_Machines_Lab",
+        "grade": "C",
+        "note": "About 30 at launch"
+      },
+      {
+        "date": "2026",
+        "value": 100,
+        "url": "https://en.wikipedia.org/wiki/Thinking_Machines_Lab",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-07",
+        "value": 2000000000,
+        "url": "https://thenextweb.com/news/thinking-machines-lab-6bn-round-nvidia-accel",
+        "grade": "B",
+        "note": "$2B seed led by a16z at $12B"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Thinking Machines Lab was founded by former OpenAI CTO Mira Murati. It sells Tinker, an API for fine-tuning open models, and in 2026 released its own open-weight Inkling models. It has made no public claims or measurements about AI doing its own research, and two co-founders returned to OpenAI in January 2026.",
+    "missing": "Any disclosed use of its models or Tinker to automate its own training research would put it on the board.",
+    "watch_for": "The technical report for its next Inkling model, and whether its long-rumored 2026 round closes."
+  }
+}

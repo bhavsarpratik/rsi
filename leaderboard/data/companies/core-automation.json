@@ -1,0 +1,67 @@
+{
+  "id": "core-automation",
+  "name": "Core Automation",
+  "hq": "United States",
+  "founded": "2026",
+  "founders": "Jerry Tworek (ex-OpenAI)",
+  "category": "RSI lab",
+  "target": "ai",
+  "one_liner": "Aims to be 'the most automated AI lab in the world', starting by automating its own research. Mission only; no output yet.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 4000000000,
+      "date": "2026-06",
+      "url": "https://dealroom.co/news/135167-core-automation-eyes-300m-500m-raise-at-4b-valuation-six-weeks-after-lau/",
+      "grade": "D",
+      "note": "Target in reported raise talks; SEC filing shows it seeking up to $500M, no confirmed close"
+    },
+    "funding_usd": {
+      "date": "2026-06",
+      "value": 100000000,
+      "url": "https://intellectia.ai/news/stock/sources-ai-model-builder-core-automation-founded-in-march-by-jerry-tworek-aims-to-raise-300m500m-at-a-4b-valuation-after-raising-100m-at-a-1b-valuation-the-information",
+      "grade": "D",
+      "note": "Initial $100M at a $1B valuation per The Information, relayed by an aggregator; no company announcement"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Launch framing: first automate its own research, then build learning algorithms beyond pretraining and RL.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ex-openai-researcher-jerry-tworek-launches-core-automation-to-build-the-most-automated-ai-lab-in-the-world/",
+      "date": "2026-04-22"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "By August, Axios described it as a 'continual learning model developer', a possible softening of the RSI framing. No product or paper.",
+      "source": "Axios Pro",
+      "url": "https://www.axios.com/pro/enterprise-software-deals/2026/08/13/core-automation-raising-500-million",
+      "date": "2026-08-13"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-06",
+        "value": 100000000,
+        "url": "https://intellectia.ai/news/stock/sources-ai-model-builder-core-automation-founded-in-march-by-jerry-tworek-aims-to-raise-300m500m-at-a-4b-valuation-after-raising-100m-at-a-1b-valuation-the-information",
+        "grade": "D",
+        "note": "Initial $100M at a $1B valuation per The Information, relayed by an aggregator; no company announcement"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Core Automation was started in 2026 by Jerry Tworek, a former OpenAI researcher, with the stated goal of being 'the most automated AI lab in the world' by first automating its own research. That is a literal recursive self-improvement plan, but it is only a plan: there is no product, paper, model or benchmark yet. By August 2026 press described it more modestly as a continual-learning model developer while it sought up to $500M.",
+    "missing": "Any public output showing AI running part of its research, such as a paper, model release or measured share of experiments run by agents.",
+    "watch_for": "Its first model or paper, and whether a closed round confirms the reported $4B valuation."
+  }
+}

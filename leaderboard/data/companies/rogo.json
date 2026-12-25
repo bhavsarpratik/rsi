@@ -1,0 +1,107 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "rogo",
+  "name": "Rogo",
+  "url": "https://rogo.ai",
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2021",
+  "founders": "Gabriel Stengel (ex-Lazard, Evercore), John Willett, Tumas Rackaitis",
+  "domain": "Finance",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "AI analyst for investment banks: revenue went from $2M (2024) to about $100M ARR (Nov 2026). Classic app, no self-improving loop.",
+  "rsi_note": {
+    "verdict": "Rogo builds AI agents that do junior-banker work such as comps, pitch books and diligence for banks and investment firms. Its revenue curve is steep: Forbes reported $2M in 2024 and over $15M in 2025, and Sacra estimates about $100M ARR by November 2026. Nothing public shows its AI improving its own models or product.",
+    "missing": "Evidence that Rogo's agents write its product or that analyst feedback retrains its models automatically.",
+    "watch_for": "Company-confirmed ARR alongside the December 2026 Series E."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 3750000000,
+      "date": "2026-12",
+      "url": "https://sacra.com/c/rogo/",
+      "grade": "D",
+      "note": "$400M Series E co-led by Bessemer and General Catalyst"
+    },
+    "funding_usd": {
+      "value": 654000000,
+      "date": "2026-12-10",
+      "url": "https://www.tipranks.com/private-companies/rogo",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/c/rogo/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 335,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/rogo",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 100 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 2000000,
+        "url": "https://www.forbes.com/companies/rogo/?list=ai50",
+        "grade": "C",
+        "note": "2024 revenue"
+      },
+      {
+        "date": "2025-12",
+        "value": 15000000,
+        "url": "https://www.forbes.com/companies/rogo/?list=ai50",
+        "grade": "C",
+        "note": "2025 revenue, 'more than'"
+      },
+      {
+        "date": "2026-11",
+        "value": 100000000,
+        "url": "https://sacra.com/c/rogo/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-04",
+        "value": 100,
+        "url": "https://www.forbes.com/companies/rogo/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 335,
+        "url": "https://www.tipranks.com/private-companies/rogo",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2026-01",
+        "value": 165000000,
+        "url": "https://www.forbes.com/companies/rogo/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 654000000,
+        "url": "https://www.tipranks.com/private-companies/rogo",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

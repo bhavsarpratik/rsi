@@ -1,0 +1,83 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "url": "https://elevenlabs.io",
+  "hq": "London, UK / New York, US",
+  "region": "Europe",
+  "founded": "2022",
+  "founders": "Mati Staniszewski (ex-Palantir), Piotr Dabkowski (ex-Google)",
+  "domain": "Voice",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Voice models and agents; ~$330M to ~$700M annualized revenue in 2026 and profitable in 2025. Trains its own models; no RSI evidence.",
+  "rsi_note": {
+    "verdict": "ElevenLabs trains its own speech, voice-cloning and music models and sells them through an API and agent platform. It is a real model company and was profitable in 2025 per Forbes, but nothing public shows its AI designing or running its own research or building its own product.",
+    "missing": "Evidence that agents run its model research or that successive voice models were produced with less human effort.",
+    "watch_for": "Its next model release and any disclosure of how it is built."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 22000000000,
+      "date": "2026-09-30",
+      "url": "https://sacra.com/c/elevenlabs/",
+      "grade": "D",
+      "note": "Employee tender; last primary round $11B (Series D, Feb 2026)"
+    },
+    "funding_usd": {
+      "value": 800000000,
+      "date": "2026-05",
+      "url": "https://www.forbes.com/companies/elevenlabs/?list=ai50",
+      "grade": "C"
+    },
+    "arr_usd": {
+      "value": 700000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/c/elevenlabs/",
+      "grade": "D",
+      "note": "Sacra estimate; Forbes reports $116M profit in 2025"
+    },
+    "headcount": {
+      "value": 450,
+      "date": "2026-05",
+      "url": "https://www.forbes.com/companies/elevenlabs/?list=ai50",
+      "grade": "C",
+      "note": "A LinkedIn-based tracker shows 1,122 in Dec 2026; methods differ"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 330000000,
+        "url": "https://sacra.com/c/elevenlabs/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-03",
+        "value": 450000000,
+        "url": "https://sacra.com/c/elevenlabs/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 600000000,
+        "url": "https://sacra.com/c/elevenlabs/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-11",
+        "value": 700000000,
+        "url": "https://sacra.com/c/elevenlabs/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

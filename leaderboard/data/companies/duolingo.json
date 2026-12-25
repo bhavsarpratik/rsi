@@ -1,0 +1,138 @@
+{
+  "id": "duolingo",
+  "name": "Duolingo",
+  "url": "https://www.duolingo.com",
+  "listed": true,
+  "ticker": "DUOL",
+  "exchange": "NASDAQ",
+  "hq": "Pittsburgh, USA",
+  "region": "US",
+  "founded": "2011",
+  "founders": "Luis von Ahn, Severin Hacker",
+  "category": "Consumer internet",
+  "target": "product",
+  "domain": "Consumer",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Duolingo uses generative AI to produce course content and said in April 2025 it would stop using contractors for work AI can do and add headcount only where teams cannot automate. Revenue nearly tripled from 2022 to 2025 while full-time headcount grew from about 600 to 900, so revenue per employee nearly doubled. The AI makes lessons, not better AI, so this is AI adoption rather than recursion.",
+    "missing": "Public numbers on the share of content and code produced by AI and on contractor spend.",
+    "watch_for": "The fiscal 2026 10-K (late February 2027): headcount and content-cost disclosures."
+  },
+  "one_liner": "Declared AI-first in 2025 and phased out contractors; revenue per head up from ~$0.62M (2022) to ~$1.15M (2025).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 1182296000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026069692/duol-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 900,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "grade": "A",
+      "note": "Approximate; 10-K says \"over\" or \"approximately\""
+    },
+    "market_cap_usd": {
+      "value": 8330000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/duolingo/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -13.3,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/DUOL/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 369495000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208823000052/duol-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 531109000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208824000050/duol-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 748024000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208825000042/duol-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 1037589000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 1182296000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026069692/duol-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 600,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208823000052/duol-20221231.htm",
+        "grade": "A",
+        "note": "Approximate; 10-K says \"over\" or \"approximately\""
+      },
+      {
+        "date": "2023-12",
+        "value": 720,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208824000050/duol-20231231.htm",
+        "grade": "A",
+        "note": "Approximate; 10-K says \"over\" or \"approximately\""
+      },
+      {
+        "date": "2024-12",
+        "value": 830,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000156208825000042/duol-20241231.htm",
+        "grade": "A",
+        "note": "Approximate; 10-K says \"over\" or \"approximately\""
+      },
+      {
+        "date": "2025-12",
+        "value": 900,
+        "url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+        "grade": "A",
+        "note": "Approximate; 10-K says \"over\" or \"approximately\""
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Von Ahn memo: Duolingo is AI-first, will phase out contractors for work AI can handle and add headcount only if a team cannot automate.",
+      "source": "The Register",
+      "url": "https://www.theregister.com/2025/04/29/duolingo_ceo_ai_first_shift",
+      "date": "2025-04-29"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "After backlash, the CEO said the memo lacked context and that Duolingo has never laid off full-time staff; headcount kept growing.",
+      "source": "Fortune",
+      "url": "https://fortune.com/2025/08/18/duolingo-ceo-admits-controversial-ai-memo-did-not-give-enough-context-insists-company-never-laid-off-full-time-employees/",
+      "date": "2025-08-18"
+    }
+  ]
+}

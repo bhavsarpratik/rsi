@@ -1,0 +1,84 @@
+{
+  "id": "inherent",
+  "name": "Inherent",
+  "listed": false,
+  "hq": "London",
+  "region": "Europe",
+  "founders": "Edward Hughes, Louis Kirsch, Tantum Collins (ex-DeepMind), Kaloyan Aleksiev",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Science",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "rsi_note": {
+    "verdict": "Inherent trains small research agents with reinforcement learning to replicate published scientific findings; its 27B-parameter Faraday agent is said to beat much larger models at this. The goal is faster science, and there is no claim that Faraday trains its own successor, so it is not recursive self-improvement today. All results are company claims with no published scores.",
+    "missing": "Published scores on a named, independently run benchmark, or Faraday being pointed at AI research itself.",
+    "watch_for": "Public release of its replication benchmark and scores, and whether it reaches its 20–25 person hiring target."
+  },
+  "one_liner": "Faraday, a small RL-trained research agent, is said to beat larger models at replicating published findings; no scores published.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 50000000,
+      "date": "2026-05-30",
+      "url": "https://thenextweb.com/news/inherent-ai-50-million-seed-deepmind-faraday-science",
+      "grade": "B",
+      "note": "Seed co-led by Index and Radical"
+    },
+    "headcount": {
+      "value": 12,
+      "date": "2026-08-27",
+      "url": "https://theaiinsider.tech/2026/08/27/london-startup-inherent-says-small-ai-agent-faraday-outperformed-larger-rivals-on-scientific-replication/",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "headcount": [
+      {
+        "date": "2026-08",
+        "value": 12,
+        "url": "https://theaiinsider.tech/2026/08/27/london-startup-inherent-says-small-ai-agent-faraday-outperformed-larger-rivals-on-scientific-replication/",
+        "grade": "C",
+        "note": "About a dozen; targets 20–25 by end-2026"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2026-05",
+        "value": 50000000,
+        "url": "https://thenextweb.com/news/inherent-ai-50-million-seed-deepmind-faraday-science",
+        "grade": "B",
+        "note": "Seed co-led by Index and Radical"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Claims its 27B Faraday agent beats Claude Opus 4.8 and GPT-5.5 at replicating published findings; benchmark unnamed.",
+      "source": "The AI Insider",
+      "url": "https://theaiinsider.tech/2026/08/27/london-startup-inherent-says-small-ai-agent-faraday-outperformed-larger-rivals-on-scientific-replication/",
+      "date": "2026-08-27"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Agents are designed to improve themselves iteratively on hard scientific problems.",
+      "source": "The AI Insider",
+      "url": "https://theaiinsider.tech/2026/08/27/london-startup-inherent-says-small-ai-agent-faraday-outperformed-larger-rivals-on-scientific-replication/",
+      "date": "2026-08-27"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No scores or independent evaluator; TNW says success will take years to judge.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/inherent-ai-50-million-seed-deepmind-faraday-science",
+      "date": "2026-05-30"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "nscale",
+  "name": "Nscale",
+  "url": "https://www.nscale.com",
+  "hq": "London, UK",
+  "region": "Europe",
+  "founded": "2024",
+  "founders": "Josh Payne (CEO)",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "European AI hyperscaler that filed for a US IPO; H1 2026 revenue $140.6M, up 1,252%, with $1.02B losses. No loop of its own.",
+  "rsi_note": {
+    "verdict": "Nscale builds and operates GPU data centers in Europe, including Stargate Norway. Its IPO filing gives rare audited-grade numbers: $140.6M first-half 2026 revenue, up 1,252%, against $1.02B in losses. It supplies compute to others and runs no self-improvement loop.",
+    "missing": "Not applicable as RSI.",
+    "watch_for": "IPO pricing under the NSCL ticker; it would move to the listed tab."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 3360000000,
+      "date": "2026-09-25",
+      "url": "https://siliconangle.com/2026/09/25/ai-data-center-builder-nscale-raises-3-36b-ahead-of-ipo/",
+      "grade": "B",
+      "note": "Pre-IPO convertible notes led by Third Point, incl. $1B from Nvidia; follows $2B Series C"
+    },
+    "valuation_usd": {
+      "value": 14600000000,
+      "date": "2026-03-09",
+      "url": "https://techcrunch.com/2026/03/09/sandberg-clegg-join-nscale-board-as-this-stargate-norway-startup-hits-14-6b-valuation",
+      "grade": "B",
+      "note": "Series C; IPO reportedly targets $30-35B"
+    },
+    "revenue_usd": {
+      "value": 140600000,
+      "date": "2026-06-30",
+      "url": "https://www.renaissancecapital.com/IPO-Center/News/121767/UK-based-data-center-provider-Nscale-files-for-an-estimated-2.0-billion-US",
+      "grade": "A",
+      "note": "First-half 2026 revenue from IPO filing"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "A",
+      "text": "IPO filing: H1 2026 revenue $140.6M, up 1,252% year over year; losses $1.02B vs $368.9M a year earlier.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/09/25/ai-data-center-builder-nscale-raises-3-36b-ahead-of-ipo/",
+      "date": "2026-09-25"
+    },
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Losses grew faster in absolute terms than revenue; the business is capital-heavy infrastructure, not an AI loop.",
+      "source": "Renaissance Capital",
+      "url": "https://www.renaissancecapital.com/IPO-Center/News/121767/UK-based-data-center-provider-Nscale-files-for-an-estimated-2.0-billion-US",
+      "date": "2026-09-18"
+    }
+  ]
+}

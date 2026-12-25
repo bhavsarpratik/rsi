@@ -1,0 +1,71 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "figure",
+  "name": "Figure",
+  "url": "https://www.figure.ai",
+  "hq": "San Jose, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Brett Adcock (CEO, Archer, Vettery)",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Robotics",
+  "one_liner": "Humanoids running its in-house Helix VLA, deployed at BMW; $39B valuation. Fleet-learning is claimed, not measured.",
+  "rsi_note": {
+    "verdict": "Figure builds humanoid robots and its own vision-language-action model, Helix, after ending an OpenAI partnership. Robots have worked BMW's Spartanburg line, and Figure says deployment lessons shaped Figure 03. Commentary describes a fleet data flywheel, but no public data shows deployment experience automatically improving Helix.",
+    "missing": "Measured Helix improvements traced to fleet data, ideally with a technical report.",
+    "watch_for": "BotQ volume against its 12,000-robots-a-year target and a Helix technical paper."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 1000000000,
+      "date": "2025-09-16",
+      "url": "https://figure.ai/news/series-c",
+      "grade": "B",
+      "note": "Series C, 'exceeds $1B'; ~$1.9B raised total"
+    },
+    "valuation_usd": {
+      "value": 39000000000,
+      "date": "2025-09-16",
+      "url": "https://figure.ai/news/series-c",
+      "grade": "B"
+    },
+    "headcount": {
+      "value": 575,
+      "date": "2026-03",
+      "url": "https://siliconvalleyinvestclub.com/companies/figure/tear-sheet.pdf",
+      "grade": "D",
+      "note": "Revelio Labs estimate via tear sheet"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "F.02 ran 11 months at BMW Spartanburg, supporting production of 30,000+ X3s and loading 90,000+ parts.",
+      "source": "Figure",
+      "url": "https://figure.ai/news/production-at-bmw",
+      "date": "2025"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "F.03 deployed at BMW for logistics sequencing using Helix 02, Figure's in-house whole-body VLA.",
+      "source": "Figure",
+      "url": "https://www.figure.ai/news/f-03-at-bmw",
+      "date": "2026-06"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "BMW frames the F.03 work as a learning effort rather than a full rollout.",
+      "source": "The Robot Report",
+      "url": "https://www.therobotreport.com/bmw-group-deploys-figure-03-humanoid-after-tests-previous-version/",
+      "date": "2026-06-29"
+    }
+  ]
+}

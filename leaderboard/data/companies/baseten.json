@@ -1,0 +1,79 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "baseten",
+  "name": "Baseten",
+  "url": "https://www.baseten.co",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2019",
+  "founders": "Tuhin Srivastava (CEO), Amir Haghighat, Philip Howes, Pankaj Gupta",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "Inference platform for Cursor-era apps, valued at $30B; sells compute to others' loops, no self-improving loop of its own.",
+  "rsi_note": {
+    "verdict": "Baseten runs inference for companies like Cognition, Canva and Coinbase and says its run rate tripled between rounds, with net dollar retention above 400%. It is a supplier to AI products and labs. Nothing public shows its own AI improving its models or infrastructure, so it is not RSI.",
+    "missing": "Any disclosed absolute revenue, and evidence that agents tune its serving stack with measured gains.",
+    "watch_for": "A disclosed revenue figure or IPO filing, which would also give headcount and margin data."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 3000000000,
+      "date": "2026-12-03",
+      "url": "https://www.baseten.co/blog/announcing-our-series-g/",
+      "grade": "B",
+      "note": "Series G in two tranches at $26B and $30B; led by Sands Capital and Altimeter; >$5B raised total per Bloomberg"
+    },
+    "valuation_usd": {
+      "value": 30000000000,
+      "date": "2026-12-03",
+      "url": "https://www.baseten.co/blog/announcing-our-series-g/",
+      "grade": "B"
+    },
+    "arr_usd": {
+      "value": 600000000,
+      "date": "2026-03",
+      "url": "https://sacra.com/c/baseten/",
+      "grade": "D",
+      "note": "Third-party estimate; company only says run rate tripled since prior round"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 200000000,
+        "url": "https://sacra.com/c/baseten/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-03",
+        "value": 600000000,
+        "url": "https://sacra.com/c/baseten/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Run rate tripled since the prior round; enterprise business up 6x quarter over quarter; NDR above 400%. No absolute revenue given.",
+      "source": "Unite.AI",
+      "url": "https://unite.ai/baseten-raises-3b-series-g-at-30b-valuation-to-build-durable-ai",
+      "date": "2026-12-04"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Growth plan is more enterprise sales and forward-deployed engineers, a human-scaled model rather than an automated loop.",
+      "source": "Pulse 2.0",
+      "url": "https://pulse2.com/baseten-raises-3-billion-at-up-to-30-billion-valuation-to-expand-enterprise-ai-platform/",
+      "date": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "datadog",
+  "name": "Datadog",
+  "url": "https://www.datadoghq.com",
+  "listed": true,
+  "ticker": "DDOG",
+  "exchange": "NASDAQ",
+  "hq": "New York, USA",
+  "region": "US",
+  "founded": "2010",
+  "founders": "Olivier Pomel, Alexis Le-Quoc",
+  "category": "Enterprise software",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Datadog sells monitoring and security software and AI features such as agents that investigate incidents. Its headcount grew from about 5,200 to 8,100 between 2023 and 2025 while revenue grew from $2.1B to $3.4B, so revenue per employee is roughly flat, per its 10-Ks. No public evidence of AI building its own product at scale.",
+    "missing": "Evidence that AI agents write most of Datadog's code or replace hiring.",
+    "watch_for": "The fiscal 2026 10-K (February 2027)."
+  },
+  "one_liner": "Observability platform; headcount grew 56% (2023-25) vs revenue 61%, so revenue per head is flat at ~$0.42M.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 4278164000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 8100,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K"
+    },
+    "market_cap_usd": {
+      "value": 73330000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/datadog/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 31.7,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/DDOG/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 1675100000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155023000006/ddog-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 2128359000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155024000009/ddog-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 2684275000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000025/ddog-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 3427158000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 4278164000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 4800,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155023000006/ddog-20221231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2023-12",
+        "value": 5200,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155024000009/ddog-20231231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2024-12",
+        "value": 6500,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000025/ddog-20241231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2025-12",
+        "value": 8100,
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "About 8,100 employees at end of 2025, up from 6,500; growth is still hiring-led.",
+      "source": "Datadog 2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm",
+      "date": "2026-02-18"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "listed": false,
+  "status": "removed",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "region": "US",
+  "lists": [],
+  "id": "graphite",
+  "name": "Graphite",
+  "url": "https://graphite.dev",
+  "hq": "New York, US",
+  "founded": "2020",
+  "founders": "Merrill Lutsky, Greg Foster, Tomas Reimers",
+  "removed_reason": "Acquired by Cursor (Anysphere) in December 2025; tracked under Cursor.",
+  "removed_date": "2025-12-19",
+  "one_liner": "Stacked-PR and AI code review (Graphite Agent) tool; acquired by Cursor in Dec 2025. No internal AI-coding figures.",
+  "rsi_note": {
+    "verdict": "Graphite makes stacked pull requests and an AI reviewer, Graphite Agent, that comments on and fixes PRs. It reviews other teams' code; there is no public evidence of a loop improving its own product or any model. Cursor bought it in December 2025.",
+    "missing": "Not applicable after the acquisition.",
+    "watch_for": "Whether Cursor reports AI review as part of its own internal coding loop."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 72000000,
+      "date": "2025-03",
+      "url": "https://research.contrary.com/company/graphite",
+      "grade": "D"
+    },
+    "valuation_usd": {
+      "value": 290000000,
+      "date": "2025-03",
+      "url": "https://research.contrary.com/company/graphite",
+      "grade": "D",
+      "note": "Series B led by Accel; acquisition price undisclosed"
+    },
+    "headcount": {
+      "value": 106,
+      "date": "2026-01",
+      "url": "https://research.contrary.com/company/graphite",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 2000000,
+      "date": "2024",
+      "url": "https://research.contrary.com/company/graphite",
+      "grade": "D",
+      "note": "Estimated 2024 revenue"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2022-05",
+        "value": 20000000,
+        "url": "https://research.contrary.com/company/graphite",
+        "grade": "D"
+      },
+      {
+        "date": "2025-03",
+        "value": 72000000,
+        "url": "https://fortune.com/2025/12/19/cursor-ai-coding-startup-graphite-competition-heats-up/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Graphite Agent, an AI reviewer that comments on and suggests fixes for PRs, is a released product.",
+      "source": "Contrary Research",
+      "url": "https://research.contrary.com/company/graphite",
+      "date": "2026-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "Cursor acquired Graphite; it keeps its team and product but is no longer independent.",
+      "source": "Cursor",
+      "url": "https://cursor.com/blog/graphite",
+      "date": "2025-12-19"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "autoinference",
+  "name": "AutoInference",
+  "url": "https://autoinference.ai",
+  "hq": "Toronto",
+  "region": "Other",
+  "founded": "2026",
+  "founders": "Vector Institute spinout",
+  "category": "AI infrastructure",
+  "target": "ai",
+  "domain": "Compute & infra",
+  "lists": [],
+  "one_liner": "Vector Institute spinout that autonomously tunes model serving; claims up to 10x throughput on the same GPUs.",
+  "rsi_note": {
+    "verdict": "AutoInference automates the tuning of how models are served, searching serving configurations so customers get more throughput from the same GPUs. It is an optimization loop over infrastructure settings, not AI improving AI: nothing feeds back into model capability. Strongest evidence is a customer claim that Ribbon served twice as many users on identical hardware.",
+    "missing": "Any evidence of agents writing or improving models or kernels, rather than tuning serving settings.",
+    "watch_for": "Independent benchmarks of its 10x claim on public models."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 5700000,
+      "date": "2026-12-01",
+      "url": "https://betakit.com/autoinference-launches-with-8-million-to-get-corporate-ai-costs-under-control/",
+      "grade": "C",
+      "note": "C$8M pre-seed led by Staircase Ventures"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Says early deployments deliver up to 10x more performance on the same compute; Ribbon reports 2x users at half the serving cost.",
+      "source": "BetaKit",
+      "url": "https://betakit.com/autoinference-launches-with-8-million-to-get-corporate-ai-costs-under-control/",
+      "date": "2026-12-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Product automates serving configuration for existing models; it does not change models or feed results back into AI R&D.",
+      "source": "BetaKit",
+      "url": "https://betakit.com/autoinference-launches-with-8-million-to-get-corporate-ai-costs-under-control/",
+      "date": "2026-12-01"
+    }
+  ]
+}

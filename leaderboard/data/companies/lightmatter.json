@@ -1,0 +1,49 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "lightmatter",
+  "name": "Lightmatter",
+  "url": "https://lightmatter.co",
+  "hq": "Boston, US",
+  "region": "US",
+  "founded": "2017",
+  "founders": "Nick Harris (CEO), Darius Bunandar, Thomas Graham (MIT)",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "one_liner": "Photonic interconnect (Passage) linking AI chips with light; last priced at $4.4B in 2024. Feeds compute, no AI loop.",
+  "rsi_note": {
+    "verdict": "Lightmatter makes photonic interconnect that moves data between AI chips with light, which matters for scaling training clusters. It is an input to AI compute, not a self-improving system, and has no public evidence of AI-driven design.",
+    "missing": "Not applicable as RSI; shipping volumes and customers would show its weight in AI clusters.",
+    "watch_for": "Named hyperscaler deployments of Passage."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 400000000,
+      "date": "2024-10-16",
+      "url": "https://www.datacenterdynamics.com/en/news/photonic-computing-company-lightmatter-achieves-44bn-valuation-from-400m-series-d-funding-round/",
+      "grade": "B",
+      "note": "Series D; ~$850M raised total"
+    },
+    "valuation_usd": {
+      "value": 4400000000,
+      "date": "2024-10-16",
+      "url": "https://www.datacenterdynamics.com/en/news/photonic-computing-company-lightmatter-achieves-44bn-valuation-from-400m-series-d-funding-round/",
+      "grade": "B",
+      "note": "Secondary estimates in 2026 range $4.3-4.6B"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "No confirmed priced round since 2024; 2026 valuations are secondary-market estimates.",
+      "source": "Forge Global",
+      "url": "https://forgeglobal.com/insights/how-to-invest-in-lightmatter-stock-pre-ipo/",
+      "date": "2026-08-20"
+    }
+  ]
+}

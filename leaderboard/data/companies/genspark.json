@@ -1,0 +1,72 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "genspark",
+  "name": "Genspark",
+  "url": "https://www.genspark.ai",
+  "hq": "Palo Alto, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Eric Jing, Kay Zhu (ex-Baidu)",
+  "domain": "Productivity",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "General-purpose agent workspace; Sacra estimates ~$85M to ~$250M annualized revenue in Q1 2026. App layer, no loop evidence.",
+  "rsi_note": {
+    "verdict": "Genspark offers a general AI agent that researches, writes, makes slides and calls on many third-party models. Its revenue estimates rose very fast in early 2026, but it is an application layer with no public evidence of its AI improving its own models or code.",
+    "missing": "Company-confirmed revenue and any evidence of agents building the product.",
+    "watch_for": "A company-confirmed ARR figure."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 2600000000,
+      "date": "2026",
+      "url": "https://sacra.com/c/genspark/",
+      "grade": "D",
+      "note": "Series B extension to $485M at $2.6B post-money"
+    },
+    "funding_usd": {
+      "value": 360000000,
+      "date": "2025-11",
+      "url": "https://sacra.com/c/genspark/",
+      "grade": "D",
+      "note": "'Exceeds $360M' before the extension"
+    },
+    "arr_usd": {
+      "value": 250000000,
+      "date": "2026-03",
+      "url": "https://sacra.com/c/genspark/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 20,
+      "date": "2026",
+      "url": "https://sacra.com/c/genspark/",
+      "grade": "D",
+      "note": "Undated on Sacra; treat as very uncertain"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 85000000,
+        "url": "https://sacra.com/c/genspark/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-03",
+        "value": 250000000,
+        "url": "https://sacra.com/c/genspark/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

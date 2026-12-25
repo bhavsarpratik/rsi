@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-12-24",
+  "version": "2.0",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "text": "Valuation per person replaced funding per person as the belief signal inside the leverage pillar (still at most 60%, still gated by loop evidence). Listed companies' reported revenue now counts there too. The board gained a sortable money-per-person column (valuation or revenue), and the belief-vs-evidence chart moved to the top of the page."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Method v2: 178 companies (137 unlisted, 41 listed), split into tabs. Added revenue-per-person trajectories (superlinear, linear, sublinear) with 12-month projections, a page per company with the reasoning behind each verdict, 13 curated startup lists for cross-checking, and stress tests E9–E11 on listed companies. Stock returns since an IPO under a year old are kept apart from one-year returns."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Launched with 36 companies: 33 active private companies ranked, plus 3 removed entries kept for reference. Every metric and evidence item is graded A–D and linked to a source."
+    },
+    {
+      "date": "2026-11-19",
+      "text": "Removed Anthropic: listed on Nasdaq (ANT) on 2026-11-19. Its R&D Automation Index figures stay on the page as a calibration anchor."
+    },
+    {
+      "date": "2026-08-14",
+      "text": "Removed Cursor (Anysphere): acquisition by SpaceX closed on 2026-08-14."
+    },
+    {
+      "date": "2026-02-02",
+      "text": "Removed xAI: acquired by SpaceX on 2026-02-02 (SpaceX later listed on Nasdaq on 2026-06-12)."
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Method v1 after eight stress tests: leverage scaled by loop closure, unranked watchlist for companies with no loop evidence, adjacent and partial tiers need two evidenced stages."
+    }
+  ],
+  "insights": [
+    {
+      "title": "The clearest loop runs inside a big company",
+      "body": "Alphabet’s AlphaEvolve, built on Gemini, sped up a kernel used to train Gemini and recovers about 0.7% of Google’s worldwide compute. No startup on the board shows AI improving its own training stack at that scale.",
+      "link": "company.html?id=alphabet",
+      "link_text": "Alphabet’s evidence"
+    },
+    {
+      "title": "Small, open loops outrank big, quiet ones",
+      "body": "Weco (an agent OpenAI used as the reference in MLE-bench) and Hexo Labs (open code that rewrites its own harness and weights) rank near the top with tiny teams. Labs with billions raised and no public loop sit on the watchlist.",
+      "link": "company.html?id=weco-ai",
+      "link_text": "Weco’s evidence"
+    },
+    {
+      "title": "Agents beat a human record, with about 100 human nudges",
+      "body": "In Prime Intellect’s study, coding agents ran roughly 10,000 nanoGPT speedrun experiments and beat the human record (2,930 vs 2,990 steps). The same study logged about 100 human interventions, and a search forced to find new ideas failed.",
+      "link": "company.html?id=prime-intellect",
+      "link_text": "Prime Intellect’s evidence"
+    },
+    {
+      "title": "Data vendors feed the loop but do not run it",
+      "body": "Mercor’s gross run-rate doubled from $1B to $2B in four months of 2026 by selling expert-written training and RL tasks to labs. Their revenue is a bet on other people’s loops, so they stay on the watchlist.",
+      "link": "company.html?id=mercor",
+      "link_text": "Mercor’s profile"
+    }
+  ]
+}

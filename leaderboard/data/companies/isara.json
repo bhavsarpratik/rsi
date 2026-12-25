@@ -1,0 +1,78 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "isara",
+  "name": "Isara",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Eddie Zhang (ex-OpenAI safety), Henry Gasztowtt (Oxford)",
+  "category": "Research automation",
+  "target": "product",
+  "domain": "Finance",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Coordinates swarms of thousands of agents on analysis tasks; OpenAI-backed at $650M. Listed under self-improving systems by NEA.",
+  "rsi_note": {
+    "verdict": "Isara builds software to coordinate thousands of AI agents on one analytical problem, demoed with about 2,000 agents forecasting gold prices. NEA files it under self-improving systems, but no public source describes the agents improving themselves or the models they run on. With no product in market, it stays on the watchlist.",
+    "missing": "A shipped product and any evidence the swarm's results feed back into better agents.",
+    "watch_for": "First product launch for investment firms."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 94000000,
+      "date": "2026-03-27",
+      "url": "https://thenextweb.com/news/openai-isara-ai-agent-swarms-650m-valuation",
+      "grade": "C"
+    },
+    "valuation_usd": {
+      "value": 650000000,
+      "date": "2026-03-27",
+      "url": "https://thenextweb.com/news/openai-isara-ai-agent-swarms-650m-valuation",
+      "grade": "C"
+    },
+    "headcount": {
+      "value": 14,
+      "date": "2026-03-27",
+      "url": "https://thenextweb.com/news/openai-isara-ai-agent-swarms-650m-valuation",
+      "grade": "C",
+      "note": "Two founders plus roughly a dozen researchers; approximate"
+    },
+    "parallel_agents": {
+      "value": 2000,
+      "date": "2026-03-27",
+      "url": "https://thenextweb.com/news/openai-isara-ai-agent-swarms-650m-valuation",
+      "grade": "C",
+      "note": "Gold-price forecasting demo"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Demo coordinated about 2,000 agents to forecast gold prices; aims at investment firms, then biotech and geopolitics.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/openai-isara-ai-agent-swarms-650m-valuation",
+      "date": "2026-03-27"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "NEA lists Isara Labs under self-improving systems, aiming to automate science.",
+      "source": "NEA",
+      "url": "https://www.nea.com/blog/the-ai-neolab-wild-west",
+      "date": "2026"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No product in market, and coverage describes multi-agent coordination, not agents that improve themselves.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/openai-isara-ai-agent-swarms-650m-valuation",
+      "date": "2026-03-27"
+    }
+  ]
+}

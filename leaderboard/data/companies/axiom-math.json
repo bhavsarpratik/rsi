@@ -1,0 +1,82 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "axiom-math",
+  "name": "Axiom Math",
+  "url": "https://axiommath.ai",
+  "hq": "Palo Alto",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Carina Hong, Shubho Sengupta (ex-FAIR)",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Science",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "AxiomProver solved all 12 Putnam 2025 problems with Lean-verified proofs; claims AI proofs in peer-reviewed journals.",
+  "rsi_note": {
+    "verdict": "Axiom's AxiomProver writes formal Lean proofs, so a proof checker verifies every result, and it solved all 12 Putnam 2025 problems (8 within the exam window, 4 after). It also claims AI-generated proofs of open problems accepted by peer-reviewed journals. This is AI doing verified math research; it becomes self-improvement only if verified proofs retrain the prover, which Axiom has not shown.",
+    "missing": "Evidence that its growing verified-proof library trains successive AxiomProver versions, with measured gains.",
+    "watch_for": "Independent confirmation of the journal-accepted proofs and its code-verification product launch."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 264000000,
+      "date": "2026-03-12",
+      "url": "https://dealroom.co/news/126771-axiom-math-raises-200m-to-verify-ai-generated-code-with-mathematics/",
+      "grade": "C",
+      "note": "$64M seed + $200M Series A; derived"
+    },
+    "valuation_usd": {
+      "value": 1600000000,
+      "date": "2026-03-12",
+      "url": "https://dealroom.co/news/126771-axiom-math-raises-200m-to-verify-ai-generated-code-with-mathematics/",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-10",
+        "value": 64000000,
+        "url": "https://siliconangle.com/2025/10/02/ai-startup-axiom-gets-64m-develop-new-knowledge-advanced-mathematics/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-03",
+        "value": 264000000,
+        "url": "https://dealroom.co/news/126771-axiom-math-raises-200m-to-verify-ai-generated-code-with-mathematics/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.evaluate",
+      "grade": "B",
+      "text": "Putnam 2025 solutions published as Lean proofs; all 12 verify, 8 found within the exam window and 4 after.",
+      "source": "Lean Reservoir",
+      "url": "https://reservoir.lean-lang.org/@AxiomMath/Putnam2025",
+      "date": "2026-01-08"
+    },
+    {
+      "signal": "stage.ideate",
+      "grade": "C",
+      "text": "Says AxiomProver's proofs of open problems were accepted in peer-reviewed journals.",
+      "source": "Axios",
+      "url": "https://axios.com/2026/05/26/axiom-ai-math-journal",
+      "date": "2026-05-26"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Another system (Numina-Lean-Agent) also claims 12/12 on formal Putnam 2025; four Axiom solutions came after the deadline.",
+      "source": "Lean Zulip",
+      "url": "https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Numina-Lean-Agent.20solves.2012.20problems.20on.20Putnam2025.html",
+      "date": "2026-01"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "hexo-labs",
+  "name": "Hexo Labs",
+  "hq": "Palo Alto / Brussels / Toronto (distributed)",
+  "region": "US",
+  "founders": "Research team behind the SIA paper (Hebbar et al., 2026)",
+  "category": "RSI lab",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [],
+  "one_liner": "Open-source SIA: a feedback agent rewrites a task agent's harness and its weights; LawBench 13.5% to 70.1%, kernel 14x faster.",
+  "rsi_note": {
+    "verdict": "Hexo Labs' open-source SIA runs a loop where one language-model agent watches a task agent, then rewrites both its scaffolding code and its model weights, and repeats. That is a real, inspectable self-improvement loop, and weight updates beat harness-only edits by a wide margin (LawBench 50.0% to 70.1%). It improves task agents, not the feedback agent or a frontier model, so it is narrow recursive improvement from a very small company.",
+    "missing": "Evidence the loop improves the feedback agent itself, or independent replication of the paper's results.",
+    "watch_for": "Third-party reproductions on the open repo and any funding announcement."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 270000,
+      "date": "2022-12-14",
+      "url": "https://www.everydev.ai/developers/hexo-labs",
+      "grade": "D",
+      "note": "Aggregator; pre-seed from Antler India"
+    },
+    "improvement_loops": {
+      "value": 5,
+      "date": "2026-05-29",
+      "url": "https://www.marktechpost.com/2026/05/29/hexo-labs-open-sources-sia-a-self-improving-agent-that-updates-both-the-harness-and-the-model-weights/",
+      "grade": "C",
+      "note": "Generations in the bundled example run, not the paper's benchmark runs"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "B",
+      "text": "SIA's Feedback-Agent rewrites the task agent's harness code; paper and MIT-licensed code are public.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/html/2605.27276",
+      "date": "2026-05-28"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "B",
+      "text": "The same feedback agent also runs weight updates on the task model, not just prompt or code edits; paper with open code.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/html/2605.27276",
+      "date": "2026-05-28"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "LawBench rose from 13.5% to 70.1% (prior SOTA 45.0%); a TriMul CUDA kernel got 14x faster vs 1.5x for Claude Code alone.",
+      "source": "MarkTechPost",
+      "url": "https://www.marktechpost.com/2026/05/29/hexo-labs-open-sources-sia-a-self-improving-agent-that-updates-both-the-harness-and-the-model-weights/",
+      "date": "2026-05-29"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Press release frames SIA as accelerating superintelligence and offers researchers compute credits.",
+      "source": "Business Wire",
+      "url": "https://www.businesswire.com/news/home/20260528449793/en/",
+      "date": "2026-05-28"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Results are self-reported on three narrow tasks; the feedback agent is a fixed model that does not improve itself.",
+      "source": "MarkTechPost",
+      "url": "https://www.marktechpost.com/2026/05/29/hexo-labs-open-sources-sia-a-self-improving-agent-that-updates-both-the-harness-and-the-model-weights/",
+      "date": "2026-05-29"
+    }
+  ]
+}

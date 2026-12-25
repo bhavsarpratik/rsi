@@ -1,0 +1,89 @@
+{
+  "id": "cline",
+  "name": "Cline",
+  "url": "https://cline.bot",
+  "region": "US",
+  "founded": "2024",
+  "founders": "Saoud Rizwan",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Cline is an open-source coding agent that runs inside VS Code on whatever model the user picks. Huge adoption (5M installs by Jan 2026, per Sacra) never turned into much revenue: single-digit millions when Replit agreed to buy it in Dec 2026 for about $110M in stock, its last private valuation. Product loop on others' models; not RSI.",
+    "missing": "Nothing pending: the company is being absorbed into Replit, so future evidence would belong to Replit.",
+    "watch_for": "Whether Replit keeps Cline open source under Apache 2.0 as stated and folds it into its agent."
+  },
+  "one_liner": "Open-source VS Code coding agent; 5M installs but single-digit $M revenue. Being acquired by Replit for ~$110M (Dec 2026).",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 32000000,
+      "date": "2025-07",
+      "url": "https://sacra.com/c/cline",
+      "grade": "C",
+      "note": "Seed plus $27M Series A led by Emergence"
+    },
+    "valuation_usd": {
+      "value": 110000000,
+      "date": "2025-07",
+      "url": "https://sacra.com/c/cline",
+      "grade": "D",
+      "note": "Series A post-money; Replit deal priced near it"
+    },
+    "arr_usd": {
+      "value": 5000000,
+      "date": "2025-08",
+      "url": "https://sacra.com/c/cline",
+      "grade": "D",
+      "note": "Sacra estimate; The Information said single-digit millions at deal time"
+    },
+    "headcount": {
+      "value": 17,
+      "date": "2026-12-16",
+      "url": "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee",
+      "grade": "C",
+      "note": "Engineers and researchers joining Replit"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-08",
+        "value": 5000000,
+        "url": "https://sacra.com/c/cline",
+        "grade": "D",
+        "note": "Sacra estimate"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-12",
+        "value": 17,
+        "url": "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Cline is an open-source (Apache 2.0) coding agent; installs grew from 1M (Mar 2025) to 5M (Jan 2026), per Sacra.",
+      "source": "Sacra",
+      "url": "https://sacra.com/c/cline",
+      "date": "2026-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Replit is buying Cline for about $110M in stock, roughly its last valuation, with revenue only in the single-digit millions.",
+      "source": "Techstartups",
+      "url": "https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee",
+      "date": "2026-12-16"
+    }
+  ]
+}

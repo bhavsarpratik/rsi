@@ -1,0 +1,65 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "int21",
+  "name": "INT21",
+  "hq": "Undisclosed (US)",
+  "region": "US",
+  "founded": "2026",
+  "founders": "Bing Xu (ex-NVIDIA Distinguished Engineer; founded HippoML, acquired by NVIDIA)",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "domain": "Compute & infra",
+  "lists": [],
+  "one_liner": "Agent swarms write, benchmark and keep the best GPU kernels and inference engines; claims up to 59% over the best kernel baseline.",
+  "rsi_note": {
+    "verdict": "INT21 runs a closed engineering loop: swarms of agents write CUDA/PTX kernels and whole inference engines, benchmark them on real hardware, and carry lessons into the next generation. That is self-improving infrastructure, not a model improving itself: faster kernels make AI cheaper to run but nothing yet feeds back into the agents' own weights. Strongest evidence is a company-stated 59% win over the best baseline on Kimi Linear Attention kernels.",
+    "missing": "Public benchmark numbers or open kernels that outside engineers can rerun, and proof the engines run in production.",
+    "watch_for": "A published head-to-head against vLLM/SGLang with reproducible numbers, or a named production customer."
+  },
+  "metrics": {},
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "PTX Kernel Factory agents generated and benchmarked GPU kernels on Hopper and Blackwell; best result up to 59% faster than the top baseline on KDA.",
+      "source": "Unite.ai interview",
+      "url": "https://www.unite.ai/bing-xu-founder-and-ceo-of-int21-interview-series/",
+      "date": "2026-09-03"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Its Inference Engine Factory has agents build full engines (kernels, drivers, serving) with no human code review, the company says.",
+      "source": "Unite.ai interview",
+      "url": "https://www.unite.ai/bing-xu-founder-and-ceo-of-int21-interview-series/",
+      "date": "2026-09-03"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "SwarmOS scores each candidate against measurable engineering goals on target hardware and keeps evidence across generations.",
+      "source": "Unite.ai interview",
+      "url": "https://www.unite.ai/bing-xu-founder-and-ceo-of-int21-interview-series/",
+      "date": "2026-09-03"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Company-supplied demo: swarms reportedly produced a working Rust runtime for a new model within an hour of release.",
+      "source": "Wccftech",
+      "url": "https://wccftech.com/exclusive-buying-more-nvidia-b200s-and-fixing-runtimes-are-orthogonal-how-int21s-ai-swarm-killed-python-outcoded-human-experts-and-rewrote-the-drama-3-runtime-in-60-minutes/",
+      "date": "2026"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Claims beating SGLang and vLLM come with no benchmark figures; INT21 itself says this is not model-level recursive self-improvement.",
+      "source": "Unite.ai interview",
+      "url": "https://www.unite.ai/bing-xu-founder-and-ceo-of-int21-interview-series/",
+      "date": "2026-09-03"
+    }
+  ]
+}

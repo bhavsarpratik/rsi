@@ -1,0 +1,67 @@
+{
+  "id": "standard-kernel",
+  "name": "Standard Kernel",
+  "hq": "Palo Alto, US",
+  "founders": "Anne Ouyang (CEO; KernelBench author, ex-Nvidia kernel team), Chris Rinard",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "one_liner": "Agents write GPU kernels at the CUDA/PTX level, the code AI training runs on; claims up to 4x speedups, none independently checked.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 20000000,
+      "date": "2026-03-11",
+      "url": "https://pulse2.com/standard-kernel-20-million-raised-for-ai-systems-that-generate-gpu-kernels-to-optimize-ai-workloads",
+      "grade": "B",
+      "note": "Seed led by Jump Capital; unclear if an earlier General Catalyst round is included"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Multi-agent platform generates GPU kernels; reported up to 4x speedups, sometimes beating cuDNN. No production training deployment public.",
+      "source": "savedelete",
+      "url": "https://savedelete.com/article/standard-kernel-20m-ai-gpu-optimization/",
+      "date": "2026-03-11"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Field caveat: a June 2026 KernelBench-Verified paper found the baseline had TF32 disabled, inflating reported kernel speedups.",
+      "source": "Towards Data Science",
+      "url": "https://towardsdatascience.com/ai-agents-beat-pytorch-writing-faster-cuda-kernels/",
+      "date": "2026-06"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Company release: 80% to 4x gains on end-to-end workloads on Nvidia H100s in partner testing; partners unnamed.",
+      "source": "PR Newswire",
+      "url": "https://www.prnewswire.com/news-releases/standard-kernel-raises-20m-seed-round-to-let-ai-rewrite-the-software-that-runs-ai-302710281.html",
+      "date": "2026-03-11"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "Compute & infra",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-03-11",
+        "value": 20000000,
+        "url": "https://www.prnewswire.com/news-releases/standard-kernel-raises-20m-seed-round-to-let-ai-rewrite-the-software-that-runs-ai-302710281.html",
+        "grade": "B",
+        "note": "Seed led by Jump Capital; an earlier General Catalyst round was undisclosed"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Standard Kernel uses teams of AI agents to write GPU kernels, the low-level code that AI training and serving run on, below the layer most engineers touch. Its CEO wrote KernelBench, the standard test for this task. If its kernels sped up the training of new models, that would be a direct way for AI to make the next AI cheaper. So far the evidence is the company's own: 80% to 4x speedups in testing with unnamed partners, and the field has a record of inflated kernel speedups.",
+    "missing": "A named customer running its kernels in production training, with independently checked speedups.",
+    "watch_for": "A named deployment, for example with strategic investor CoreWeave, or published KernelBench-Verified results."
+  }
+}

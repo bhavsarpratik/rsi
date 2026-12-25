@@ -1,0 +1,44 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "stepfun",
+  "name": "StepFun",
+  "url": "https://www.stepfun.com",
+  "hq": "Shanghai",
+  "region": "China",
+  "founded": "2023",
+  "founders": "Jiang Daxin (ex-Microsoft)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Chinese multimodal model lab raising about $3.2B in 2026 ahead of a Hong Kong IPO; no self-improvement evidence.",
+  "rsi_note": {
+    "verdict": "StepFun builds multimodal models and ships them into phones and devices with partners like Honor, Oppo and ZTE. It raised about $3.2B in 2026 on its way to a Hong Kong IPO, but has published no evidence of automated research. It sits on the watchlist.",
+    "missing": "Any disclosure of AI-run training or evaluation.",
+    "watch_for": "The Hong Kong IPO prospectus, which would give audited revenue and headcount."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 3217000000,
+      "date": "2026-05",
+      "url": "https://www.thestandard.com.hk/finance/article/331515/Stepfun-Chinas-AI-Six-Tigers-finishes-new-US25b-funding-round-for-HK-IPO",
+      "grade": "C",
+      "note": "2026 rounds only (~$717M Jan + ~$2.5B pre-IPO); earlier rounds excluded"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Funding coverage centers on device partnerships and IPO prep; no published automation of its research.",
+      "source": "Caixin",
+      "url": "https://www.caixinglobal.com/2026-01-26/stepfun-raises-717-million-outpacing-newly-listed-ai-rivals-102408206.html",
+      "date": "2026-01-26"
+    }
+  ]
+}

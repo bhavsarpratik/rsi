@@ -1,0 +1,125 @@
+{
+  "id": "litellm",
+  "name": "LiteLLM (BerriAI)",
+  "url": "https://www.litellm.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Krrish Dholakia (CEO), Ishaan Jaffer (CTO); YC W23",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "LiteLLM is an open-source gateway that routes an enterprise's calls to 100+ model providers and tracks spend. It is plumbing for other companies' AI, not a self-improving system: no model is trained and no figure exists for how much of its code AI writes. Not RSI. Notable mainly as one of the leanest teams here: roughly 20 to 30 people at a company-stated $25M+ ARR.",
+    "missing": "Any disclosed share of LiteLLM's own code written by agents, or audited revenue.",
+    "watch_for": "Hiring pace after the Dec 2026 Kleiner-led $24.7M round, which will show whether revenue per head holds."
+  },
+  "one_liner": "Open-source LLM gateway; company says $25M+ ARR on a team of ~20 to 30. Plumbing for others' AI, not RSI.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 26300000,
+      "date": "2026-12-09",
+      "url": "https://siliconangle.com/2026/12/09/litellm-raises-24-7m-to-help-companies-control-ai-access-and-spending/",
+      "grade": "C",
+      "note": "$24.7M round led by Kleiner Perkins plus $1.6M 2023 seed"
+    },
+    "arr_usd": {
+      "value": 25000000,
+      "date": "2026-12-09",
+      "url": "https://dealroom.co/news/talk-jDU5E3KY39o-litellm-passes-25m-arr-as-the-on-prem-switchboard-for-enterprise-ai/",
+      "grade": "C",
+      "note": "'Passed $25m ARR', growing 6 to 8x a year, per CEO"
+    },
+    "headcount": {
+      "value": 20,
+      "date": "2026-12",
+      "url": "https://www.ycombinator.com/companies/litellm",
+      "grade": "C",
+      "note": "YC profile team size; Caplight shows 30 in Nov 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2026-08",
+        "value": 7000000,
+        "url": "https://simplify.jobs/c/LiteLLM",
+        "grade": "D",
+        "note": "Single third-party report"
+      },
+      {
+        "date": "2026-12",
+        "value": 25000000,
+        "url": "https://dealroom.co/news/talk-jDU5E3KY39o-litellm-passes-25m-arr-as-the-on-prem-switchboard-for-enterprise-ai/",
+        "grade": "C"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-06",
+        "value": 14,
+        "url": "https://www.caplight.com/company/berri",
+        "grade": "D",
+        "note": "Caplight, start of quarter to Sep 3 2026"
+      },
+      {
+        "date": "2026-09",
+        "value": 27,
+        "url": "https://www.caplight.com/company/berri",
+        "grade": "D"
+      },
+      {
+        "date": "2026-11",
+        "value": 30,
+        "url": "https://www.caplight.com/company/berri",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2023-08",
+        "value": 1600000,
+        "url": "https://www.caplight.com/company/berri",
+        "grade": "D",
+        "note": "Seed: YC, Gravity Fund, Pioneer Fund"
+      },
+      {
+        "date": "2026-12",
+        "value": 26300000,
+        "url": "https://siliconangle.com/2026/12/09/litellm-raises-24-7m-to-help-companies-control-ai-access-and-spending/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "LiteLLM is open source; its Docker image has been pulled 500M+ times and runs at Nvidia, Netflix, Okta, AT&T and IBM.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/09/litellm-raises-24-7m-to-help-companies-control-ai-access-and-spending/",
+      "date": "2026-12-09"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "CEO says LiteLLM passed $25M ARR growing six to eight times a year.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/talk-jDU5E3KY39o-litellm-passes-25m-arr-as-the-on-prem-switchboard-for-enterprise-ai/",
+      "date": "2026-12-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "ARR claims of $6M, $7M and $10M+ appeared within months in third-party coverage; all figures are self-reported.",
+      "source": "Simplify",
+      "url": "https://simplify.jobs/c/LiteLLM",
+      "date": "2026-08-06"
+    }
+  ]
+}

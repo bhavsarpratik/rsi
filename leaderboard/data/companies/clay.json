@@ -1,0 +1,79 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "clay",
+  "name": "Clay",
+  "url": "https://www.clay.com",
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2017",
+  "founders": "Kareem Amin, Nicolae Rusan",
+  "domain": "Sales & GTM",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "GTM data enrichment with AI research agents; $31M ARR (mid-2024) to an estimated $200M (Sep 2026). A product, not a loop.",
+  "rsi_note": {
+    "verdict": "Clay lets sales and marketing teams pull data from many providers and run AI research agents to enrich and qualify leads. Growth is strong and the business is a workflow product on top of third-party models. No public evidence shows its AI building itself or improving a model.",
+    "missing": "Any evidence that Clay's agents write its product or that customer workflows train its models.",
+    "watch_for": "Company-confirmed ARR with its next priced round."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 7100000000,
+      "date": "2026",
+      "url": "https://sacra.com/c/clay/",
+      "grade": "D",
+      "note": "Sacra header, Series D; Forbes called it $5B-valued in April 2026"
+    },
+    "funding_usd": {
+      "value": 202000000,
+      "date": "2025-08",
+      "url": "https://sacra.com/c/clay/",
+      "grade": "D",
+      "note": "Primary equity through the Series C; excludes tenders and the Series D"
+    },
+    "arr_usd": {
+      "value": 200000000,
+      "date": "2026-09",
+      "url": "https://sacra.com/c/clay/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 300,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/clay/?list=ai50",
+      "grade": "C",
+      "note": "LinkedIn-based counts run far higher (1,040 in Nov 2025), so no series is given"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-06",
+        "value": 31000000,
+        "url": "https://getlatka.com/companies/clay",
+        "grade": "D",
+        "note": "Confirmed by CEO per Latka"
+      },
+      {
+        "date": "2025-12",
+        "value": 100000000,
+        "url": "https://www.forbes.com/companies/clay/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-09",
+        "value": 200000000,
+        "url": "https://sacra.com/c/clay/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

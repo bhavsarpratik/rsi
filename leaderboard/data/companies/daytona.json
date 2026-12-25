@@ -1,0 +1,66 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "daytona",
+  "name": "Daytona",
+  "url": "https://www.daytona.io",
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Ivan Burazin (CEO)",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "Sandboxed computers for AI agents and RL rollouts, used by data vendors and labs; supplies others' loops.",
+  "rsi_note": {
+    "verdict": "Daytona gives AI agents their own fast-starting sandboxed computers, the environments where coding agents and RL rollouts execute. Customers named include Meta, Cohere, Surge AI and Handshake, so it sits inside other companies' training loops. It does not run a loop of its own.",
+    "missing": "Not applicable as RSI; usage or revenue figures would show how central it is to lab RL.",
+    "watch_for": "Disclosed sandbox volume or a frontier lab naming it as RL infrastructure."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 60000000,
+      "date": "2026-10-20",
+      "url": "https://techstartups.com/2026-10-20/daytona-raises-60m-at-1b-valuation-to-provide-ai-agent-infrastructure-to-openai-anthropic-and-others/",
+      "grade": "B",
+      "note": "Series B; Form D showed $48.3M sold of a $60M offering in Aug 2026"
+    },
+    "valuation_usd": {
+      "value": 1000000000,
+      "date": "2026-10-20",
+      "url": "https://techstartups.com/2026-10-20/daytona-raises-60m-at-1b-valuation-to-provide-ai-agent-infrastructure-to-openai-anthropic-and-others/",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-02",
+        "value": 24000000,
+        "url": "https://tech.eu/2026/02/06/daytona-raises-24m-series-a-to-build-agent-native-compute-infrastructure/",
+        "grade": "B"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Customers include Meta, Cohere, Handshake, Snorkel and Surge AI: data and RL vendors run agent rollouts in its sandboxes.",
+      "source": "Tech Startups",
+      "url": "https://techstartups.com/2026-10-20/daytona-raises-60m-at-1b-valuation-to-provide-ai-agent-infrastructure-to-openai-anthropic-and-others/",
+      "date": "2026-10-20"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Moved its production codebase to closed source in June 2026, so its stack is no longer inspectable.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/145417-daytona-lands-48-3m-series-b-for-ai-agent-sandbox-platform/",
+      "date": "2026-08"
+    }
+  ]
+}

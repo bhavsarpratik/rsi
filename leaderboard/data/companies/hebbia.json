@@ -1,0 +1,116 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "hebbia",
+  "name": "Hebbia",
+  "url": "https://www.hebbia.com",
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2020",
+  "founders": "George Sivulka (Stanford PhD dropout)",
+  "domain": "Finance",
+  "lists": [],
+  "one_liner": "Document-analysis agents for finance (Matrix). Steady but slower growth: ~$13M ARR in 2024 to ~$48M by Aug 2026.",
+  "rsi_note": {
+    "verdict": "Hebbia's Matrix product runs AI agents across large document sets for investors and bankers. Growth has been solid but far slower than newer finance and legal peers, and there is no public evidence of a self-improving loop in its product or models.",
+    "missing": "Any disclosure of models trained on its own usage or of agents building its product.",
+    "watch_for": "A new priced round; the last disclosed one was the $130M Series B in 2024."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 700000000,
+      "date": "2024-07",
+      "url": "https://sacra.com/c/hebbia/",
+      "grade": "C",
+      "note": "$130M Series B led by a16z"
+    },
+    "funding_usd": {
+      "value": 161100000,
+      "date": "2024-07",
+      "url": "https://sacra.com/c/hebbia/",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 48000000,
+      "date": "2026-08",
+      "url": "https://sacra.com/c/hebbia/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 179,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/hebbia",
+      "grade": "D"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2023-12",
+        "value": 10000000,
+        "url": "https://sacra.com/c/hebbia/",
+        "grade": "D"
+      },
+      {
+        "date": "2024-07",
+        "value": 13000000,
+        "url": "https://sacra.com/c/hebbia/",
+        "grade": "C",
+        "note": "Reported"
+      },
+      {
+        "date": "2024-12",
+        "value": 17000000,
+        "url": "https://sacra.com/c/hebbia/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 30000000,
+        "url": "https://sacra.com/c/hebbia/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-08",
+        "value": 48000000,
+        "url": "https://sacra.com/c/hebbia/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-09",
+        "value": 91,
+        "url": "https://getlatka.com/companies/hebbia",
+        "grade": "D",
+        "note": "Forbes figure via Latka"
+      },
+      {
+        "date": "2025-01",
+        "value": 103,
+        "url": "https://getlatka.com/companies/hebbia",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2025-09",
+        "value": 134,
+        "url": "https://getlatka.com/companies/hebbia",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-12",
+        "value": 179,
+        "url": "https://www.tipranks.com/private-companies/hebbia",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

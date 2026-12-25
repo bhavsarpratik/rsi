@@ -1,0 +1,82 @@
+{
+  "id": "ricursive-intelligence",
+  "name": "Ricursive Intelligence",
+  "founded": "2025",
+  "founders": "Anna Goldie (CEO), Azalia Mirhoseini (CTO); AlphaChip creators, ex-Google Brain and early Anthropic",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "one_liner": "AI tools for chip design meant to co-evolve chips and models; also trains LLMs (Ripple-65B). No AI-designed chip shown yet.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 335000000,
+      "date": "2026-02-16",
+      "url": "https://techcrunch.com/2026/02/16/how-ricursive-intelligence-raised-335m-at-a-4b-valuation-in-4-months",
+      "grade": "B",
+      "note": "$35M seed + $300M Series A. Not Recursive Superintelligence's $650M, which one aggregator misfiled here"
+    },
+    "valuation_usd": {
+      "value": 4000000000,
+      "date": "2026-01-26",
+      "url": "https://www.datacenterdynamics.com/en/news/ricursive-intelligence-raises-300m-against-4bn-valuation-for-ai-chip-design-platform/",
+      "grade": "C"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Aims for fast co-evolution of models and chips; CEO says a custom architecture could give almost 10x performance per cost of ownership.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/02/16/how-ricursive-intelligence-raised-335m-at-a-4b-valuation-in-4-months",
+      "date": "2026-02-16"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "The Ripple-65B model card says the team iterated the recipe on stock Nvidia hardware; no AI-designed hardware or kernels claimed.",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+      "date": "2026-11-04"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No named customers, no disclosed revenue and no publicly evaluated chip generated end to end by its platform.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/02/16/how-ricursive-intelligence-raised-335m-at-a-4b-valuation-in-4-months",
+      "date": "2026-02-16"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "Chips & hardware",
+  "lists": [
+    "sibuilders.io directory"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-12",
+        "value": 35000000,
+        "url": "https://techcrunch.com/2026/02/16/how-ricursive-intelligence-raised-335m-at-a-4b-valuation-in-4-months",
+        "grade": "B",
+        "note": "Seed led by Sequoia"
+      },
+      {
+        "date": "2026-01-26",
+        "value": 335000000,
+        "url": "https://www.datacenterdynamics.com/en/news/ricursive-intelligence-raises-300m-against-4bn-valuation-for-ai-chip-design-platform/",
+        "grade": "B",
+        "note": "$300M Series A led by Lightspeed at $4B"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Ricursive was founded by the two Google researchers behind AlphaChip, an AI system that helped lay out three generations of Google's TPU AI chips. Its plan is a loop between better AI models and better AI chips, and it is the only chip-design startup here also training its own large models (the open-weights Ripple-65B, November 2026). But the loop is not shown: Ripple's model card says it was tuned on standard Nvidia hardware, and no chip designed end to end by Ricursive's platform has been made public. Its rank rests on pedigree, not output.",
+    "missing": "A chip or chip block designed by its platform, evaluated publicly, ideally one that then trains a Ripple successor.",
+    "watch_for": "A named customer design or tapeout credited to its platform, and whether the next Ripple model claims any AI-designed hardware or kernels."
+  }
+}

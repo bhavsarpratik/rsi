@@ -1,0 +1,197 @@
+{
+  "id": "alphabet",
+  "name": "Alphabet (Google DeepMind)",
+  "url": "https://abc.xyz",
+  "listed": true,
+  "ticker": "GOOGL",
+  "exchange": "NASDAQ",
+  "hq": "Mountain View, US",
+  "region": "US",
+  "founded": "1998",
+  "founders": "Larry Page, Sergey Brin",
+  "category": "Big tech",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [],
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "rsi_note": {
+    "verdict": "Alphabet runs the most concrete AI-improves-its-own-stack loop of any big company. Its AlphaEvolve agent, powered by Gemini, sped up a Gemini training kernel, recovers about 0.7% of Google's worldwide compute, and proposed a circuit now in TPU silicon; AlphaChip has laid out blocks of every TPU since 2020. Each gain is real but small, and humans still choose the research direction, so this is a partial loop, not recursive self-improvement.",
+    "missing": "A disclosed, measured share of Gemini research (not just code or kernels) run by AI agents, or a model generation credited mainly to AI-run experiments.",
+    "watch_for": "DeepMind's next Gemini release notes and any quantified update to AlphaEvolve's impact on Gemini training or TPU design."
+  },
+  "one_liner": "AlphaEvolve tunes Gemini kernels, recovers 0.7% of Google compute and put a circuit in TPUs; AI writes ~75% of new code.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 471100000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/googl/revenue/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026 from 10-K/10-Q, via stockanalysis.com"
+    },
+    "headcount": {
+      "value": 204757,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/googl/employees/",
+      "grade": "B",
+      "note": "Sep 30, 2026, from 10-Q via stockanalysis.com"
+    },
+    "market_cap_usd": {
+      "value": 3470000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/googl/statistics/",
+      "grade": "C",
+      "note": "Rounded to $0.01T at Dec 18, 2026 close"
+    },
+    "stock_1y_pct": {
+      "value": -4.8,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/googl/statistics/",
+      "grade": "C",
+      "note": "52-week price change; excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 282840000000,
+        "url": "https://stockanalysis.com/stocks/googl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-12",
+        "value": 307390000000,
+        "url": "https://stockanalysis.com/stocks/googl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-12",
+        "value": 350020000000,
+        "url": "https://stockanalysis.com/stocks/googl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-12",
+        "value": 402840000000,
+        "url": "https://stockanalysis.com/stocks/googl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 471100000000,
+        "url": "https://stockanalysis.com/stocks/googl/revenue/",
+        "grade": "B",
+        "note": "TTM to Sep 30, 2026 (10-K/10-Q), via stockanalysis.com"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 190234,
+        "url": "https://stockanalysis.com/stocks/googl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-12",
+        "value": 182502,
+        "url": "https://stockanalysis.com/stocks/googl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-12",
+        "value": 183323,
+        "url": "https://stockanalysis.com/stocks/googl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-12",
+        "value": 190820,
+        "url": "https://stockanalysis.com/stocks/googl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 204757,
+        "url": "https://stockanalysis.com/stocks/googl/employees/",
+        "grade": "B",
+        "note": "Sep 30, 2026 (10-Q), via stockanalysis.com"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "AlphaEvolve sped a Gemini matmul kernel 23% (1% less training time), FlashAttention up to 32.5%, and proposed a Verilog change adopted in a TPU.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "date": "2025-05-14"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "AlphaEvolve's Borg scheduling heuristic, in production over a year, recovers on average 0.7% of Google's worldwide compute.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "date": "2025-05-14"
+    },
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "One year on: AlphaEvolve is a regular tool for next-gen TPU design; Jeff Dean says a proposed circuit went into the silicon.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/alphaevolve-impact/",
+      "date": "2026-05-07"
+    },
+    {
+      "signal": "gen.repeat",
+      "grade": "C",
+      "text": "AlphaChip layouts taped out in successive TPUs: 10 blocks in TPU v5e, 15 in v5p, 25 in Trillium; also used in the Axion CPU.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design/",
+      "date": "2024-09-26"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Pichai: about 75% of Google's new code is AI-generated and engineer-approved, up from about 50% the previous fall and 25% in late 2024.",
+      "source": "Semafor",
+      "url": "https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated",
+      "date": "2026-04-24"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "D",
+      "text": "DeepMind chief Kavukcuoglu says agents get compute to run some experiments on their own for the next Gemini generation.",
+      "source": "WinBuzzer (DeepMind podcast)",
+      "url": "https://winbuzzer.com/2026/11/30/deepmind-chief-says-ai-helped-build-better-gemini-models-xcxwbn/",
+      "date": "2026-11-30"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Same report: how much research the agents do is unclear, DeepMind is far from an AI that builds its successor, and compute may explain Gemini gains.",
+      "source": "WinBuzzer",
+      "url": "https://winbuzzer.com/2026/11/30/deepmind-chief-says-ai-helped-build-better-gemini-models-xcxwbn/",
+      "date": "2026-11-30"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "AlphaChip's Nature results were disputed; Nature added an addendum after an investigation, and critics say benchmarks were not shared.",
+      "source": "Wikipedia: AlphaChip controversy",
+      "url": "https://en.wikipedia.org/wiki/AlphaChip_(controversy)",
+      "date": "2024-09-26"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "broadcom",
+  "name": "Broadcom",
+  "url": "https://www.broadcom.com",
+  "listed": true,
+  "ticker": "AVGO",
+  "exchange": "NASDAQ",
+  "hq": "Palo Alto, USA",
+  "region": "US",
+  "founded": "1961",
+  "founders": "Hock Tan (CEO since 2006); traces to HP semiconductor unit",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Broadcom builds custom AI chips (XPUs) and networking for hyperscalers, so it supplies hardware to other companies' loops. Its revenue per employee jumped from about $1.4M (FY2024) to $3.4M (FY2026) as AI chip sales grew and VMware staff were cut, per its 10-Ks. None of that is evidence of AI designing Broadcom's chips or software.",
+    "missing": "Public evidence that AI tools designed a shipped Broadcom chip or wrote most of its software.",
+    "watch_for": "FY2027 quarterly 10-Qs: whether AI semiconductor revenue keeps growing with headcount flat."
+  },
+  "one_liner": "Custom AI accelerators and networking; FY2026 revenue $106.5B with ~31,000 staff, down from 37,000 after VMware (10-K).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 106531000000,
+      "date": "2026-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "grade": "A"
+    },
+    "headcount": {
+      "value": 31000,
+      "date": "2026-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K"
+    },
+    "market_cap_usd": {
+      "value": 1870000000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/broadcom/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 3.7,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/AVGO/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-10",
+        "value": 33203000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016822000118/avgo-20221030.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-10",
+        "value": 35819000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/avgo-20231029.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-11",
+        "value": 51574000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/avgo-20241103.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-11",
+        "value": 63887000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-11",
+        "value": 106531000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+        "grade": "A"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-10",
+        "value": 20000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016822000118/avgo-20221030.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2023-10",
+        "value": 20000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/avgo-20231029.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2024-11",
+        "value": 37000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/avgo-20241103.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2025-11",
+        "value": 33000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2026-11",
+        "value": 31000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount fell from ~37,000 (FY2024) to ~31,000 (FY2026) after VMware integration; revenue-per-head gains are M&A and AI demand, not an internal AI loop.",
+      "source": "Broadcom FY2026 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "date": "2026-12-16"
+    }
+  ]
+}

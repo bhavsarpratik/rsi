@@ -1,0 +1,60 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "mecka",
+  "name": "Mecka",
+  "hq": "New York, US",
+  "region": "US",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Data & evals",
+  "one_liner": "Records human activity and sells it as training and eval data to robot labs; says run rate passed $100M. Feeds others' loops.",
+  "rsi_note": {
+    "verdict": "Mecka collects egocentric video and other human-action recordings and turns them into training and evaluation data for humanoid and industrial robot labs. It is a supplier of inputs to other companies' robot learning loops, not a loop itself. Its growth (Series B to Series C in about two months) shows how hungry robot labs are for data.",
+    "missing": "Not applicable as RSI; customer names would show which robot loops depend on it.",
+    "watch_for": "Named lab customers and whether synthetic or fleet data starts displacing human recordings."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 126000000,
+      "date": "2026-12-08",
+      "url": "https://techstartups.com/?p=141330",
+      "grade": "B",
+      "note": "Series C led by Lightspeed with CapitalG and Sequoia; follows $60M Series B ~2 months earlier"
+    },
+    "valuation_usd": {
+      "value": 1400000000,
+      "date": "2026-12-08",
+      "url": "https://techstartups.com/?p=141330",
+      "grade": "C"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-12-08",
+      "url": "https://techstartups.com/?p=141330",
+      "grade": "C",
+      "note": "Company says run rate above $100M"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Supplies large-scale human activity data, including egocentric video, to labs training humanoid and industrial robots.",
+      "source": "Analytics Insight",
+      "url": "https://www.analyticsinsight.net/startups/weekly-funding-roundup-ai-startups-raise-us118b-exa-leads-with-us500m-capital",
+      "date": "2026-12-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Run rate is an unaudited, annualized company figure; the business supplies inputs, it does not improve itself.",
+      "source": "Tech Startups",
+      "url": "https://techstartups.com/?p=141330",
+      "date": "2026-12-09"
+    }
+  ]
+}

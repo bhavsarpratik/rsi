@@ -1,0 +1,82 @@
+{
+  "id": "autoscience",
+  "name": "Autoscience Institute",
+  "listed": false,
+  "hq": "San Mateo",
+  "region": "US",
+  "founded": "2024",
+  "founders": "Eliot Cowan (CEO)",
+  "category": "Research automation",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Autoscience builds AI 'scientists' that run machine-learning research, and sells that as a managed service to large companies. Its agent Carl wrote a paper accepted at an ICLR 2025 workshop with light human edits, which shows AI doing ML research, but the output goes to customers' models rather than back into Autoscience's own agents, so it is not a self-improvement loop. Evidence is mostly company-stated.",
+    "missing": "Evidence that its agents improve their own successors, or results on a public ML-research benchmark.",
+    "watch_for": "Named enterprise deployments or a main-track (not workshop) paper authored by its agents."
+  },
+  "one_liner": "Its research agent Carl wrote a paper accepted at an ICLR 2025 workshop with minor human edits; now sells ML research to enterprises.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 14000000,
+      "date": "2026-03-18",
+      "url": "https://www.businesswire.com/news/home/20260318760407/en",
+      "grade": "B",
+      "note": "Seed led by General Catalyst"
+    },
+    "valuation_usd": {
+      "value": 75000000,
+      "date": "2026-03",
+      "url": "https://dealroom.co/companies/autoscience-institute/",
+      "grade": "D",
+      "note": "Aggregator estimate $50–100M; midpoint used"
+    },
+    "headcount": {
+      "value": 28,
+      "date": "2026",
+      "url": "https://dealroom.co/companies/autoscience-institute/",
+      "grade": "D",
+      "note": "Conflicting: 6 vs 11–50; midpoint of 6–50 used"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-03",
+        "value": 14000000,
+        "url": "https://siliconangle.com/2026/03/19/autoscience-builds-automated-research-lab-machine-learning-models-14m/",
+        "grade": "B",
+        "note": "Seed led by General Catalyst"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ideate",
+      "grade": "B",
+      "text": "A paper written by its agent Carl passed peer review at an ICLR 2025 workshop; company says only minor human edits were made.",
+      "source": "R&D World",
+      "url": "https://www.rdworldonline.com/startup-autoscience-says-its-ai-agent-carl-just-wrote-the-first-academically-peer-reviewed-paper/",
+      "date": "2025"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "A UC San Diego professor objected that AI-scientist papers use peer reviewers as unconsented evaluators; a workshop paper is a low bar.",
+      "source": "R&D World",
+      "url": "https://www.rdworldonline.com/startup-autoscience-says-its-ai-agent-carl-just-wrote-the-first-academically-peer-reviewed-paper/",
+      "date": "2025"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Offers an autonomous ML research lab of AI scientists as a managed service; says it can compress a decade of ML research into months.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/03/19/autoscience-builds-automated-research-lab-machine-learning-models-14m/",
+      "date": "2026-03-19"
+    }
+  ]
+}

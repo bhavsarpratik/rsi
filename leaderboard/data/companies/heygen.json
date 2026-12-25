@@ -1,0 +1,104 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "heygen",
+  "name": "HeyGen",
+  "url": "https://www.heygen.com",
+  "hq": "Los Angeles, US",
+  "region": "US",
+  "founded": "2020",
+  "founders": "Joshua Xu, Wayne Liang",
+  "domain": "Creative & media",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "AI avatar video: ~$19M ARR (2023) to ~$205M (Jun 2026) on about $74M raised and ~120-160 staff. Lean, but not RSI.",
+  "rsi_note": {
+    "verdict": "HeyGen makes AI avatar and translated video for marketing and training. It is one of the most capital-efficient companies in the index, reaching about $200M ARR on roughly $74M of funding. It ships its own voice and avatar models, but no public evidence shows AI building its product or research.",
+    "missing": "Evidence that agents build its product or models, with measured effects.",
+    "watch_for": "A priced round that confirms ARR and headcount."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 500000000,
+      "date": "2024-06",
+      "url": "https://sacra.com/c/heygen/",
+      "grade": "D",
+      "note": "$60M Series A led by Benchmark"
+    },
+    "funding_usd": {
+      "value": 74000000,
+      "date": "2024-06",
+      "url": "https://sacra.com/c/heygen/",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 205000000,
+      "date": "2026-06",
+      "url": "https://sacra.com/c/heygen/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 120,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/heygen/?list=ai50",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2023-12",
+        "value": 19000000,
+        "url": "https://sacra.com/c/heygen/",
+        "grade": "D"
+      },
+      {
+        "date": "2024-12",
+        "value": 57500000,
+        "url": "https://sacra.com/c/heygen/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 123000000,
+        "url": "https://sacra.com/c/heygen/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 205000000,
+        "url": "https://sacra.com/c/heygen/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-10",
+        "value": 131,
+        "url": "https://getlatka.com/companies/heygen",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2025-01",
+        "value": 157,
+        "url": "https://getlatka.com/companies/heygen",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-04",
+        "value": 120,
+        "url": "https://www.forbes.com/companies/heygen/?list=ai50",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": []
+}

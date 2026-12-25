@@ -1,0 +1,137 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "replit",
+  "name": "Replit",
+  "url": "https://replit.com",
+  "hq": "Foster City, CA, US",
+  "region": "US",
+  "founded": "2016",
+  "founders": "Amjad Masad, Haya Odeh, Faris Masad",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Replit's Agent builds and deploys apps inside its cloud IDE for non-programmers. The loop is product-side: usage data and agent traces improve the agent harness, but Replit uses third-party frontier models and has published no figure for how much of Replit itself the Agent writes. Revenue went from about $2.8M in 2024 to a company-described path toward a $1B run rate, which is a growth story, not recursive self-improvement.",
+    "missing": "A dated company figure for agent-written share of Replit's own code, or a Replit-trained model improved by its own agent loop.",
+    "watch_for": "Whether Replit confirms reaching its $1B ARR target for end of 2026."
+  },
+  "one_liner": "Agent that builds and deploys apps; ~$2.8M revenue in 2024 to a claimed path to $1B run rate in 2026. Product loop, no own-code data.",
+  "metrics": {
+    "valuation_usd": {
+      "value": 9000000000,
+      "date": "2026-03",
+      "url": "https://www.forbes.com.au/news/innovation/replit-just-raised-400-million-to-beat-claude-at-vibe-coding/",
+      "grade": "C",
+      "note": "$400M Series D led by Georgian"
+    },
+    "funding_usd": {
+      "value": 400000000,
+      "date": "2026-03",
+      "url": "https://www.forbes.com.au/news/innovation/replit-just-raised-400-million-to-beat-claude-at-vibe-coding/",
+      "grade": "C",
+      "note": "Series D round size; ~$478M raised before it per PitchBook estimate"
+    },
+    "arr_usd": {
+      "value": 525000000,
+      "date": "2026-04",
+      "url": "https://sacra.com/research/replit-passes-500m-year/",
+      "grade": "D",
+      "note": "Sacra estimate; company says on track for $1B ARR by end of 2026"
+    },
+    "headcount": {
+      "value": 495,
+      "date": "2026-06",
+      "url": "https://www.reveliolabs.com/companies/replit/employees",
+      "grade": "D",
+      "note": "Revelio Labs profile-based estimate; TechCrunch reported 110 employees in Oct 2025"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-06",
+        "value": 100000000,
+        "url": "https://techcrunch.com/2025/09/10/replit-hits-3b-valuation-on-150m-annualized-revenue",
+        "grade": "C",
+        "note": "Masad tweet"
+      },
+      {
+        "date": "2025-09",
+        "value": 150000000,
+        "url": "https://techcrunch.com/2025/09/10/replit-hits-3b-valuation-on-150m-annualized-revenue",
+        "grade": "C"
+      },
+      {
+        "date": "2025-12",
+        "value": 300000000,
+        "url": "https://sacra.com/research/replit-passes-500m-year/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2026-04",
+        "value": 525000000,
+        "url": "https://sacra.com/research/replit-passes-500m-year/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-12",
+        "value": 178,
+        "url": "https://www.reveliolabs.com/companies/replit/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-06",
+        "value": 206,
+        "url": "https://www.reveliolabs.com/companies/replit/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 299,
+        "url": "https://www.reveliolabs.com/companies/replit/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 495,
+        "url": "https://www.reveliolabs.com/companies/replit/employees",
+        "grade": "D",
+        "note": "Revelio series; company-stated counts are lower (110 in Oct 2025)"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Revenue was about $2.8M for all of 2024; Masad says Replit is now tracking toward a billion-dollar annual run rate.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/05/01/replits-amjad-masad-on-the-cursor-deal-fighting-apple-and-why-hed-rather-not-sell",
+      "date": "2026-05-01"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Replit Agent, which builds and deploys full apps, is a released product with 50M+ users per the company.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2025/10/02/after-nine-years-of-grinding-replit-finally-found-its-market-can-it-keep-it",
+      "date": "2025-10-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Replit declined to give Forbes a current revenue figure; post-2025 ARR numbers are run-rate claims or third-party estimates, and no own-code AI share is published.",
+      "source": "Forbes Australia",
+      "url": "https://www.forbes.com.au/news/innovation/replit-just-raised-400-million-to-beat-claude-at-vibe-coding/",
+      "date": "2026-03-19"
+    }
+  ]
+}

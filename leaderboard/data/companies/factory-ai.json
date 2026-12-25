@@ -1,0 +1,149 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "region": "US",
+  "lists": [],
+  "id": "factory-ai",
+  "name": "Factory",
+  "url": "https://factory.ai",
+  "hq": "San Francisco, US",
+  "founded": "2023",
+  "founders": "Matan Grinberg (ex-Berkeley physics PhD), Eno Reyes (ex-Hugging Face)",
+  "one_liner": "Signals mines Droid sessions, files tickets, and Droid fixes itself (73% auto-resolved, human approves merge). Product loop, not model.",
+  "rsi_note": {
+    "verdict": "Factory sells Droids, coding agents for enterprises. Its Signals system uses LLM judges to find friction in user sessions, files Linear tickets, and has Droid implement and review the fix; Factory says 73% of such issues resolve automatically, with a human approving each merge. That is a genuine automated improvement loop on the agent product, but it edits harness code and prompts, not model weights, so it is self-improving software rather than recursive self-improvement of AI.",
+    "missing": "A measured company-wide share of merged code written by Droids, or evidence the loop changes models it trains itself.",
+    "watch_for": "Whether Factory publishes Signals results beyond the January 2026 post, or starts training its own models on session data."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 420000000,
+      "date": "2026-09-15",
+      "url": "https://sacra.com/c/factory/",
+      "grade": "D",
+      "note": "Sum of disclosed rounds per Sacra; Sept 2026 $200M round reported, not company-confirmed"
+    },
+    "valuation_usd": {
+      "value": 5000000000,
+      "date": "2026-09-15",
+      "url": "https://siliconangle.com/2026/09/15/factory-raises-200m-for-its-self-improving-software-development-platform/",
+      "grade": "C",
+      "note": "Reported via WSJ; $1.5B at April 2026 Series C"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/research/factory",
+      "grade": "D",
+      "note": "Sacra estimate; company only says revenue doubled monthly for six months before April 2026"
+    },
+    "improvement_loops": {
+      "value": 1,
+      "date": "2026-01-23",
+      "url": "https://factory.com/news/factory-signals",
+      "grade": "C",
+      "note": "Signals: session analysis to ticket to Droid fix"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 5000000,
+        "url": "https://sacra.com/research/factory",
+        "grade": "D"
+      },
+      {
+        "date": "2026-03",
+        "value": 60000000,
+        "url": "https://sacra.com/research/factory",
+        "grade": "D"
+      },
+      {
+        "date": "2026-11",
+        "value": 100000000,
+        "url": "https://sacra.com/research/factory",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2023-11",
+        "value": 5000000,
+        "url": "https://latent.space/wiki/factory-ai-198fea7c/",
+        "grade": "D"
+      },
+      {
+        "date": "2024-06",
+        "value": 20000000,
+        "url": "https://latent.space/wiki/factory-ai-198fea7c/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-09",
+        "value": 70000000,
+        "url": "https://www.businesswire.com/news/home/20250925993478/en/Factory-Unleashes-the-Droids-Raises-%2450-Million-Series-B-from-NEA-Sequoia-Capital-NVIDIA-and-J.P.-Morgan",
+        "grade": "B"
+      },
+      {
+        "date": "2026-04",
+        "value": 220000000,
+        "url": "https://factory.com/news/series-c",
+        "grade": "B"
+      },
+      {
+        "date": "2026-09",
+        "value": 420000000,
+        "url": "https://sacra.com/c/factory/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "Signals uses LLM judges to cluster friction in Droid sessions and files tickets when a pattern crosses a threshold.",
+      "source": "Factory",
+      "url": "https://factory.com/news/factory-signals",
+      "date": "2026-01-23"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Droid takes Signals tickets, implements fixes and reviews its own PRs; 73% of issues auto-resolved, under 4 hours average fix time.",
+      "source": "Factory",
+      "url": "https://factory.com/news/factory-signals",
+      "date": "2026-01-23"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "D",
+      "text": "CEO said parts of Factory's codebase are about 70% written by Factory's own agents (podcast summary).",
+      "source": "Dealroom (MAD Podcast summary)",
+      "url": "https://dealroom.co/news/talk-6X2Hd64_9Ks-factorys-matan-grinberg-every-piece-of-software-will-need-to-be-rewritte/",
+      "date": "2026-12-11"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "A human still approves every Signals PR before merge, and the fixes change harness code, not model weights.",
+      "source": "Factory",
+      "url": "https://factory.com/news/factory-signals",
+      "date": "2026-01-23"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "No company ARR figure; third-party estimates range from $60M to $340M, so revenue growth claims are hard to check.",
+      "source": "Sacra",
+      "url": "https://sacra.com/c/factory/",
+      "date": "2026-11"
+    }
+  ]
+}

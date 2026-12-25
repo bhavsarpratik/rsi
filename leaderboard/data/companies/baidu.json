@@ -1,0 +1,166 @@
+{
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "listed": true,
+  "region": "China",
+  "lists": [],
+  "id": "baidu",
+  "name": "Baidu",
+  "url": "https://www.baidu.com",
+  "ticker": "BIDU",
+  "exchange": "NASDAQ (also HKEX: 9888)",
+  "hq": "Beijing, China",
+  "founded": "2000",
+  "founders": "Robin Li and Eric Xu",
+  "category": "Big tech",
+  "target": "ai",
+  "domain": "Search & knowledge",
+  "rsi_note": {
+    "verdict": "Baidu owns the full stack: ERNIE models, its own Kunlun AI chips (via Kunlunxin) and a cloud. Its loop evidence is mostly AI coding: in 2024 Robin Li said its Comate assistant wrote 27% of new daily code, and its Miaoda agent reportedly writes ~90% of its own code. No public evidence shows ERNIE designing Kunlun chips or training later ERNIE models, so this is AI-assisted engineering, not RSI.",
+    "missing": "An updated company-wide AI code share, or evidence that ERNIE or an agent designs Kunlun chips or runs ERNIE training experiments.",
+    "watch_for": "Kunlunxin's Hong Kong listing filing and the M100 chip launch, and any new AI-code figure at Baidu World or Create 2027."
+  },
+  "one_liner": "Owns models (ERNIE) and chips (Kunlun); AI wrote 27% of new daily code in 2024. No sign AI improves the models or chips themselves.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 18919076006,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/bidu/financials/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026: RMB 126,947M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+    },
+    "headcount": {
+      "value": 33500,
+      "date": "2025-12",
+      "url": "https://stockanalysis.com/stocks/bidu/employees/",
+      "grade": "B",
+      "note": "S&P Global data via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 20520000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/bidu/statistics/",
+      "grade": "C",
+      "note": "At US$62.15 close"
+    },
+    "stock_1y_pct": {
+      "value": -47.99,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/bidu/statistics/",
+      "grade": "C",
+      "note": "52-week price change, excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 18431445604,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001329099/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+        "grade": "A",
+        "note": "RMB 123,675M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2023-12",
+        "value": 20059314456,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001329099/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+        "grade": "A",
+        "note": "RMB 134,598M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2024-12",
+        "value": 19839791356,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001329099/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+        "grade": "A",
+        "note": "RMB 133,125M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2025-12",
+        "value": 19236810730,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001329099/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+        "grade": "A",
+        "note": "RMB 129,079M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2026-09",
+        "value": 18919076006,
+        "url": "https://stockanalysis.com/stocks/bidu/financials/",
+        "grade": "B",
+        "note": "TTM RMB 126,947M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 41300,
+        "url": "https://stockanalysis.com/stocks/bidu/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2023-12",
+        "value": 39800,
+        "url": "https://stockanalysis.com/stocks/bidu/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2024-12",
+        "value": 35900,
+        "url": "https://stockanalysis.com/stocks/bidu/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2025-12",
+        "value": 33500,
+        "url": "https://stockanalysis.com/stocks/bidu/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Robin Li: Baidu's Comate assistant writes 27% of the company's new daily code.",
+      "source": "Yicai Global",
+      "url": "https://www.yicaiglobal.com/news/nearly-a-third-of-baidus-new-codes-are-generated-by-ai-model-founder-says",
+      "date": "2024-04-16"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "D",
+      "text": "Its Miaoda code-generation agent reportedly generates around 90% of its own code (product-level, unverified).",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/05/14/baidu-create-2026-ceo-says-ai-is-moving-from-model-competition-to-ai-agent-era-foresees-rise-of-super-individuals/",
+      "date": "2026-05-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The 27% company-wide figure dates from April 2024; Create 2026 coverage gave no updated share of Baidu code written by AI.",
+      "source": "TechNode",
+      "url": "https://technode.com/2026/05/14/baidu-create-2026-ceo-says-ai-is-moving-from-model-competition-to-ai-agent-era-foresees-rise-of-super-individuals/",
+      "date": "2026-05-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Revenue fell two years running, from RMB 134.6B (2023) to RMB 129.1B (2025), per 20-F filings: no sign of an AI-driven acceleration.",
+      "source": "SEC EDGAR",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001329099/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+      "date": "2026-03-31"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Kunlun chips are Baidu-designed and run its clusters, but no source claims AI designed them.",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kunlunxin",
+      "date": "2026-12-20"
+    }
+  ]
+}

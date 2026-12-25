@@ -1,0 +1,97 @@
+{
+  "id": "imbue",
+  "name": "Imbue",
+  "url": "https://imbue.com",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2021",
+  "founders": "Kanjun Qiu (CEO), Josh Albrecht (CTO); formerly Generally Intelligent",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Imbue raised $200M in 2023 to build reasoning models, trained a 70B model from scratch in 2024, then pivoted to tools for coding agents (Sculptor) and open research tools. Its July 2026 Catalyst tool has agents propose and run training experiments (340 runs on nanochat), which is the shape of an AI-research loop, but Imbue does not say it uses Catalyst to build its own models. Not RSI today; closer in spirit than most product companies.",
+    "missing": "Evidence that Catalyst-style agent loops produce Imbue's own models or products, with before-and-after results.",
+    "watch_for": "Whether Imbue applies Catalyst to its own training or ships a model or product credited to it."
+  },
+  "one_liner": "Ex-model lab turned coding-agent tools; its Catalyst has agents run 340 training experiments on nanochat, not on Imbue's own models.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 212000000,
+      "date": "2023-10-19",
+      "url": "https://latent.space/wiki/imbue-01bcb993/",
+      "grade": "C",
+      "note": "$200M Series B plus $12M from Alexa Fund and Eric Schmidt; total 'above $210M'"
+    },
+    "valuation_usd": {
+      "value": 1000000000,
+      "date": "2023-09-07",
+      "url": "https://techcrunch.com/2023/09/07/imbue-raises-200m-to-build-ai-models-that-can-robustly-reason",
+      "grade": "C",
+      "note": "'Above $1B'"
+    },
+    "headcount": {
+      "value": 44,
+      "date": "2026-09",
+      "url": "https://6figr.com/company/imbue",
+      "grade": "D",
+      "note": "Aggregator; other trackers say 20 to 78"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2023-09",
+        "value": 200000000,
+        "url": "https://imbue.com/blog/introducing-imbue",
+        "grade": "B",
+        "note": "Series B (cumulative approximate)"
+      },
+      {
+        "date": "2023-10",
+        "value": 212000000,
+        "url": "https://imbue.com/blog/imbue-raises-fresh-capital",
+        "grade": "B"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "B",
+      "text": "Catalyst (AGPL) has agents propose, rank and run experiments; reached nanochat val_bpb 0.9361 after 340 five-minute H100 runs.",
+      "source": "Imbue",
+      "url": "https://imbue.com/blog/2026-07-20-imbue-catalyst-nanochat",
+      "date": "2026-07-21"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "Imbue's 70B model, pretrained from scratch on 2T tokens, was scaled with its CARBS hyperparameter optimizer on the first try.",
+      "source": "Imbue",
+      "url": "https://imbue.com/blog/70b-intro",
+      "date": "2024-06"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Sculptor, a UI for running parallel coding agents in containers, is a released product.",
+      "source": "Imbue",
+      "url": "https://imbue.com/blog/sculptor-announce",
+      "date": "2025-09-26"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Catalyst ran on Claude Code with Opus 4.8 against a toy benchmark; Imbue does not say it uses it on its own models.",
+      "source": "Imbue",
+      "url": "https://imbue.com/blog/2026-07-20-imbue-catalyst-nanochat",
+      "date": "2026-07-21"
+    }
+  ]
+}

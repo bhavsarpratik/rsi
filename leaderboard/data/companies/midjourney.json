@@ -1,0 +1,66 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "midjourney",
+  "name": "Midjourney",
+  "url": "https://www.midjourney.com",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2021",
+  "founders": "David Holz (co-founded Leap Motion)",
+  "domain": "Creative & media",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Self-funded image and video model lab: ~$300M revenue (2024) with about 60 staff. Trains its own models, but no AI-built-AI evidence.",
+  "rsi_note": {
+    "verdict": "Midjourney trains its own image and video models and sells subscriptions, with no outside funding and a very small team. User ratings of generated images are a natural preference signal for training, but Midjourney publishes little about its methods, and there is no public evidence of AI running its research.",
+    "missing": "Any technical disclosure of how user feedback is used and whether agents take part in model development.",
+    "watch_for": "Its next model version and any revenue update."
+  },
+  "metrics": {
+    "arr_usd": {
+      "value": 300000000,
+      "date": "2024-12",
+      "url": "https://www.forbes.com/companies/midjourney/?list=ai50",
+      "grade": "C",
+      "note": "Fiscal 2024 revenue per PitchBook via Forbes"
+    },
+    "headcount": {
+      "value": 60,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/midjourney/?list=ai50",
+      "grade": "C"
+    },
+    "funding_usd": {
+      "value": 0,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/midjourney/?list=ai50",
+      "grade": "C",
+      "note": "Has shunned outside funding"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2023-12",
+        "value": 200000000,
+        "url": "https://sacra.com/c/midjourney/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2024-12",
+        "value": 300000000,
+        "url": "https://www.forbes.com/companies/midjourney/?list=ai50",
+        "grade": "C",
+        "note": "Revenue"
+      }
+    ]
+  },
+  "evidence": []
+}

@@ -1,0 +1,113 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "runway",
+  "name": "Runway",
+  "url": "https://runwayml.com",
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2018",
+  "founders": "Cristobal Valenzuela, Alejandro Matamala, Anastasis Germanidis (NYU ITP)",
+  "domain": "Creative & media",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Video generation and 'world model' lab; ARR estimated at ~$200M in Aug 2026, well short of its own $450M year-end target.",
+  "rsi_note": {
+    "verdict": "Runway trains its own video generation and world-simulation models and sells them to creators and studios. It is a model lab, but no public evidence shows AI designing or running its research. Its revenue has also lagged its own forecast: Sacra estimates about $200M ARR in August 2026 against a stated goal of $450M by year end.",
+    "missing": "Evidence that agents run its model training or evaluation, with measured gains between generations.",
+    "watch_for": "Year-end 2026 ARR versus the $450M target."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 5300000000,
+      "date": "2026-02",
+      "url": "https://sacra.com/c/runway/",
+      "grade": "D",
+      "note": "$315M Series E led by General Atlantic"
+    },
+    "funding_usd": {
+      "value": 1050000000,
+      "date": "2026-02",
+      "url": "https://sacra.com/c/runway/",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 200000000,
+      "date": "2026-08",
+      "url": "https://sacra.com/c/runway/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 681,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/runway",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 160 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2023-06",
+        "value": 28000000,
+        "url": "https://getlatka.com/companies/runwayml",
+        "grade": "D",
+        "note": "The Information via Latka"
+      },
+      {
+        "date": "2025-12",
+        "value": 96000000,
+        "url": "https://sacra.com/c/runway/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-04",
+        "value": 100000000,
+        "url": "https://sacra.com/c/runway/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-08",
+        "value": 200000000,
+        "url": "https://sacra.com/c/runway/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-03",
+        "value": 184,
+        "url": "https://getlatka.com/companies/runwayml",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2024-10",
+        "value": 210,
+        "url": "https://getlatka.com/companies/runwayml",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2025-11",
+        "value": 382,
+        "url": "https://getlatka.com/companies/runwayml",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-12",
+        "value": 681,
+        "url": "https://www.tipranks.com/private-companies/runway",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

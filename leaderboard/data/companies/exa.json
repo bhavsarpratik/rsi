@@ -1,0 +1,126 @@
+{
+  "id": "exa",
+  "name": "Exa",
+  "url": "https://exa.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founders": "Will Bryk (CEO), Jeff Wang",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Search & knowledge",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Exa runs a web search engine built for AI agents, with its own crawlers, embedding models and vector index. Its loop is agents querying Exa so Exa improves retrieval for agents; it trains retrieval models but publishes no evidence that AI runs that training. Not RSI, but a key input to other companies' agent loops. Strongest evidence is growth: about $1.9M annualized revenue at end-2024 to over $100M by late 2026 (Sacra estimates, company-confirmed $100M).",
+    "missing": "Evidence that AI agents design or train Exa's own embedding and ranking models.",
+    "watch_for": "What Exa ships with its Dec 2026 $500M Series D 'beyond web search'."
+  },
+  "one_liner": "Search engine for AI agents; ~$2M to $100M+ annualized revenue in two years. Builds its own retrieval models, no AI-led training shown.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 7000000000,
+      "date": "2026-12-09",
+      "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/",
+      "grade": "C",
+      "note": "$500M Series D led by Menlo Ventures"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-10",
+      "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/",
+      "grade": "C",
+      "note": "'Surpassed $100M in ARR'; exact figure undisclosed"
+    },
+    "funding_usd": {
+      "value": 857000000,
+      "date": "2026-12-09",
+      "url": "https://sacra.com/c/exa/",
+      "grade": "D",
+      "note": "Derived: Sacra's $357M through Series C plus $500M Series D"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 1900000,
+        "url": "https://sacra.com/c/exa/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2025-09",
+        "value": 10000000,
+        "url": "https://sacra.com/c/exa/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2025-12",
+        "value": 14000000,
+        "url": "https://sacra.com/c/exa/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2026-10",
+        "value": 100000000,
+        "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/",
+        "grade": "C",
+        "note": "Company: surpassed $100M"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2024-07",
+        "value": 22000000,
+        "url": "https://businesswire.com/news/home/20240716151157/en/Exa-Raises-22MM-to-Build-the-Search-Engine-for-AI/",
+        "grade": "B",
+        "note": "Series A led by Lightspeed; cumulative approximate"
+      },
+      {
+        "date": "2025-09",
+        "value": 107000000,
+        "url": "https://sacra.com/c/exa/",
+        "grade": "D",
+        "note": "After $85M Series B at $700M (Benchmark)"
+      },
+      {
+        "date": "2026-05",
+        "value": 357000000,
+        "url": "https://sacra.com/c/exa/",
+        "grade": "D",
+        "note": "After $250M Series C at $2.2B (a16z)"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Exa's search API is a released product used by 1M+ developers and 8,000 companies, per the company.",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/",
+      "date": "2026-12-09"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Exa says revenue grew more than tenfold in each of the last three years, reaching $100M+ with under 10 ramped sales reps.",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/",
+      "date": "2026-12-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Valuation is roughly 70x disclosed run-rate; growth figures before $100M are third-party estimates, not filings.",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/exa-raises-500m-series-d-at-7b-valuation-to-move-beyond-web-search/",
+      "date": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "mistral",
+  "name": "Mistral AI",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "Europe's largest model maker by funding, with sovereign-AI revenue, but no RSI claims or AI R&D automation figures found.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 24000000000,
+      "date": "2026-09-08",
+      "url": "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round",
+      "grade": "C",
+      "note": "More than €21B post-money after a €3B Series D led by Samsung"
+    },
+    "arr_usd": {
+      "value": 400000000,
+      "date": "2026-01",
+      "url": "https://sacra.com/research/400m-year-napoleon-of-sovereign-ai/",
+      "grade": "D",
+      "note": "Sacra estimate; CFO says on track for $1B ARR by end-2026"
+    },
+    "funding_usd": {
+      "date": "2026-09-08",
+      "value": 6700000000,
+      "url": "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round",
+      "grade": "C",
+      "note": "Approx. equity raised: rounds as listed on Wikipedia plus €1.7B Series C and €3B Series D, EUR converted at about 1.17. Excludes $830M debt (Mar 2026)."
+    },
+    "headcount": {
+      "date": "2026",
+      "value": 1000,
+      "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+      "grade": "D",
+      "note": "'1,000+' per Wikipedia infobox"
+    }
+  },
+  "evidence": [],
+  "listed": false,
+  "url": "https://mistral.ai",
+  "hq": "Paris, France",
+  "region": "Europe",
+  "founded": "2023",
+  "founders": "Arthur Mensch (ex-Google DeepMind), Guillaume Lample and Timothée Lacroix (ex-Meta)",
+  "domain": "Foundation models",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2023-06",
+        "value": 117000000,
+        "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+        "grade": "C",
+        "note": "Seed €105M"
+      },
+      {
+        "date": "2023-12",
+        "value": 545000000,
+        "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+        "grade": "C",
+        "note": "+€385M"
+      },
+      {
+        "date": "2024-06",
+        "value": 1206000000,
+        "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+        "grade": "C",
+        "note": "+$16M Microsoft, +€600M"
+      },
+      {
+        "date": "2025-09",
+        "value": 3200000000,
+        "url": "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round",
+        "grade": "C",
+        "note": "+€1.7B Series C led by ASML; EUR at ~1.17"
+      },
+      {
+        "date": "2026-09",
+        "value": 6700000000,
+        "url": "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round",
+        "grade": "C",
+        "note": "+€3B Series D led by Samsung; EUR at ~1.17"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Mistral is a Paris-based maker of open and commercial language models, sold heavily to European governments and enterprises. It has raised more than any other European AI lab, but it has published no claims or figures about AI doing its own research. On public evidence it is a strong model company, not an RSI company.",
+    "missing": "Any disclosed measure of AI-led research or AI-written training code at Mistral would put it on the board.",
+    "watch_for": "Whether it reaches its stated $1B ARR by end-2026, and any research-automation disclosures in its next model releases."
+  }
+}

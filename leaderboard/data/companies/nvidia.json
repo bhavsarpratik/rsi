@@ -1,0 +1,188 @@
+{
+  "id": "nvidia",
+  "name": "Nvidia",
+  "url": "https://www.nvidia.com",
+  "ticker": "NVDA",
+  "exchange": "NASDAQ",
+  "hq": "Santa Clara, US",
+  "founded": "1993",
+  "founders": "Jensen Huang, Chris Malachowsky, Curtis Priem",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "rsi_note": {
+    "verdict": "Nvidia uses AI inside its own chip design flow: an RL agent (PrefixRL) designed nearly 13,000 arithmetic circuits that shipped in Hopper GPUs, and its ChipNeMo LLMs write EDA scripts for its engineers. Those GPUs then train the AI that helps design the next GPUs, so a hardware loop exists, but AI touches narrow sub-tasks while humans still set the architecture. Its strongest evidence is PrefixRL circuits in a shipping product.",
+    "missing": "A disclosed share of a shipping GPU (or its kernels) designed or verified by AI, beyond single circuit blocks.",
+    "watch_for": "Whether Nvidia's fiscal 2027 10-K or GTC 2027 discloses AI-generated kernels or AI-designed blocks in production Rubin-generation parts."
+  },
+  "one_liner": "AI-designed circuits ship in its GPUs (~13,000 PrefixRL adders in Hopper); LLMs write EDA scripts. Humans still own GPU architecture.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 361810000000,
+      "date": "2026-10",
+      "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+      "grade": "B",
+      "note": "TTM to the quarter ended 2026-10-25, via StockAnalysis; Q3 FY2027 alone was $115.8B (company release)"
+    },
+    "headcount": {
+      "value": 42000,
+      "date": "2026-01",
+      "url": "https://stockanalysis.com/stocks/nvda/employees/",
+      "grade": "B",
+      "note": "Fiscal year end 2026-01-25, from the 10-K via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 3400000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/nvda/statistics/",
+      "grade": "C",
+      "note": "StockAnalysis, priced at the 2026-12-18 close"
+    },
+    "stock_1y_pct": {
+      "value": -17.39,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/nvda/statistics/",
+      "grade": "C",
+      "note": "52-week price change, StockAnalysis; price only, excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-01",
+        "value": 26910000000,
+        "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2023-01",
+        "value": 26970000000,
+        "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2024-01",
+        "value": 60920000000,
+        "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2025-01",
+        "value": 130500000000,
+        "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2026-01",
+        "value": 215938000000,
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+        "grade": "A",
+        "note": "Fiscal 2026, ended 2026-01-25; company results release"
+      },
+      {
+        "date": "2026-10",
+        "value": 361810000000,
+        "url": "https://stockanalysis.com/stocks/nvda/revenue/",
+        "grade": "B",
+        "note": "TTM to 2026-10-25, via StockAnalysis"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-01",
+        "value": 22473,
+        "url": "https://stockanalysis.com/stocks/nvda/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2023-01",
+        "value": 26196,
+        "url": "https://stockanalysis.com/stocks/nvda/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2024-01",
+        "value": 29600,
+        "url": "https://stockanalysis.com/stocks/nvda/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2025-01",
+        "value": 36000,
+        "url": "https://stockanalysis.com/stocks/nvda/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2026-01",
+        "value": 42000,
+        "url": "https://stockanalysis.com/stocks/nvda/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "B",
+      "text": "PrefixRL, a reinforcement-learning agent, designed nearly 13,000 arithmetic circuit instances in the Hopper GPU; best 64-bit adder ~25% smaller than EDA tools.",
+      "source": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/designing-arithmetic-circuits-with-deep-reinforcement-learning/",
+      "date": "2022-07-08"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "B",
+      "text": "ChipNeMo paper: domain-adapted LLMs for Nvidia chip design, used as an engineering assistant, EDA script writer and bug summarizer.",
+      "source": "arXiv (NVIDIA)",
+      "url": "https://arxiv.org/abs/2311.00176",
+      "date": "2023-10-31"
+    },
+    {
+      "signal": "claim",
+      "grade": "B",
+      "text": "DeepSeek-R1 plus a verifier loop generated numerically correct GPU attention kernels for 100% of KernelBench L1 and 96% of L2 problems.",
+      "source": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/",
+      "date": "2025-02-12"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "cuLitho runs computational lithography on Nvidia GPUs, up to 40x faster; TSMC is integrating it to make chips, so GPUs help make next GPUs.",
+      "source": "NVIDIA Newsroom",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-asml-tsmc-and-synopsys-set-foundation-for-next-generation-chip-manufacturing",
+      "date": "2023-03-21"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Nvidia calls AI kernel generation 'a new research area with early results' and says more work is needed; no production use is stated.",
+      "source": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/automating-gpu-kernel-generation-with-deepseek-r1-and-inference-time-scaling/",
+      "date": "2025-02-12"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "cuLitho is GPU-accelerated physics, not AI design, and the launch did not confirm TSMC production use; AI helps manufacture, humans still design.",
+      "source": "NVIDIA Newsroom",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-asml-tsmc-and-synopsys-set-foundation-for-next-generation-chip-manufacturing",
+      "date": "2023-03-21"
+    }
+  ],
+  "listed": true,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "region": "US",
+  "lists": []
+}

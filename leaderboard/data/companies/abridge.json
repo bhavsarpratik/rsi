@@ -1,0 +1,103 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "abridge",
+  "name": "Abridge",
+  "url": "https://www.abridge.com",
+  "hq": "Pittsburgh, US",
+  "region": "US",
+  "founded": "2018",
+  "founders": "Shiv Rao (cardiologist), Zachary Lipton, Florian Metze",
+  "domain": "Healthcare",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Ambient AI scribe for doctors, distributed through Epic. Fast revenue growth; no public evidence of a self-improving loop.",
+  "rsi_note": {
+    "verdict": "Abridge listens to doctor-patient conversations and drafts the clinical note. Clinician edits to notes are a natural feedback signal, but Abridge has not published evidence that those edits automatically retrain its models or that its AI builds its own product. It is a fast-growing clinical documentation business, not RSI.",
+    "missing": "A published method showing clinician corrections flowing into model updates, with measured gains between versions.",
+    "watch_for": "A fresh ARR disclosure after the April 2026 Series E extension."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 5300000000,
+      "date": "2025-06",
+      "url": "https://www.forbes.com/companies/abridge/?list=ai50",
+      "grade": "C",
+      "note": "$300M Series E led by a16z; April 2026 $316M extension had no valuation disclosed"
+    },
+    "funding_usd": {
+      "value": 830000000,
+      "date": "2025-06",
+      "url": "https://www.forbes.com/companies/abridge/?list=ai50",
+      "grade": "C",
+      "note": "Before the reported $316M April 2026 extension"
+    },
+    "arr_usd": {
+      "value": 117000000,
+      "date": "2025-03",
+      "url": "https://sacra.com/c/abridge/",
+      "grade": "D",
+      "note": "Contracted ARR, Q1 2025; no later disclosure found"
+    },
+    "headcount": {
+      "value": 684,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/abridge",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 435 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 60000000,
+        "url": "https://sacra.com/c/abridge/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-03",
+        "value": 117000000,
+        "url": "https://sacra.com/c/abridge/",
+        "grade": "D",
+        "note": "Contracted ARR"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-09",
+        "value": 150,
+        "url": "https://getlatka.com/companies/abridge",
+        "grade": "D",
+        "note": "Forbes figure via Latka"
+      },
+      {
+        "date": "2025-11",
+        "value": 478,
+        "url": "https://getlatka.com/companies/abridge",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-12",
+        "value": 684,
+        "url": "https://www.tipranks.com/private-companies/abridge",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-06",
+        "value": 830000000,
+        "url": "https://www.forbes.com/companies/abridge/?list=ai50",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": []
+}

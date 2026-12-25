@@ -1,0 +1,143 @@
+{
+  "id": "accenture",
+  "name": "Accenture",
+  "url": "https://www.accenture.com",
+  "listed": true,
+  "ticker": "ACN",
+  "exchange": "NYSE",
+  "hq": "Dublin, Ireland",
+  "region": "Europe",
+  "founded": "1989",
+  "founders": "Spun out of Arthur Andersen; CEO Julie Sweet",
+  "category": "IT services",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Accenture sells AI consulting and implementation and says it had nearly 110,000 AI and data practitioners by fiscal 2026. But revenue and headcount move together: from fiscal 2022 to 2026 revenue grew 20% and headcount 13%, leaving revenue per employee around $0.09M, per its 10-Ks. That is the sublinear, labor-scaled model AI is expected to pressure, not a self-improving one.",
+    "missing": "Evidence of revenue growing while headcount falls, driven by AI delivery.",
+    "watch_for": "Q2 fiscal 2027 results (March 2027): headcount trend."
+  },
+  "one_liner": "Largest IT services firm; ~814,000 staff and revenue per head flat near $0.09M. A people-scaled business selling AI services.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 74877715000,
+      "date": "2026-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 814000,
+      "date": "2026-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K"
+    },
+    "market_cap_usd": {
+      "value": 131020000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/accenture/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -14.7,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/ACN/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-08",
+        "value": 61594305000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737322000295/acn-20220831.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-08",
+        "value": 64111745000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737323000324/acn-20230831.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-08",
+        "value": 64896464000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737324000278/acn-20240831.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-08",
+        "value": 69672977000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737325000217/acn-20250831.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-08",
+        "value": 74183445000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-11",
+        "value": 74877715000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-08",
+        "value": 721000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737322000295/acn-20220831.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2023-08",
+        "value": 733000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737323000324/acn-20230831.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2024-08",
+        "value": 774000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737324000278/acn-20240831.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2025-08",
+        "value": 779000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737325000217/acn-20250831.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2026-08",
+        "value": 814000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount grew to ~814,000 in fiscal 2026 (+4.5%) as revenue grew 6.5%; AI has not decoupled revenue from people.",
+      "source": "Accenture FY2026 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "date": "2026-10-16"
+    }
+  ]
+}

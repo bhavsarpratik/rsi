@@ -1,0 +1,72 @@
+{
+  "id": "xai",
+  "name": "xAI",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "Acquired by SpaceX in February 2026. No public RSI statements or AI R&D automation metrics were found before removal.",
+  "status": "removed",
+  "removed_reason": "Acquired by SpaceX (all-stock) on 2026-02-02; SpaceX listed on Nasdaq on 2026-06-12.",
+  "removed_date": "2026-02-02",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 250000000000,
+      "date": "2026-02-02",
+      "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+      "grade": "C",
+      "note": "Value implied by the SpaceX acquisition"
+    },
+    "funding_usd": {
+      "date": "2025-07",
+      "value": 17135000000,
+      "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+      "grade": "C",
+      "note": "Equity rounds summed; Wikipedia notes some figures are rumored"
+    }
+  },
+  "evidence": [],
+  "listed": false,
+  "url": "https://x.ai",
+  "hq": "Austin, US (offices in Palo Alto and London)",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Elon Musk with a founding team including Igor Babuschkin (ex-DeepMind), Jimmy Ba, Christian Szegedy, Greg Yang",
+  "domain": "Foundation models",
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2023-11",
+        "value": 135000000,
+        "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+        "grade": "C"
+      },
+      {
+        "date": "2024-05",
+        "value": 6135000000,
+        "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+        "grade": "C",
+        "note": "+$6B"
+      },
+      {
+        "date": "2024-12",
+        "value": 12135000000,
+        "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+        "grade": "C",
+        "note": "+$6B"
+      },
+      {
+        "date": "2025-07",
+        "value": 17135000000,
+        "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+        "grade": "C",
+        "note": "+$5B equity (plus $5B debt not counted)"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "xAI built the Grok models. It was folded into SpaceX in February 2026 and is no longer an independent company. Before that, it made no public claims or measurements about AI doing its own research, so it never had an RSI case on the record.",
+    "missing": "Not applicable: removed after the SpaceX acquisition.",
+    "watch_for": "SpaceX filings, which now cover xAI and Cursor, for any disclosure of AI-led research."
+  }
+}

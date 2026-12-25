@@ -1,0 +1,145 @@
+{
+  "id": "salesforce",
+  "name": "Salesforce",
+  "url": "https://www.salesforce.com",
+  "listed": true,
+  "ticker": "CRM",
+  "exchange": "NYSE",
+  "hq": "San Francisco, USA",
+  "region": "US",
+  "founded": "1999",
+  "founders": "Marc Benioff, Parker Harris, Dave Moellenhoff, Frank Domingues",
+  "category": "Enterprise software",
+  "target": "product",
+  "domain": "Sales & GTM",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Salesforce sells AI agents (Agentforce) and says it uses them on itself: Marc Benioff said support headcount fell from about 9,000 to 5,000 and suggested no net new engineers in 2025. But its 10-K shows total headcount rising from 76,453 to 83,334 in fiscal 2026, so company-wide revenue per employee is flat. Using AI in support is efficiency, not a loop that improves the AI.",
+    "missing": "Filing-level evidence that total headcount falls while revenue grows, or that agents write most Salesforce code.",
+    "watch_for": "The fiscal 2027 10-K (March 2027): total headcount versus the support and engineering claims."
+  },
+  "one_liner": "Agentforce; CEO says AI cut support staff from ~9,000 to ~5,000, yet total headcount rose to 83,334 (Jan 2026).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 45309000000,
+      "date": "2026-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 83334,
+      "date": "2026-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 125490000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/salesforce/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -36.2,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/CRM/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-01",
+        "value": 26492000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000013/crm-20220131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-01",
+        "value": 31352000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000011/crm-20230131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-01",
+        "value": 34857000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-01",
+        "value": 37895000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-01",
+        "value": 41525000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-10",
+        "value": 45309000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-01",
+        "value": 73541,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000013/crm-20220131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-01",
+        "value": 79390,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000011/crm-20230131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-01",
+        "value": 72682,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-01",
+        "value": 76453,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-01",
+        "value": 83334,
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Benioff says AI agents let Salesforce cut support from ~9,000 to ~5,000 roles and handle half of customer conversations.",
+      "source": "Fortune",
+      "url": "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/",
+      "date": "2025-09-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Total employees rose from 76,453 (Jan 2025) to 83,334 (Jan 2026), so AI support cuts did not shrink the company overall.",
+      "source": "Salesforce FY2026 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "date": "2026-03-02"
+    }
+  ]
+}

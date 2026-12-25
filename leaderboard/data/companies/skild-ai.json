@@ -1,0 +1,86 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "skild-ai",
+  "name": "Skild AI",
+  "url": "https://www.skild.ai",
+  "hq": "Pittsburgh, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Deepak Pathak (CEO), Abhinav Gupta (Carnegie Mellon)",
+  "category": "Frontier lab",
+  "target": "product",
+  "domain": "Robotics",
+  "one_liner": "Omni-bodied robot brain trained on human video, sim and deployment data; claims $100M run rate ten months after launch.",
+  "rsi_note": {
+    "verdict": "Skild trains one robot foundation model across many bodies, using human video, simulation and real deployment data, and licenses it to OEMs like ABB. It describes a data flywheel from deployments, but no paper or measurement shows deployment data automatically improving the next model, so it sits as a product company for now.",
+    "missing": "Published evidence that fleet data measurably improves successive Skild Brain versions.",
+    "watch_for": "A technical report on S1 or the next Skild Brain release with before/after metrics."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 1400000000,
+      "date": "2026-01-14",
+      "url": "https://www.techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/",
+      "grade": "B",
+      "note": "Series C led by SoftBank; ~$2.2B raised total"
+    },
+    "valuation_usd": {
+      "value": 14000000000,
+      "date": "2026-01-14",
+      "url": "https://www.techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/",
+      "grade": "B"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-08",
+      "url": "https://thenextweb.com/news/skild-ai-100m-run-rate-eu-rules",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 30000000,
+        "url": "https://siliconangle.com/2026/01/14/robot-software-startup-skild-ai-raises-1-4b-round-backed-nvidia-jeff-bezos/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-08",
+        "value": 100000000,
+        "url": "https://thenextweb.com/news/skild-ai-100m-run-rate-eu-rules",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "S1 learns unseen long-horizon tasks from a single human video in context; one video worth ~380 teleop examples, per Skild.",
+      "source": "NVIDIA blog",
+      "url": "https://blogs.nvidia.com/blog/skild-ai-s1-physical-ai/",
+      "date": "2026"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Hundreds of robots at 60+ companies; Skild Brain assembles Nvidia Blackwell systems with Foxconn in Houston.",
+      "source": "TNW",
+      "url": "https://thenextweb.com/news/skild-ai-100m-run-rate-eu-rules",
+      "date": "2026-08"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Flywheel claims come from Skild and partner Nvidia; no independent measure of deployment data improving the model.",
+      "source": "TechTarget",
+      "url": "https://www.techtarget.com/ai/news/366650697/Nvidia-backed-Skild-AI-teaches-robots-new-tasks-from-a-single-video",
+      "date": "2026"
+    }
+  ]
+}

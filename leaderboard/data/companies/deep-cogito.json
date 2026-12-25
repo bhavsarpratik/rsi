@@ -1,0 +1,99 @@
+{
+  "id": "deep-cogito",
+  "name": "Deep Cogito",
+  "founded": "2024",
+  "founders": "Drishan Arora, Dhruv Malhotra (both ex-Google)",
+  "category": "RSI lab",
+  "target": "ai",
+  "one_liner": "Open-weight Cogito models trained by amplifying reasoning then distilling it back into weights; three releases from that loop.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 58728177,
+      "date": "2026-11",
+      "url": "https://fourweekmba.com/ai-deep-cogito-has-sold-58-7m-of-an-86m-round-filing-shows/",
+      "grade": "A",
+      "note": "SEC Form D: $58.7M sold of an $86M round; press says over $56M total ($13M seed + $43M Series A)"
+    },
+    "valuation_usd": {
+      "value": 172000000,
+      "date": "2026",
+      "url": "https://dealroom.co/companies/deep-cogito/",
+      "grade": "D",
+      "note": "Single aggregator"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Released Cogito v2.1 671B as open weights, trained with its amplify-then-distill self-improvement method.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/08/26/deep-cogito-raises-43m-to-develop-self-improving-ai-models/",
+      "date": "2025-11"
+    },
+    {
+      "signal": "gen.repeat",
+      "grade": "B",
+      "text": "The same loop produced successive open-weight releases: v1 (Apr 2025), v2, then v2.1 (Nov 2025). No cost or speed curve published.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/08/26/deep-cogito-raises-43m-to-develop-self-improving-ai-models/",
+      "date": "2025-11"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Stated goal: AI that autonomously improves itself; humans still run research and training.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/08/26/deep-cogito-raises-43m-to-develop-self-improving-ai-models/",
+      "date": "2026-08-26"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No new model or research post since Nov 2025 as of Dec 2026; the company's revenue now comes from an enterprise post-training platform.",
+      "source": "Deep Cogito",
+      "url": "https://www.deepcogito.com/research",
+      "date": "2026-12-20"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "Foundation models",
+  "url": "https://www.deepcogito.com",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-08",
+        "value": 13000000,
+        "url": "https://dealroom.co/companies/deep-cogito/",
+        "grade": "D",
+        "note": "Seed"
+      },
+      {
+        "date": "2026-08",
+        "value": 56000000,
+        "url": "https://siliconangle.com/2026/08/26/deep-cogito-raises-43m-to-develop-self-improving-ai-models/",
+        "grade": "B",
+        "note": "'Over $56M' after $43M Series A led by TQ Ventures"
+      },
+      {
+        "date": "2026-11",
+        "value": 58728177,
+        "url": "https://fourweekmba.com/ai-deep-cogito-has-sold-58-7m-of-an-86m-round-filing-shows/",
+        "grade": "A",
+        "note": "SEC Form D: sold of an $86M offering; may overlap the Series A"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Deep Cogito trains open-weight language models with a method it calls iterated distillation and amplification: let the model think longer to get better answers, then train those better answers back into the model, and repeat. The loop has produced three public releases, ending with the 671B-parameter Cogito v2.1 in November 2025, which anyone can download. This is a real self-improvement recipe for a model's reasoning, but people still design and run the research; the AI does not choose what to try next.",
+    "missing": "A published comparison showing each Cogito generation was built with less compute or human effort, or that AI agents now run parts of its research.",
+    "watch_for": "The next open-weight release promised with its 2026 Series A; its research page shows nothing new since November 2025."
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "meta",
+  "name": "Meta Platforms",
+  "url": "https://about.meta.com",
+  "listed": true,
+  "ticker": "META",
+  "exchange": "NASDAQ",
+  "hq": "Menlo Park, US",
+  "region": "US",
+  "founded": "2004",
+  "founders": "Mark Zuckerberg",
+  "category": "Big tech",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [],
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "rsi_note": {
+    "verdict": "Meta's CEO says the most about self-improving AI of any big company but has shown the least public evidence. Zuckerberg wrote in July 2025 that Meta saw 'glimpses of our AI systems improving themselves' and predicted AI would write most code for its AI efforts within 12-18 months; Meta Superintelligence Labs has since shipped the Muse models. No measured share of AI-written code, AI-designed hardware or AI-run research has been disclosed, and its own chief AI officer now warns against unconstrained recursive self-improvement.",
+    "missing": "Any measured figure: share of Meta's code or Muse research done by AI agents, or a specific self-improvement result.",
+    "watch_for": "Whether Meta reports that AI now writes most code for its AI work, the 12-18 month mark Zuckerberg set in April 2025."
+  },
+  "one_liner": "Zuckerberg claims 'glimpses' of self-improving AI and predicted AI writes most of its AI code by now; no numbers disclosed.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 241610000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/meta/revenue/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026 from 10-K/10-Q, via stockanalysis.com"
+    },
+    "headcount": {
+      "value": 66775,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/meta/employees/",
+      "grade": "B",
+      "note": "Sep 30, 2026, from 10-Q via stockanalysis.com; down from 78,865 at end-2025"
+    },
+    "market_cap_usd": {
+      "value": 1820000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/meta/statistics/",
+      "grade": "C",
+      "note": "Rounded to $0.01T at Dec 18, 2026 close"
+    },
+    "stock_1y_pct": {
+      "value": 9.69,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/meta/statistics/",
+      "grade": "C",
+      "note": "52-week price change; excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 116610000000,
+        "url": "https://stockanalysis.com/stocks/meta/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-12",
+        "value": 134900000000,
+        "url": "https://stockanalysis.com/stocks/meta/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-12",
+        "value": 164500000000,
+        "url": "https://stockanalysis.com/stocks/meta/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-12",
+        "value": 200970000000,
+        "url": "https://stockanalysis.com/stocks/meta/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 241610000000,
+        "url": "https://stockanalysis.com/stocks/meta/revenue/",
+        "grade": "B",
+        "note": "TTM to Sep 30, 2026 (10-K/10-Q), via stockanalysis.com"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 86482,
+        "url": "https://stockanalysis.com/stocks/meta/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-12",
+        "value": 67317,
+        "url": "https://stockanalysis.com/stocks/meta/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-12",
+        "value": 74067,
+        "url": "https://stockanalysis.com/stocks/meta/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-12",
+        "value": 78865,
+        "url": "https://stockanalysis.com/stocks/meta/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 66775,
+        "url": "https://stockanalysis.com/stocks/meta/employees/",
+        "grade": "B",
+        "note": "Sep 30, 2026 (10-Q), via stockanalysis.com"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Zuckerberg's superintelligence letter: Meta has begun to see glimpses of its AI systems improving themselves; no example given.",
+      "source": "Meta",
+      "url": "https://www.meta.com/superintelligence/",
+      "date": "2025-07-30"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "D",
+      "text": "Zuckerberg predicted that in 12-18 months most code for Meta's AI efforts would be AI-written; Meta builds coding and Llama research agents.",
+      "source": "Dwarkesh Podcast",
+      "url": "https://www.dwarkesh.com/p/mark-zuckerberg-2",
+      "date": "2025-04-29"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "D",
+      "text": "Meta Superintelligence Labs released Muse Spark (Apr 2026) and open-weight 30B Muse Glimmer (Aug 2026); no AI-built claim attached.",
+      "source": "Wikipedia: Meta Superintelligence Labs",
+      "url": "https://en.wikipedia.org/wiki/Meta_Superintelligence_Labs",
+      "date": "2026-08-10"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Chief AI officer Alexandr Wang: hard to see humanity keeping control over fully unconstrained recursive self-improvement.",
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/11/23/we-should-not-be-okay-with-a-handover-of-society-to-ai-warns-metas-ai-boss",
+      "date": "2026-11-23"
+    }
+  ]
+}

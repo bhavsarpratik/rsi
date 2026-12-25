@@ -1,0 +1,138 @@
+{
+  "id": "cadence",
+  "name": "Cadence Design Systems",
+  "url": "https://www.cadence.com",
+  "listed": true,
+  "ticker": "CDNS",
+  "exchange": "NASDAQ",
+  "hq": "San Jose, USA",
+  "region": "US",
+  "founded": "1988",
+  "founders": "Formed by merger of SDA Systems and ECAD; CEO Anirudh Devgan",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Cadence sells chip-design software, and since February 2026 an agentic system (ChipStack) for front-end design and verification; it says its AI tools have been used in more than 1,000 tapeouts. Like Synopsys, this is the hardware side of a possible loop, but the tapeout count is a vendor claim and the AI assists human-led flows. Headcount grew from 10,200 (2022) to 13,800 (2025), about in step with revenue.",
+    "missing": "An independently documented chip where AI agents did most of the RTL design and verification, with effort figures.",
+    "watch_for": "Fiscal 2026 10-K (February 2027): whether ChipStack moves from early access to reported production use."
+  },
+  "one_liner": "Chip-design software with AI agents (ChipStack, Cerebrus); says its AI tools were used in 1,000+ tapeouts. Revenue per head roughly flat.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 6132096000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 13800,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K"
+    },
+    "market_cap_usd": {
+      "value": 88980000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/cadence-design-systems/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -5.1,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/CDNS/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 3561718000,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367223000011/cdns-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 4089986000,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367224000034/cdns-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 4641264000,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367225000024/cdns-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 5296759000,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 6132096000,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 10200,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367223000011/cdns-20221231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2023-12",
+        "value": 11200,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367224000034/cdns-20231231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2024-12",
+        "value": 12700,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367225000024/cdns-20241231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2025-12",
+        "value": 13800,
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Launched ChipStack AI Super Agent; says its optimization AI and assistants have been used in 1,000+ tapeouts, with early users NVIDIA, Qualcomm, Altera.",
+      "source": "Business Wire (Cadence)",
+      "url": "https://www.businesswire.com/news/home/20260210926552/en/",
+      "date": "2026-02-10"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "ChipStack launched in early access; Qualcomm described its work as an evaluation and the speedups quoted are customer or vendor claims.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/02/10/cadence-announces-chipstack-super-agent-system-chip-design-verification/",
+      "date": "2026-02-10"
+    }
+  ]
+}

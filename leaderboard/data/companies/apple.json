@@ -1,0 +1,157 @@
+{
+  "id": "apple",
+  "name": "Apple",
+  "url": "https://www.apple.com",
+  "listed": true,
+  "ticker": "AAPL",
+  "exchange": "NASDAQ",
+  "hq": "Cupertino, US",
+  "region": "US",
+  "founded": "1976",
+  "founders": "Steve Jobs, Steve Wozniak, Ronald Wayne",
+  "category": "Big tech",
+  "target": "product",
+  "domain": "Consumer",
+  "lists": [],
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "rsi_note": {
+    "verdict": "Apple shows essentially no public evidence of an AI self-improvement loop. Its foundation models are small, trained partly on synthetic data and, per Apple, refined using outputs from Google's Gemini, and in January 2026 it agreed that its next models would be based on Gemini. Apple has disclosed no share of AI-written code and no AI-designed chips, and its own researchers published one of the best-known critiques of reasoning models.",
+    "missing": "Any disclosure that AI writes a measured share of Apple's code, designs Apple silicon, or runs Apple's model research.",
+    "watch_for": "WWDC 2027 and whether Apple reports AI used inside its own chip or software development."
+  },
+  "one_liner": "No public AI self-improvement loop; Apple's models lean on Google's Gemini and its researchers critique reasoning models.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 478830000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/aapl/revenue/",
+      "grade": "B",
+      "note": "Fiscal year to Sep 26, 2026 from 10-K, via stockanalysis.com"
+    },
+    "headcount": {
+      "value": 167000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/aapl/employees/",
+      "grade": "B",
+      "note": "Sep 26, 2026 fiscal year end, from 10-K via stockanalysis.com"
+    },
+    "market_cap_usd": {
+      "value": 4910000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/aapl/statistics/",
+      "grade": "C",
+      "note": "Rounded to $0.01T at Dec 18, 2026 close"
+    },
+    "stock_1y_pct": {
+      "value": 24.25,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/aapl/statistics/",
+      "grade": "C",
+      "note": "52-week price change; excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-09",
+        "value": 394330000000,
+        "url": "https://stockanalysis.com/stocks/aapl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-09",
+        "value": 383290000000,
+        "url": "https://stockanalysis.com/stocks/aapl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-09",
+        "value": 391040000000,
+        "url": "https://stockanalysis.com/stocks/aapl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-09",
+        "value": 416160000000,
+        "url": "https://stockanalysis.com/stocks/aapl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 478830000000,
+        "url": "https://stockanalysis.com/stocks/aapl/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-09",
+        "value": 164000,
+        "url": "https://stockanalysis.com/stocks/aapl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-09",
+        "value": 161000,
+        "url": "https://stockanalysis.com/stocks/aapl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-09",
+        "value": 164000,
+        "url": "https://stockanalysis.com/stocks/aapl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-09",
+        "value": 166000,
+        "url": "https://stockanalysis.com/stocks/aapl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 167000,
+        "url": "https://stockanalysis.com/stocks/aapl/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Apple AI VP says its four custom models were refined using outputs from Gemini frontier models, a distillation-style approach.",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/06/09/apples-new-ai-contains-no-gemini/",
+      "date": "2026-06-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Joint statement: Apple's next-generation foundation models will be based on Google's Gemini models and cloud technology.",
+      "source": "Google",
+      "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+      "date": "2026-01-12"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "Apple researchers found frontier reasoning models' accuracy collapses entirely past certain puzzle complexity.",
+      "source": "Apple Machine Learning Research",
+      "url": "https://machinelearning.apple.com/research/illusion-of-thinking",
+      "date": "2025-06"
+    }
+  ]
+}

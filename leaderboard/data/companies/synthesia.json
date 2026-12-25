@@ -1,0 +1,79 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "synthesia",
+  "name": "Synthesia",
+  "url": "https://www.synthesia.io",
+  "hq": "London, UK",
+  "region": "Europe",
+  "founded": "2017",
+  "founders": "Victor Riparbelli, Steffen Tjerrild, Lourdes Agapito (UCL), Matthias Niessner (TUM)",
+  "domain": "Creative & media",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Enterprise AI avatar video; crossed $100M ARR in April 2025 and about $140M by Feb 2026. Trains avatar models; no RSI evidence.",
+  "rsi_note": {
+    "verdict": "Synthesia sells AI avatar video for corporate training and communications and trains its own avatar models. Growth has been steady rather than explosive, and there is no public evidence of AI running its research or building its product.",
+    "missing": "Any disclosure that agents take part in model development or product engineering.",
+    "watch_for": "UK filed accounts for 2025, which give audited revenue."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 4000000000,
+      "date": "2026-01",
+      "url": "https://www.forbes.com/companies/synthesia/?list=ai50",
+      "grade": "C",
+      "note": "$200M Series E led by GV"
+    },
+    "funding_usd": {
+      "value": 530000000,
+      "date": "2026-01",
+      "url": "https://sacra.com/c/synthesia/",
+      "grade": "D",
+      "note": "'Over $530M'"
+    },
+    "arr_usd": {
+      "value": 140000000,
+      "date": "2026-02",
+      "url": "https://sacra.com/c/synthesia/",
+      "grade": "D",
+      "note": "Company engineering post, per Sacra"
+    },
+    "headcount": {
+      "value": 600,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/synthesia/?list=ai50",
+      "grade": "C",
+      "note": "A LinkedIn-based tracker shows 949 in Dec 2026; methods differ"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 88000000,
+        "url": "https://sacra.com/c/synthesia/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-04",
+        "value": 100000000,
+        "url": "https://sacra.com/c/synthesia/",
+        "grade": "C",
+        "note": "Company announcement"
+      },
+      {
+        "date": "2026-02",
+        "value": 140000000,
+        "url": "https://sacra.com/c/synthesia/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

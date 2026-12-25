@@ -1,0 +1,125 @@
+{
+  "id": "coderabbit",
+  "name": "CodeRabbit",
+  "url": "https://www.coderabbit.ai",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Harjot Gill (CEO; founded Netsil, sold to Nutanix; co-founded FluxNinja), Gur Singh",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "CodeRabbit sells AI code review: models read pull requests and flag bugs before merge. Its loop is a product loop (more reviewed PRs, better review prompts and routing across third-party models); it does not train a frontier model and publishes no figure for how much of its own code AI writes. Not RSI. The strongest evidence is commercial: a company-stated climb from about $15M ARR in Sep 2025 to $100M in Nov 2026.",
+    "missing": "A disclosed share of CodeRabbit's own code written or reviewed by its agents, or a model trained on its review data that improves the reviewer.",
+    "watch_for": "Whether ARR growth holds after the Series C, and any first-party model trained on its 3M+ weekly reviewed PRs."
+  },
+  "one_liner": "AI code reviewer; company says ARR went from $10M to $100M in just over a year. Product loop on third-party models, not RSI.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 231000000,
+      "date": "2026-08",
+      "url": "https://www.arr.club/research/how-coderabbit-went-from-10m-to-100m-arr",
+      "grade": "D",
+      "note": "Forge/Tracxn total as cited by arr.club; priced rounds sum to $222.6M"
+    },
+    "valuation_usd": {
+      "value": 1500000000,
+      "date": "2026-08-12",
+      "url": "https://www.coderabbit.ai/newsroom/coderabbit-series-c-agentic-change-management",
+      "grade": "B",
+      "note": "Series C, co-led by Atomico and Smash Capital"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-11-12",
+      "url": "https://coderabbit.ai/blog/coderabbit-100-million-arr",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-09",
+        "value": 15000000,
+        "url": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/",
+        "grade": "C",
+        "note": "'More than $15M', growing 20% a month, per CEO"
+      },
+      {
+        "date": "2026-08",
+        "value": 50000000,
+        "url": "https://www.arr.club/research/how-coderabbit-went-from-10m-to-100m-arr",
+        "grade": "D",
+        "note": "'$50M+' at Series C, as compiled by arr.club"
+      },
+      {
+        "date": "2026-10",
+        "value": 60000000,
+        "url": "https://www.arr.club/research/how-coderabbit-went-from-10m-to-100m-arr",
+        "grade": "D",
+        "note": "CEO: 'north of 60 to 65 million'"
+      },
+      {
+        "date": "2026-11",
+        "value": 100000000,
+        "url": "https://coderabbit.ai/blog/coderabbit-100-million-arr",
+        "grade": "C"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-09",
+        "value": 88000000,
+        "url": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/",
+        "grade": "B",
+        "note": "After $60M Series B at $550M"
+      },
+      {
+        "date": "2026-08",
+        "value": 231000000,
+        "url": "https://www.arr.club/research/how-coderabbit-went-from-10m-to-100m-arr",
+        "grade": "D",
+        "note": "After $143M Series C (aggregator total)"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "CodeRabbit's reviewer is a released product reviewing 3M+ pull requests a week for 20,000+ customers, per the company.",
+      "source": "CodeRabbit",
+      "url": "https://coderabbit.ai/blog/coderabbit-100-million-arr",
+      "date": "2026-11-12"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Company says ARR grew from $10M to $100M in just over a year and from $1M to $100M in nine quarters.",
+      "source": "CodeRabbit",
+      "url": "https://coderabbit.ai/blog/coderabbit-100-million-arr",
+      "date": "2026-11-12"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "arr.club notes the '$10M to $100M' framing conflicts with TechCrunch's report of $15M+ ARR in Sep 2025; interim figures are unaudited.",
+      "source": "arr.club",
+      "url": "https://www.arr.club/research/how-coderabbit-went-from-10m-to-100m-arr",
+      "date": "2026-11"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The review pipeline is model-agnostic on outside models; nothing shows review data training a CodeRabbit model.",
+      "source": "CodeRabbit",
+      "url": "https://coderabbit.ai/blog/coderabbit-100-million-arr",
+      "date": "2026-11-12"
+    }
+  ]
+}

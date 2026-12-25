@@ -1,0 +1,85 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "fireworks-ai",
+  "name": "Fireworks AI",
+  "url": "https://fireworks.ai",
+  "hq": "Redwood City, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Lin Qiao (CEO, ex-Meta PyTorch lead) and ex-Meta/Google engineers",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "Inference and fine-tuning cloud at $1B+ run rate; powers other labs' and apps' loops but shows no self-improving loop of its own.",
+  "rsi_note": {
+    "verdict": "Fireworks serves and fine-tunes open models for enterprises, processing over 40 trillion tokens a day by its own count. It sells the compute and tuning that customers' improvement loops run on. No public evidence shows its own AI building its models, kernels or platform, so it is infrastructure for RSI, not RSI.",
+    "missing": "Evidence that agents write or tune its serving stack or kernels in production, with measured gains.",
+    "watch_for": "Any disclosure at its Forge conference of automated kernel or model optimization running in production."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 1505000000,
+      "date": "2026-07-16",
+      "url": "https://fireworks.ai/news/fireworks-raises-1-5-billion-series-d",
+      "grade": "B",
+      "note": "Series D led by Atreides, Index Ventures and TCV"
+    },
+    "valuation_usd": {
+      "value": 17500000000,
+      "date": "2026-07-16",
+      "url": "https://fireworks.ai/news/fireworks-raises-1-5-billion-series-d",
+      "grade": "B"
+    },
+    "arr_usd": {
+      "value": 1000000000,
+      "date": "2026-07-16",
+      "url": "https://fireworks.ai/blog/fireworks-series-d-funding",
+      "grade": "C",
+      "note": "Company says it surpassed $1B run rate; Sacra estimated $800M in May 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 305000000,
+        "url": "https://sacra.com/c/fireworks-ai/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-05",
+        "value": 800000000,
+        "url": "https://sacra.com/c/fireworks-ai/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-07",
+        "value": 1000000000,
+        "url": "https://fireworks.ai/blog/fireworks-series-d-funding",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Says it serves 40T+ tokens daily and revenue is up 5x since its last round; growth comes from customers, not a self-improvement loop.",
+      "source": "Fireworks AI",
+      "url": "https://fireworks.ai/news/fireworks-raises-1-5-billion-series-d",
+      "date": "2026-07-16"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No public evidence that Fireworks' own agents build its kernels, models or platform.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/07/16/ai-infrastructure-startup-fireworks-closes-1-5b-round-17-5b-valuation/",
+      "date": "2026-07-16"
+    }
+  ]
+}

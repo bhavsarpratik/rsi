@@ -1,0 +1,60 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "world-labs",
+  "name": "World Labs",
+  "url": "https://www.worldlabs.ai",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2024",
+  "founders": "Fei-Fei Li, Justin Johnson, Christoph Lassner, Ben Mildenhall",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Creative & media",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Fei-Fei Li's spatial-AI lab; Marble generates 3D worlds from text or images. Raised $1B in Feb 2026; no loop evidence.",
+  "rsi_note": {
+    "verdict": "World Labs builds world models that turn images or text into explorable 3D worlds, sold through its Marble product and an Autodesk partnership. Generated worlds could one day train other AI, but the company makes no claim of AI improving its own models. It sits on the watchlist.",
+    "missing": "Evidence that Marble-generated worlds are used to train World Labs' next model in a closed loop.",
+    "watch_for": "The next Marble model release and any disclosed valuation."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 1230000000,
+      "date": "2026-02-18",
+      "url": "https://www.worldlabs.ai/blog/funding-2026",
+      "grade": "B",
+      "note": "$230M (2024) + $1B (2026); derived. Valuation undisclosed; ~$5B talks reported"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2024-09",
+        "value": 230000000,
+        "url": "https://sacra.com/c/world-labs/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-02",
+        "value": 1230000000,
+        "url": "https://www.worldlabs.ai/blog/funding-2026",
+        "grade": "B"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Product generates 3D worlds for creators and Autodesk workflows; no claim of automated model R&D.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/02/18/world-labs-lands-200m-from-autodesk-to-bring-world-models-into-3d-workflows",
+      "date": "2026-02-18"
+    }
+  ]
+}

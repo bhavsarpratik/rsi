@@ -1,0 +1,50 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "concept",
+  "name": "Concept",
+  "url": "https://concept.dev",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2026",
+  "founders": "TK Kong (CEO), Phil Chen",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Productivity",
+  "lists": [],
+  "one_liner": "Operator agent is onboarded like a new hire and remembers feedback; $18M a16z seed. No evidence of weight updates.",
+  "rsi_note": {
+    "verdict": "Concept's Operator agent is meant to learn a company the way an employee does: its harness picks up subtle feedback and remembers small details. That is memory-based adaptation, and coverage does not say the model's weights update from work. With no learning-loop evidence beyond that, it sits on the watchlist under continual-learning-adjacent products.",
+    "missing": "Evidence that Operator's model is retrained from on-the-job feedback and gets measurably better per customer.",
+    "watch_for": "A public customer result showing Operator improving over weeks of use."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 18000000,
+      "date": "2026-12-08",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers",
+      "grade": "C",
+      "note": "Seed led by Andreessen Horowitz"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Operator's harness picks up subtle feedback and remembers details; deployed at Mecka and Backblaze.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers",
+      "date": "2026-12-08"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No statement that the model's weights update during work; adaptation appears to be memory and context.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers",
+      "date": "2026-12-08"
+    }
+  ]
+}

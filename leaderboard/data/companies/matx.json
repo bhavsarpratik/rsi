@@ -1,0 +1,42 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "matx",
+  "name": "MatX",
+  "url": "https://matx.com",
+  "hq": "Mountain View, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Reiner Pope (CEO), Mike Gunter (both ex-Google TPU)",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "one_liner": "Ex-Google TPU team building the MatX One LLM chip; raised $500M at 'several billion'. No shipping product or AI-design evidence.",
+  "rsi_note": {
+    "verdict": "MatX designs a chip optimized for large language models, founded by Google TPU veterans. It is a bet on cheaper training and inference compute for labs. No public evidence shows AI designing its chips, and the product has not shipped.",
+    "missing": "Silicon in customer hands with published benchmarks.",
+    "watch_for": "MatX One tape-out and first customer deployments."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 500000000,
+      "date": "2026-02-24",
+      "url": "https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/",
+      "grade": "B",
+      "note": "Series B; valuation undisclosed beyond 'several billion'"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Raised the Series B to finish and scale manufacturing of MatX One; no product shipped yet.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/02/24/chip-startup-matx-raises-500m-speed-large-language-models/",
+      "date": "2026-02-24"
+    }
+  ]
+}

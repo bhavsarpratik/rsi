@@ -1,0 +1,70 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "white-circle",
+  "name": "White Circle",
+  "hq": "Paris",
+  "region": "Europe",
+  "founders": "Denis Shilov (CEO), Elena Iumagulova",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Security",
+  "lists": [],
+  "one_liner": "AI control layer that supervises agents in real time and red-teams them; $60M Series A at $500M in Dec 2026.",
+  "rsi_note": {
+    "verdict": "White Circle sells a supervision layer that checks AI agents' prompts, outputs and actions in real time and blocks unsafe ones, plus red-teaming and an open post-training framework (Halo). It is the opposite side of the RSI story: tooling to keep autonomous systems in check, not a system improving itself. It sits on the watchlist as relevant safety infrastructure.",
+    "missing": "Not applicable for RSI; for relevance, published evaluations of its supervisor models catching agent failures.",
+    "watch_for": "Release of its faster proprietary supervisor models funded by the Series A."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 71000000,
+      "date": "2026-12-08",
+      "url": "https://tech.eu/2026/12/08/white-circle-raises-60m-at-a-500m-valuation-to-build-a-control-layer-for-ai/",
+      "grade": "C",
+      "note": "$11M seed + $60M Series A; derived"
+    },
+    "valuation_usd": {
+      "value": 500000000,
+      "date": "2026-12-08",
+      "url": "https://tech.eu/2026/12/08/white-circle-raises-60m-at-a-500m-valuation-to-build-a-control-layer-for-ai/",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-05",
+        "value": 11000000,
+        "url": "https://fortune.com/2026/05/12/exclusive-white-circle-raises-11-million-to-stop-ai-models-from-going-rogue-in-the-workplace/?rand=8593",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 71000000,
+        "url": "https://tech.eu/2026/12/08/white-circle-raises-60m-at-a-500m-valuation-to-build-a-control-layer-for-ai/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Control layer evaluates agent behavior, enforces policy and intervenes on unsafe actions; open-sourced RISE and Halo.",
+      "source": "Tech.eu",
+      "url": "https://tech.eu/2026/12/08/white-circle-raises-60m-at-a-500m-valuation-to-build-a-control-layer-for-ai/",
+      "date": "2026-12-08"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "One outlet says the $60M round was not publicly confirmed; the product supervises AI rather than improving it.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/white-circle-60m-series-a-ai-safety/",
+      "date": "2026-12"
+    }
+  ]
+}

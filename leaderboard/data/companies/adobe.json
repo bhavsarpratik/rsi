@@ -1,0 +1,125 @@
+{
+  "id": "adobe",
+  "name": "Adobe",
+  "url": "https://www.adobe.com",
+  "listed": true,
+  "ticker": "ADBE",
+  "exchange": "NASDAQ",
+  "hq": "San Jose, USA",
+  "region": "US",
+  "founded": "1982",
+  "founders": "John Warnock, Charles Geschke",
+  "category": "Enterprise software",
+  "target": "product",
+  "domain": "Creative & media",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Adobe trains its own image and video models (Firefly) and ships them in its apps. Revenue grew from $17.6B to $23.8B (fiscal 2022-2025) while headcount grew only from 29,239 to 31,360, so revenue per employee is rising, per its 10-Ks. There is no public evidence that AI is building Adobe's products or models, and investors have marked it down on fear of AI-native competition.",
+    "missing": "Evidence that AI does most of Adobe's model training research or product engineering.",
+    "watch_for": "The fiscal 2026 10-K (January 2027): headcount and Firefly-driven revenue disclosures."
+  },
+  "one_liner": "Firefly generative models inside Creative Cloud; revenue up 35% 2022-25 with staff up 7%. Stock down ~44% in 2026.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 25970000000,
+      "date": "2026-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 31360,
+      "date": "2025-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 79820000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/adobe/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -43.6,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/ADBE/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 17606000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000007/adbe-20221202.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 19409000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-11",
+        "value": 21505000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-11",
+        "value": 23769000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-08",
+        "value": 25970000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 29239,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000007/adbe-20221202.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 29945,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-11",
+        "value": 30709,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-11",
+        "value": 31360,
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount still grew every year, to 31,360 in fiscal 2025; productivity gains are gradual, not a step change.",
+      "source": "Adobe FY2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+      "date": "2026-01-15"
+    }
+  ]
+}

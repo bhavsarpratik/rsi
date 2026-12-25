@@ -1,0 +1,45 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "giga-energy",
+  "name": "Giga Energy",
+  "hq": "Houston, US",
+  "region": "US",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Energy",
+  "one_liner": "Ex-bitcoin-power firm building factory-made AI data centers; $465M raise, $1B 10-year lease. Supplies power, no AI loop.",
+  "rsi_note": {
+    "verdict": "Giga Energy moved from powering bitcoin mining to building modular, factory-built AI data centers, and signed a $1B ten-year lease with an unnamed AI cloud. It supplies energy and buildings for compute. It has nothing to do with AI improving itself, but it is a useful signal of where AI capex is flowing.",
+    "missing": "Not applicable as RSI.",
+    "watch_for": "Progress toward its reported 1.2 GW by end of 2027."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 465000000,
+      "date": "2026-12-09",
+      "url": "https://blockspace.media/insight/giga-energy-series-b-financing/",
+      "grade": "B",
+      "note": "Reported split: $155M Series B equity led by CIV plus $310M debt"
+    },
+    "valuation_usd": {
+      "value": 1930000000,
+      "date": "2026-12-09",
+      "url": "https://blockspace.media/insight/giga-energy-series-b-financing/",
+      "grade": "C"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Signed a 10-year, $1B lease for a 60 MW AI data center in Hunt County, Texas with an unnamed US AI cloud.",
+      "source": "Energy News",
+      "url": "https://energynews.pro/en/giga-energy-signs-1-billion-10-year-lease-for-project-marl-ai-data-center",
+      "date": "2026-11"
+    }
+  ]
+}

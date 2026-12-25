@@ -1,0 +1,114 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "mintlify",
+  "name": "Mintlify",
+  "url": "https://mintlify.com",
+  "hq": "San Francisco, CA, US",
+  "region": "US",
+  "founders": "Han Wang, Hahnbee Lee",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Mintlify hosts developer documentation and offers an AI agent that writes and updates docs. Its loop is that AI agents increasingly read the docs it hosts (nearly half of docs traffic, per the company), so it optimises docs for agents. Nothing feeds back into a model and there is no figure on AI writing Mintlify's code, so it is not RSI.",
+    "missing": "Any dated figure on AI-written share of Mintlify's own code, or company-confirmed revenue.",
+    "watch_for": "Whether the agent share of docs traffic keeps rising in Mintlify's next State of AI report."
+  },
+  "one_liner": "Docs platform where nearly 50% of traffic now comes from AI agents; product loop, no model or own-code AI data.",
+  "metrics": {
+    "valuation_usd": {
+      "value": 500000000,
+      "date": "2026-04",
+      "url": "https://mintlify.com/blog/series-b",
+      "grade": "B",
+      "note": "$45M Series B led by a16z and Salesforce Ventures"
+    },
+    "arr_usd": {
+      "value": 23000000,
+      "date": "2026-07",
+      "url": "https://sacra.com/c/mintlify/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 76,
+      "date": "2026-06",
+      "url": "https://www.reveliolabs.com/companies/mintlify/employees",
+      "grade": "D",
+      "note": "Revelio Labs estimate"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 1000000,
+        "url": "https://sacra.com/c/mintlify/",
+        "grade": "D",
+        "note": "Undated '$1M to $10M in one year' Sacra line"
+      },
+      {
+        "date": "2025-12",
+        "value": 10600000,
+        "url": "https://sacra.com/c/mintlify/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2026-07",
+        "value": 23000000,
+        "url": "https://sacra.com/c/mintlify/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-12",
+        "value": 24,
+        "url": "https://www.reveliolabs.com/companies/mintlify/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-06",
+        "value": 48,
+        "url": "https://www.reveliolabs.com/companies/mintlify/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 52,
+        "url": "https://www.reveliolabs.com/companies/mintlify/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 76,
+        "url": "https://www.reveliolabs.com/companies/mintlify/employees",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Nearly 50% of traffic to documentation Mintlify hosts comes from AI agents.",
+      "source": "Mintlify",
+      "url": "https://mintlify.com/blog/series-b",
+      "date": "2026-04-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Mintlify discloses no revenue, headcount or AI-written-code share; revenue figures are third-party estimates.",
+      "source": "Mintlify",
+      "url": "https://mintlify.com/blog/series-b",
+      "date": "2026-04-14"
+    }
+  ]
+}

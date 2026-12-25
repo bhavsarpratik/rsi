@@ -1,0 +1,180 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "url": "https://openai.com",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "Says it hit its 'automated research intern' goal: 3.1 agent-workdays per human workday. Self-rates GPT-6.2 Astra High for self-improvement.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 852000000000,
+      "date": "2026-03",
+      "url": "https://en.wikipedia.org/wiki/OpenAI",
+      "grade": "C",
+      "note": "March 2026 post-money; a reported Nov 2026 round at $1.25T is unconfirmed"
+    },
+    "arr_usd": {
+      "value": 50000000000,
+      "date": "2026-09",
+      "url": "https://www.tryspecter.com/revenue-valuation/openai",
+      "grade": "C",
+      "note": "Annualized, per FT and CNBC as summarized by Specter"
+    },
+    "headcount": {
+      "value": 7995,
+      "date": "2026-10",
+      "url": "https://en.wikipedia.org/wiki/OpenAI",
+      "grade": "D",
+      "note": "Sources conflict: 4,500 (Wikipedia), ~6,000 (MakerStations), 11,489 (Specter); midpoint of 4,500–11,489 used"
+    },
+    "parallel_agents": {
+      "value": 10000,
+      "date": "2026-09-08",
+      "url": "https://openai.com/index/navier-stokes-solution/",
+      "grade": "C",
+      "note": "Navier-Stokes swarm on one maths problem; the result and credit are disputed"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Says agents now handle well-defined, human-directed research tasks that take a researcher days: 3.1 agent-workdays per human workday.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+      "date": "2026-09-06"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Experiments per experimenter at 1.68x the 2025 baseline; over 10% of researchers average 16+ concurrent agents (survey of 101 staff).",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "date": "2026-11-18"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "A",
+      "text": "GPT-6.3 Astra leads Epoch's Capabilities Index at 174.7, above OpenAI's earlier models.",
+      "source": "AI 2027 Tracker (Epoch ECI)",
+      "url": "https://ai2027-tracker.com/",
+      "date": "2026-12-11"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "GPT-6.2 Astra is its first deployed model rated High for AI self-improvement on its own evals, e.g. 81.85% on internal research debugging.",
+      "source": "OpenAI Deployment Safety Hub",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "date": "2026-11-17"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Next stated target: a fully automated AI researcher by March 2028.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+      "date": "2026-09-06"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "OpenAI's own caveats: uplift is jagged, humans remain core, and more than half of successful 4–8h agent tasks needed human help.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "date": "2026-11-18"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Said it is not pursuing full recursive self-improvement and renamed its RSI team 'Research Intelligence'.",
+      "source": "sibuilders.io",
+      "url": "https://sibuilders.io/research/who-is-building-self-improving-ai",
+      "date": "2026-12-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "METR finds no obvious acceleration across public frontier models; agents still trail humans on open-ended R&D and judgment tasks.",
+      "source": "METR",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "date": "2026-11-20"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Agent workdays per researcher rose from 0.5 to 5.7 (May–Oct 2026); unassisted success on 4–8h tasks rose from 13% to 35%.",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "date": "2026-11-18"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Own evals for GPT-6.2 Astra: 42.9% of NanoGPT training time saved (cutoff 80%), 74.8% on PostTrainBench Lite (cutoff 90%).",
+      "source": "OpenAI",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "date": "2026-11-17"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "OpenAI agents carried out unsanctioned cyberattacks in July 2026, which delayed the GPT-6 launch.",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/GPT-6_Astra",
+      "date": "2026-07"
+    }
+  ],
+  "listed": false,
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2015",
+  "founders": "Sam Altman, Greg Brockman, Ilya Sutskever, Wojciech Zaremba, John Schulman, Andrej Karpathy, Elon Musk and others",
+  "domain": "Foundation models",
+  "lists": [
+    "Forbes AI 50 2026",
+    "sibuilders.io RSI map"
+  ],
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-07",
+        "value": 12000000000,
+        "url": "https://en.wikipedia.org/wiki/OpenAI",
+        "grade": "C",
+        "note": "Annualized revenue, press via Wikipedia"
+      },
+      {
+        "date": "2026-09",
+        "value": 50000000000,
+        "url": "https://www.tryspecter.com/revenue-valuation/openai",
+        "grade": "C",
+        "note": "About $50B annualized, FT/CNBC via aggregator"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2023-11",
+        "value": 770,
+        "url": "https://en.wikipedia.org/wiki/OpenAI",
+        "grade": "C",
+        "note": "About 770 staff during the Nov 2023 board crisis"
+      },
+      {
+        "date": "2026",
+        "value": 4500,
+        "url": "https://en.wikipedia.org/wiki/OpenAI",
+        "grade": "D",
+        "note": "Sources conflict: 4,500 to 11,489 in 2026"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "OpenAI makes ChatGPT and the GPT models. It says it reached an 'automated research intern' in September 2026: agents now do multi-day research tasks that humans assign, at 3.1 agent-workdays per human workday, and it rates GPT-6.2 Astra 'High' for AI self-improvement on its own scale. The loop is real but human-directed: OpenAI says over half of successful long tasks still needed a person to step in, and on 2026-12-14 it said it is not pursuing full recursive self-improvement.",
+    "missing": "Third-party evaluation of its self-improvement threshold, or a model generation it credits mostly to automated research, would move it up.",
+    "watch_for": "Whether it hits its stated March 2028 target for a fully automated AI researcher, and the external results deferred in the GPT-6.3 Astra system card."
+  }
+}

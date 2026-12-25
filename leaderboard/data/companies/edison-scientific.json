@@ -1,0 +1,84 @@
+{
+  "id": "edison-scientific",
+  "name": "Edison Scientific",
+  "url": "https://edisonscientific.com",
+  "listed": false,
+  "hq": "San Francisco, CA, US",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Sam Rodriques, Andrew White (spun out of the nonprofit FutureHouse)",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Science",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Edison sells Kosmos, an AI scientist that runs for up to 12 hours reading papers, writing analysis code and proposing hypotheses, mostly for biology and drug R&D. It automates science, not the building of better AI, so it is not recursive self-improvement. Its strongest evidence is a public paper in which independent scientists rated about 79% of Kosmos's statements accurate.",
+    "missing": "Evidence that Kosmos is used to improve Edison's own models or agents, or peer review of its claimed discoveries.",
+    "watch_for": "Peer-reviewed publication of the Kosmos paper and any follow-on round after its $70M seed."
+  },
+  "one_liner": "Kosmos, an AI scientist, reads ~1,500 papers and runs ~42,000 lines of code per run on biology questions.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 70000000,
+      "date": "2025-12-18",
+      "url": "https://siliconangle.com/2025/12/18/edison-scientific-raises-70m-build-autonomous-ai-scientists-research",
+      "grade": "B",
+      "note": "Seed co-led by Spark Capital and Triatomic"
+    },
+    "valuation_usd": {
+      "value": 250000000,
+      "date": "2025-12-18",
+      "url": "https://siliconangle.com/2025/12/18/edison-scientific-raises-70m-build-autonomous-ai-scientists-research",
+      "grade": "D",
+      "note": "Not stated in the cited article; figure from secondary reports"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-12",
+        "value": 70000000,
+        "url": "https://siliconangle.com/2025/12/18/edison-scientific-raises-70m-build-autonomous-ai-scientists-research",
+        "grade": "B",
+        "note": "Seed co-led by Triatomic and Spark"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "One Kosmos run reads ~1,500 papers and writes ~42,000 lines of analysis code; company calls it 6 months of work in 12 hours.",
+      "source": "Edison Scientific",
+      "url": "https://edisonscientific.com/articles/announcing-kosmos",
+      "date": "2025-11"
+    },
+    {
+      "signal": "stage.ideate",
+      "grade": "B",
+      "text": "Kosmos paper: the agent generates hypotheses; authors report 7 discoveries, 4 described as new and 3 reproducing unseen findings.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2511.02824",
+      "date": "2025-11-04"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "B",
+      "text": "Paper method: a run does ~200 agent rollouts and executes ~42,000 lines of analysis code on data it is given.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2511.02824",
+      "date": "2025-11-04"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "Independent scientists judged 79.4% of Kosmos report statements accurate, so roughly one in five was not.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2511.02824",
+      "date": "2025-11-04"
+    }
+  ]
+}

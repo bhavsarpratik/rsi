@@ -1,0 +1,60 @@
+{
+  "id": "sk-hynix",
+  "name": "SK hynix",
+  "url": "https://www.skhynix.com",
+  "listed": true,
+  "ticker": "000660",
+  "exchange": "KRX",
+  "hq": "Icheon, South Korea",
+  "region": "Asia",
+  "founded": "1983",
+  "founders": "Founded as Hyundai Electronics; part of SK Group since 2012",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "SK hynix makes the high-bandwidth memory stacked next to most AI accelerators, so its growth rides AI demand. Synopsys named it among early DSO.ai users reporting up to 3x design productivity, which is AI-assisted chip design but not recursion. No public evidence links its AI tooling to faster memory generations.",
+    "missing": "A disclosed HBM generation designed or brought up mostly by AI, with time or cost figures.",
+    "watch_for": "Q4 2026 results (late January 2027) and HBM4 volume ramp disclosures."
+  },
+  "one_liner": "Leading HBM supplier to AI accelerators; 2025 revenue KRW 97.2T, up 47%. A named DSO.ai user, but no closed loop.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "market_cap_usd": {
+      "value": 643840000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/sk-hynix/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 113.0,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/000660.KS/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {},
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Named by Synopsys among customers (with STMicro) that reported up to 3x productivity using DSO.ai in commercial tapeouts.",
+      "source": "Synopsys press release",
+      "url": "https://news.synopsys.com/2023-02-07-AI-designed-Chips-Reach-Scale-with-First-100-Commercial-Tape-outs-Using-Synopsys-Technology",
+      "date": "2023-02-07"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Record 2025 revenue of about KRW 97.2T and profit are attributed to HBM demand from AI customers, not to internal AI loops.",
+      "source": "Korea Times",
+      "url": "https://www.koreatimes.co.kr/business/tech-science/20260128/sk-hynix-posts-record-2025-profit-driven-by-ai-memory-boom",
+      "date": "2026-01-28"
+    }
+  ]
+}

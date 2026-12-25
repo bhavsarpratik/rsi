@@ -1,0 +1,151 @@
+{
+  "id": "synopsys",
+  "name": "Synopsys",
+  "url": "https://www.synopsys.com",
+  "listed": true,
+  "ticker": "SNPS",
+  "exchange": "NASDAQ",
+  "hq": "Sunnyvale, USA",
+  "region": "US",
+  "founded": "1986",
+  "founders": "Aart de Geus and colleagues from GE Microelectronics",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Synopsys sells the software that designs chips, including AI systems (DSO.ai and later agents) that search layout settings automatically; it said customers had taped out 100+ chips with DSO.ai by February 2023. That is the hardware half of a recursive loop, since some of those chips are AI accelerators, but the AI tunes human-built flows rather than designing chips end to end, and nothing shows the gains feeding back into the tools. FY2026 revenue rose to $9.8B while headcount fell to about 24,800, partly from restructuring after Ansys.",
+    "missing": "Independent data on how much of a production chip's design was done by AI, and evidence that AI-designed chips speed up Synopsys' own AI.",
+    "watch_for": "FY2027 quarterly results: any updated count of AI-driven tapeouts or agentic design flows in production."
+  },
+  "one_liner": "Sells AI chip-design tools (DSO.ai) used in 100+ commercial tapeouts by 2023; FY2026 revenue up 39% as headcount fell 12%.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 9773958000,
+      "date": "2026-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "grade": "A"
+    },
+    "headcount": {
+      "value": 24800,
+      "date": "2026-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K; FY2025 jump reflects the Ansys merger"
+    },
+    "market_cap_usd": {
+      "value": 91610000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/synopsys/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -1.6,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/SNPS/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-10",
+        "value": 5081542000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324122000017/snps-20221031.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-10",
+        "value": 5842619000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324123000019/snps-20231031.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-10",
+        "value": 6127436000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324124000024/snps-20241031.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-10",
+        "value": 7054178000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-10",
+        "value": 9773958000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+        "grade": "A"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-10",
+        "value": 19000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324122000017/snps-20221031.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K; FY2025 jump reflects the Ansys merger"
+      },
+      {
+        "date": "2023-10",
+        "value": 20300,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324123000019/snps-20231031.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K; FY2025 jump reflects the Ansys merger"
+      },
+      {
+        "date": "2024-10",
+        "value": 20000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324124000024/snps-20241031.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K; FY2025 jump reflects the Ansys merger"
+      },
+      {
+        "date": "2025-10",
+        "value": 28000,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K; FY2025 jump reflects the Ansys merger"
+      },
+      {
+        "date": "2026-10",
+        "value": 24800,
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K; FY2025 jump reflects the Ansys merger"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Says customers including STMicroelectronics and SK hynix registered the first 100 commercial tapeouts using DSO.ai, with up to 3x productivity gains.",
+      "source": "Synopsys press release",
+      "url": "https://news.synopsys.com/2023-02-07-AI-designed-Chips-Reach-Scale-with-First-100-Commercial-Tape-outs-Using-Synopsys-Technology",
+      "date": "2023-02-07"
+    },
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Samsung achieved a production tapeout of a flagship mobile CPU on its GAA process using DSO.ai with Fusion Compiler.",
+      "source": "Synopsys press release",
+      "url": "https://news.synopsys.com/2024-05-02-Synopsys-and-Samsung-Electronics-Collaborate-to-Achieve-First-Production-Tapeout-of-Flagship-Mobile-CPU-with-Leading-Performance-on-Samsung-Foundrys-GAA-Process",
+      "date": "2024-05-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "FY2026 headcount fell about 12%, which the 10-K attributes partly to planned restructuring, not to AI productivity.",
+      "source": "Synopsys FY2026 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "date": "2026-12-17"
+    }
+  ]
+}

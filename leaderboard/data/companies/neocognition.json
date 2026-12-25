@@ -1,0 +1,70 @@
+{
+  "id": "neocognition",
+  "name": "NeoCognition",
+  "listed": false,
+  "hq": "Palo Alto",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Yu Su, Xiang Deng, Yu Gu (Ohio State)",
+  "category": "Continual learning",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "rsi_note": {
+    "verdict": "NeoCognition, spun out of an Ohio State agent lab, builds AI agents meant to keep learning on the job and specialise in a customer's domain. That is continual learning at deployment, not AI improving how AI is built, so it is not recursive self-improvement. It has announced funding and a team but no product results.",
+    "missing": "A released product or paper showing agents measurably improving from their own experience.",
+    "watch_for": "First named enterprise customers or a public benchmark of its self-learning agents."
+  },
+  "one_liner": "Builds agents that specialise through experience after deployment rather than pre-training. Claims only so far.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 40000000,
+      "date": "2026-04-21",
+      "url": "https://techcrunch.com/2026/04/21/ai-research-lab-neocognition-lands-40m-seed-to-build-agents-that-learn-like-humans",
+      "grade": "B",
+      "note": "Dealroom cites $25.9M in an SEC filing, which conflicts"
+    },
+    "headcount": {
+      "value": 15,
+      "date": "2026-04-21",
+      "url": "https://techcrunch.com/2026/04/21/ai-research-lab-neocognition-lands-40m-seed-to-build-agents-that-learn-like-humans",
+      "grade": "C",
+      "note": "About 15 PhD researchers"
+    }
+  },
+  "series": {
+    "headcount": [
+      {
+        "date": "2026-04",
+        "value": 15,
+        "url": "https://techcrunch.com/2026/04/21/ai-research-lab-neocognition-lands-40m-seed-to-build-agents-that-learn-like-humans",
+        "grade": "C",
+        "note": "About 15, mostly PhDs"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2026-04",
+        "value": 40000000,
+        "url": "https://techcrunch.com/2026/04/21/ai-research-lab-neocognition-lands-40m-seed-to-build-agents-that-learn-like-humans",
+        "grade": "B",
+        "note": "Seed co-led by Cambium and Walden Catalyst"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Agents that specialise through experience rather than pre-training; improvement happens at deployment, not AI research.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/neocognition-40m-seed-self-learning-ai-agents",
+      "date": "2026-04-21"
+    }
+  ]
+}

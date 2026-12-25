@@ -1,0 +1,71 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "datologyai",
+  "name": "DatologyAI",
+  "url": "https://www.datologyai.com",
+  "hq": "Redwood City, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Ari Morcos (CEO, ex-Meta FAIR, DeepMind), Matthew Leavitt, Bogdan Gaza",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Data & evals",
+  "one_liner": "Automated data curation that makes training cheaper for enterprises building their own models; ~10x revenue growth in 2026.",
+  "rsi_note": {
+    "verdict": "DatologyAI uses models to select and curate training data so other companies can train better models with less compute. Automated data curation is one ingredient of a self-improvement loop, but Datology runs it for customers, not to improve its own frontier model. It sells data and environments that feed other labs' training loops; it does not improve its own models, so it is a supplier to RSI, not RSI.",
+    "missing": "Public evidence of curated data producing measured capability gains at customers, beyond company research posts.",
+    "watch_for": "Headcount reaching its ~150 target and a dated revenue figure."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 100000000,
+      "date": "2026-12-07",
+      "url": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/",
+      "grade": "B",
+      "note": "Series B co-led by Bain Capital Ventures and NEA; >$157M total"
+    },
+    "valuation_usd": {
+      "value": 1000000000,
+      "date": "2026-12-07",
+      "url": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/",
+      "grade": "C"
+    },
+    "arr_usd": {
+      "value": 30000000,
+      "date": "2026-12-07",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation",
+      "grade": "C",
+      "note": "'More than $30M', measurement date not given"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2026-01",
+        "value": 3000000,
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 30000000,
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "CEO says recurring revenue was just under $3M at the start of 2026; later figure of $30M+ is undated.",
+      "source": "The Star (Reuters)",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation",
+      "date": "2026-12-07"
+    }
+  ]
+}

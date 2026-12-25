@@ -1,0 +1,53 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "afterquery",
+  "name": "AfterQuery",
+  "url": "https://www.afterquery.com",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Data & evals",
+  "one_liner": "YC applied research lab selling expert data and RL environments to labs; $100M run rate at Series A.",
+  "rsi_note": {
+    "verdict": "AfterQuery builds expert datasets and RL environments that labs use to train and evaluate agents. It sells data and environments that feed other labs' training loops; it does not improve its own models, so it is a supplier to RSI, not RSI. It is one of a dozen YC data vendors past $10M revenue, which shows how much lab training budgets go to human-made inputs.",
+    "missing": "Not applicable as RSI.",
+    "watch_for": "Confirmation of the reported $50M Series B."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 30000000,
+      "date": "2026-04-09",
+      "url": "https://builtin.com/articles/afterquery-raises-30m-series-a-20260413",
+      "grade": "B",
+      "note": "Series A led by Altos Ventures"
+    },
+    "valuation_usd": {
+      "value": 300000000,
+      "date": "2026-04-09",
+      "url": "https://builtin.com/articles/afterquery-raises-30m-series-a-20260413",
+      "grade": "C"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-04",
+      "url": "https://www.afterquery.com/about",
+      "grade": "C",
+      "note": "Company says it surpassed $100M revenue run rate"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Closed $30M Series A at $300M and says it passed a $100M revenue run rate.",
+      "source": "AfterQuery",
+      "url": "https://www.afterquery.com/about",
+      "date": "2026-04"
+    }
+  ]
+}

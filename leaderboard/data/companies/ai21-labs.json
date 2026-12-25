@@ -1,0 +1,74 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "ai21-labs",
+  "name": "AI21 Labs",
+  "url": "https://www.ai21.com",
+  "hq": "Tel Aviv",
+  "region": "Middle East",
+  "founded": "2017",
+  "founders": "Yoav Shoham, Ori Goshen, Amnon Shashua",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Israeli enterprise LLM maker (Jamba) in acquisition talks after deep 2026 layoffs; no self-improvement evidence.",
+  "rsi_note": {
+    "verdict": "AI21 builds enterprise language models and has spent 2025–2026 in acquisition talks, first reportedly with Nvidia and then Nebius. There is no public evidence of AI running its research, and reported layoffs cut the team sharply. It is on the watchlist as a lab likely to be absorbed rather than to compound.",
+    "missing": "Any evidence of automated R&D; more immediately, clarity on whether it stays independent.",
+    "watch_for": "A confirmed acquisition announcement (Nebius or another buyer)."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 636000000,
+      "date": "2025",
+      "url": "https://tracxn.com/d/companies/ai21-labs/__9qqWBeLg9q4CLuudvOpOQCjK3t3qEZ4R6rks9qID7F4",
+      "grade": "D",
+      "note": "Aggregator; a reported $300M round may never have closed"
+    },
+    "valuation_usd": {
+      "value": 1400000000,
+      "date": "2023-08-30",
+      "url": "https://techcrunch.com/2023/08/30/generative-ai-startup-ai21-labs-lands-155m-at-a-1-4b-valuation",
+      "grade": "C",
+      "note": "Last priced valuation"
+    },
+    "headcount": {
+      "value": 70,
+      "date": "2026-05",
+      "url": "https://dev.to/gautammanak1/ai21-labs-deep-dive-568f",
+      "grade": "D",
+      "note": "After reported layoff of 110"
+    }
+  },
+  "series": {
+    "headcount": [
+      {
+        "date": "2026-04",
+        "value": 180,
+        "url": "https://dev.to/gautammanak1/ai21-labs-deep-dive-568f",
+        "grade": "D"
+      },
+      {
+        "date": "2026-05",
+        "value": 70,
+        "url": "https://dev.to/gautammanak1/ai21-labs-deep-dive-568f",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Reported in acquisition talks with Nebius after denied Nvidia talks; no new round or automation claims in 2026.",
+      "source": "Globes",
+      "url": "https://en.globes.co.il/en/article-1001539693",
+      "date": "2026-04-09"
+    }
+  ]
+}

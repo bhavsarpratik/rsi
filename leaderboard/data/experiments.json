@@ -1,0 +1,1533 @@
+{
+  "as_of": "2026-12-24",
+  "experiments": [
+    {
+      "name": "E1 · Money per person vs loop evidence",
+      "finding": "Rank correlation with the RSI Index across unlisted companies with data: valuation per person ρ = 0.15 (n=45, 3 of its top 8 have no evidence); funding per person ρ = 0.13 (n=50, 4 of its top 8 have no evidence); revenue per person ρ = 0.10 (n=30, 5 of its top 8 have no evidence). Valuation per person is the strongest money signal and still puts Safe Superintelligence first.",
+      "verdict": "Valuation per person replaced funding per person as the belief signal: it covers loss-making labs and agrees with evidence a little more. It counts as 60% of leverage, only as far as AI is shown doing the work, and is shown beside the score rather than ranked.",
+      "rho": 0.15111989459815547,
+      "signals": {
+        "valuation": {
+          "n": 45,
+          "rho": 0.15111989459815547,
+          "watchInTop8": 3,
+          "top": "Safe Superintelligence"
+        },
+        "funding": {
+          "n": 50,
+          "rho": 0.1336374549819928,
+          "watchInTop8": 4,
+          "top": "Safe Superintelligence"
+        },
+        "revenue": {
+          "n": 30,
+          "rho": 0.09588431590656285,
+          "watchInTop8": 5,
+          "top": "Genspark"
+        }
+      }
+    },
+    {
+      "name": "E2 · Drop one pillar at a time",
+      "finding": "Loop closure τ=0.77 (INT21 ↓22, Disarray ↓14, Applied Compute ↓14); Compounding τ=0.95 (rekursiv.ai ↓8, DeepSeek ↓8, Physical Intelligence ↓6); Autonomy at scale τ=0.99 (Discovery Loop ↓9, OpenAI ↓1, Hexo Labs ↑1); Human leverage τ=0.93 (Lovable ↓8, Mirendil ↓6, Cognition ↓6); Verifiability τ=0.84 (Normal Computing ↓17, StackBlitz (Bolt.new) ↓17, Imbue ↓8)",
+      "verdict": "v0 let capital alone lift SSI and NeoCognition up to 10 places. v1 scales leverage by loop closure.",
+      "ablations": {
+        "loop": {
+          "tau": 0.7735849056603774,
+          "movers": "INT21 ↓22, Disarray ↓14, Applied Compute ↓14"
+        },
+        "compounding": {
+          "tau": 0.9454926624737946,
+          "movers": "rekursiv.ai ↓8, DeepSeek ↓8, Physical Intelligence ↓6"
+        },
+        "autonomy": {
+          "tau": 0.9860237596086653,
+          "movers": "Discovery Loop ↓9, OpenAI ↓1, Hexo Labs ↑1"
+        },
+        "leverage": {
+          "tau": 0.9259259259259259,
+          "movers": "Lovable ↓8, Mirendil ↓6, Cognition ↓6"
+        },
+        "verification": {
+          "tau": 0.8420684835779175,
+          "movers": "Normal Computing ↓17, StackBlitz (Bolt.new) ↓17, Imbue ↓8"
+        }
+      }
+    },
+    {
+      "name": "E3 · Only independently checkable evidence",
+      "finding": "Kendall τ = 0.64. Scores that lose >15 points without self-reported claims: Mirendil.",
+      "verdict": "Companies that fall here carry a 'Rests on claims' flag on the board.",
+      "tau": 0.6439393939393939,
+      "claimDependent": [
+        "mirendil"
+      ]
+    },
+    {
+      "name": "E4 · Turn off 12-month evidence decay",
+      "finding": "Kendall τ = 0.96. Autoscience Institute ↑11, StackBlitz (Bolt.new) ↑6, Liquid AI ↑4",
+      "verdict": "Decay stays on. Old demos barely move anyone, so it costs nothing and keeps the index current."
+    },
+    {
+      "name": "E5 · Does size predict score?",
+      "finding": "Pearson r(log headcount, index) = 0.10 across ranked companies with a known headcount. Near zero means the index is not a size ranking.",
+      "verdict": "v0 showed r = 0.70, an artifact of treating unknown headcount as 1. Fixed.",
+      "r": 0.09761566026772685
+    },
+    {
+      "name": "E6 · 2,000 random weightings and claim downgrades",
+      "finding": "Rank bands wider than 4 places: Adaption Labs (11–23), Applied Compute (22–37), Autoscience Institute (25–48), Axiom Math (24–43), ChipAgents (39–53), Cline (31–49), CodeRabbit (31–49), Cognition (14–33), Decagon (15–33), Deep Cogito (7–18), DeepSeek (17–35), Disarray (9–23), Discovery Loop (6–15), Edison Scientific (17–36), Exa (26–49), Factory (37–49), General Intuition (34–52), Greptile (35–49), Harmonic (14–31), Harvey (36–44), Hexo Labs (4–9), Imbue (9–21), Inco AI (41–53), Inherent (44–54), INT21 (21–35), Intology (5–11), Kilo Code (23–42), Lila Sciences (49–54), Liquid AI (12–28), LiteLLM (BerriAI) (20–41), Lovable (19–39), Makora (28–43), Mirendil (5–12), Noeri (35–52), Normal Computing (21–44), Physical Intelligence (9–22), Poetiq (6–12), Poolside (10–23), Prime Intellect (7–20), rekursiv.ai (16–31), Replit (23–46), StackBlitz (Bolt.new) (25–51), Standard Kernel (42–53), Tacit Labs (49–54), Together AI (42–48), Trajectory (10–25), Vercel (23–44), Wafer (43–54), Warp (44–52), Zed Industries (29–50). Everyone else holds position.",
+      "verdict": "Bands are drawn under every rank. Mid-table order depends on the weights; the top three do not.",
+      "stability": {
+        "adaption": {
+          "p10": 11,
+          "p50": 16,
+          "p90": 23,
+          "tierShare": {
+            "speculative": 0.931,
+            "partial": 0.069
+          }
+        },
+        "applied-compute": {
+          "p10": 22,
+          "p50": 30,
+          "p90": 37,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "autoscience": {
+          "p10": 25,
+          "p50": 32,
+          "p90": 48,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "axiom-math": {
+          "p10": 24,
+          "p50": 29,
+          "p90": 43,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "chipagents": {
+          "p10": 39,
+          "p50": 42,
+          "p90": 53,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "cline": {
+          "p10": 31,
+          "p50": 36,
+          "p90": 49,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "coderabbit": {
+          "p10": 31,
+          "p50": 38,
+          "p90": 49,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "cognition": {
+          "p10": 14,
+          "p50": 19,
+          "p90": 33,
+          "tierShare": {
+            "speculative": 0.9995,
+            "adjacent": 0.0005
+          }
+        },
+        "decagon": {
+          "p10": 15,
+          "p50": 19,
+          "p90": 33,
+          "tierShare": {
+            "speculative": 0.9955,
+            "adjacent": 0.0045
+          }
+        },
+        "deep-cogito": {
+          "p10": 7,
+          "p50": 11,
+          "p90": 18,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "deepseek": {
+          "p10": 17,
+          "p50": 23,
+          "p90": 35,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "disarray": {
+          "p10": 9,
+          "p50": 14,
+          "p90": 23,
+          "tierShare": {
+            "speculative": 0.7445,
+            "partial": 0.2555
+          }
+        },
+        "discovery-loop": {
+          "p10": 6,
+          "p50": 9,
+          "p90": 15,
+          "tierShare": {
+            "partial": 0.4405,
+            "speculative": 0.5595
+          }
+        },
+        "edison-scientific": {
+          "p10": 17,
+          "p50": 25,
+          "p90": 36,
+          "tierShare": {
+            "speculative": 0.994,
+            "adjacent": 0.006
+          }
+        },
+        "exa": {
+          "p10": 26,
+          "p50": 33,
+          "p90": 49,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "factory-ai": {
+          "p10": 37,
+          "p50": 42,
+          "p90": 49,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "general-intuition": {
+          "p10": 34,
+          "p50": 38,
+          "p90": 52,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "greptile": {
+          "p10": 35,
+          "p50": 40,
+          "p90": 49,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "harmonic": {
+          "p10": 14,
+          "p50": 21,
+          "p90": 31,
+          "tierShare": {
+            "speculative": 0.9735,
+            "adjacent": 0.0265
+          }
+        },
+        "harvey": {
+          "p10": 36,
+          "p50": 40,
+          "p90": 44,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "hexo-labs": {
+          "p10": 4,
+          "p50": 5,
+          "p90": 9,
+          "tierShare": {
+            "partial": 0.919,
+            "speculative": 0.081
+          }
+        },
+        "imbue": {
+          "p10": 9,
+          "p50": 13,
+          "p90": 21,
+          "tierShare": {
+            "speculative": 0.7455,
+            "adjacent": 0.2545
+          }
+        },
+        "inco-ai": {
+          "p10": 41,
+          "p50": 44,
+          "p90": 53,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "inherent": {
+          "p10": 44,
+          "p50": 48,
+          "p90": 54,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "int21": {
+          "p10": 21,
+          "p50": 28,
+          "p90": 35,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "intology": {
+          "p10": 5,
+          "p50": 7,
+          "p90": 11,
+          "tierShare": {
+            "partial": 0.829,
+            "speculative": 0.171
+          }
+        },
+        "kilo-code": {
+          "p10": 23,
+          "p50": 28,
+          "p90": 42,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "lila-sciences": {
+          "p10": 49,
+          "p50": 52,
+          "p90": 54,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "liquid-ai": {
+          "p10": 12,
+          "p50": 16,
+          "p90": 28,
+          "tierShare": {
+            "speculative": 0.984,
+            "partial": 0.016
+          }
+        },
+        "litellm": {
+          "p10": 20,
+          "p50": 24,
+          "p90": 41,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "lovable": {
+          "p10": 19,
+          "p50": 24,
+          "p90": 39,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "makora": {
+          "p10": 28,
+          "p50": 33,
+          "p90": 43,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "mirendil": {
+          "p10": 5,
+          "p50": 7,
+          "p90": 12,
+          "tierShare": {
+            "partial": 0.7495,
+            "speculative": 0.2505
+          }
+        },
+        "noeri": {
+          "p10": 35,
+          "p50": 38,
+          "p90": 52,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "normal-computing": {
+          "p10": 21,
+          "p50": 28,
+          "p90": 44,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "openai": {
+          "p10": 2,
+          "p50": 4,
+          "p90": 5,
+          "tierShare": {
+            "speculative": 0.3625,
+            "partial": 0.6375
+          }
+        },
+        "physical-intelligence": {
+          "p10": 9,
+          "p50": 14,
+          "p90": 22,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "poetiq": {
+          "p10": 6,
+          "p50": 8,
+          "p90": 12,
+          "tierShare": {
+            "partial": 0.729,
+            "speculative": 0.271
+          }
+        },
+        "poolside": {
+          "p10": 10,
+          "p50": 15,
+          "p90": 23,
+          "tierShare": {
+            "speculative": 0.8795,
+            "partial": 0.1205
+          }
+        },
+        "prime-intellect": {
+          "p10": 7,
+          "p50": 12,
+          "p90": 20,
+          "tierShare": {
+            "partial": 0.4015,
+            "speculative": 0.5985
+          }
+        },
+        "recursive-superintelligence": {
+          "p10": 2,
+          "p50": 3,
+          "p90": 5,
+          "tierShare": {
+            "partial": 0.997,
+            "speculative": 0.003
+          }
+        },
+        "rekursiv-ai": {
+          "p10": 16,
+          "p50": 22,
+          "p90": 31,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "replit": {
+          "p10": 23,
+          "p50": 30,
+          "p90": 46,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "sakana-ai": {
+          "p10": 1,
+          "p50": 1,
+          "p90": 2,
+          "tierShare": {
+            "partial": 1
+          }
+        },
+        "stackblitz": {
+          "p10": 25,
+          "p50": 33,
+          "p90": 51,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "standard-kernel": {
+          "p10": 42,
+          "p50": 45,
+          "p90": 53,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "tacit-labs": {
+          "p10": 49,
+          "p50": 51,
+          "p90": 54,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "together-ai": {
+          "p10": 42,
+          "p50": 45,
+          "p90": 48,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "trajectory": {
+          "p10": 10,
+          "p50": 14,
+          "p90": 25,
+          "tierShare": {
+            "speculative": 0.86,
+            "partial": 0.14
+          }
+        },
+        "vercel": {
+          "p10": 23,
+          "p50": 29,
+          "p90": 44,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "wafer": {
+          "p10": 43,
+          "p50": 47,
+          "p90": 54,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "warp": {
+          "p10": 44,
+          "p50": 48,
+          "p90": 52,
+          "tierShare": {
+            "speculative": 1
+          }
+        },
+        "weco-ai": {
+          "p10": 1,
+          "p50": 2,
+          "p90": 4,
+          "tierShare": {
+            "partial": 1
+          }
+        },
+        "zed-industries": {
+          "p10": 29,
+          "p50": 34,
+          "p90": 50,
+          "tierShare": {
+            "speculative": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "E7 · Face-validity anchors",
+      "finding": "All anchors pass: rumor-only labs never rank above speculative, AI-for-science never counts as RSI, and no company reaches the strong tier without checkable evidence.",
+      "verdict": "v0 failed: a rumor-only science lab ranked as adjacent. v1 requires partial-loop evidence first.",
+      "failures": []
+    },
+    {
+      "name": "E8 · Remove each company's best piece of evidence",
+      "finding": "Scores hanging on a single item (5+ points): Trajectory −7.5, Prime Intellect −7.2, Hexo Labs −7.1, Disarray −7.0, Deep Cogito −6.8, Physical Intelligence −6.8, Poolside −6.3, OpenAI −6.3, LiteLLM (BerriAI) −5.9, Cognition −5.7, Lovable −5.7, Poetiq −5.6, Imbue −5.2. One retraction would move them.",
+      "verdict": "Companies that fall here carry a 'Hangs on one item' flag on the board.",
+      "fragility": {
+        "sakana-ai": {
+          "drop": 4.0149201560085395,
+          "newRank": 2,
+          "item": "The AI Scientist, which generates research ideas and writes them up, was published in Nature after peer review."
+        },
+        "weco-ai": {
+          "drop": 0.27832182249252924,
+          "newRank": 2,
+          "item": "OpenAI used AIDE, which searches over ML programs, as the scaffold in its MLE-bench paper and ran it independently."
+        },
+        "recursive-superintelligence": {
+          "drop": 2.197802197802197,
+          "newRank": 4,
+          "item": "Released Flint, a 40B-total MoE coding model, as Apache 2.0 open weights; the company says its AI research system helped with nearly every step."
+        },
+        "openai": {
+          "drop": 6.25,
+          "newRank": 5,
+          "item": "GPT-6.3 Astra leads Epoch's Capabilities Index at 174.7, above OpenAI's earlier models."
+        },
+        "hexo-labs": {
+          "drop": 7.056818181818185,
+          "newRank": 9,
+          "item": "SIA's Feedback-Agent rewrites the task agent's harness code; paper and MIT-licensed code are public."
+        },
+        "intology": {
+          "drop": 4.696875000000004,
+          "newRank": 10,
+          "item": "A paper by its Zochi agent passed ACL 2025 main-conference review; Intology says it checked and fixed code and wrote the rebuttal."
+        },
+        "mirendil": {
+          "drop": 4.993609505853625,
+          "newRank": 11,
+          "item": "Agents wrote more than 99% of the code for pretraining Mirendil-Base; a single researcher chose what to try and what to trust."
+        },
+        "poetiq": {
+          "drop": 5.649997376421121,
+          "newRank": 17,
+          "item": "Agents built by its meta-system topped Gemini 3 Deep Think on ARC-AGI-2's semi-private set, scored by the ARC Prize Foundation."
+        },
+        "discovery-loop": {
+          "drop": 4.651712267131851,
+          "newRank": 17,
+          "item": "Company says agents automatically improve its internal tools and infrastructure, including a from-scratch scheduler and coding harness."
+        },
+        "deep-cogito": {
+          "drop": 6.823390151515153,
+          "newRank": 23,
+          "item": "Released Cogito v2.1 671B as open weights, trained with its amplify-then-distill self-improvement method."
+        },
+        "prime-intellect": {
+          "drop": 7.151515151515153,
+          "newRank": 24,
+          "item": "Codex and Claude agents ran ~10k nanoGPT speedrun optimizer experiments and beat the human record (2930 vs 2990 steps); logs and code open."
+        },
+        "imbue": {
+          "drop": 5.190797035667513,
+          "newRank": 23,
+          "item": "Catalyst (AGPL) has agents propose, rank and run experiments; reached nanochat val_bpb 0.9361 after 340 five-minute H100 runs."
+        },
+        "disarray": {
+          "drop": 7.000000000000001,
+          "newRank": 30,
+          "item": "Listed as state of the art on OpenAI's MLE-bench: 77.78% overall medal rate in 24h runs, writing the model code itself. Self-submitted."
+        },
+        "physical-intelligence": {
+          "drop": 6.770559210526317,
+          "newRank": 30,
+          "item": "RECAP trains pi*0.6 on its own autonomous experience and corrections; throughput more than doubled and failures halved on hard tasks."
+        },
+        "poolside": {
+          "drop": 6.3165169534412975,
+          "newRank": 30,
+          "item": "RLCEF: models learn from executing code against tests in an environment with hundreds of thousands of repos, 800K+ indexed."
+        },
+        "adaption": {
+          "drop": 2.6999999999999993,
+          "newRank": 18,
+          "item": "AutoScientist curates data, sets training configs and runs fine-tuning, replacing a multi-week, multi-team process."
+        },
+        "trajectory": {
+          "drop": 7.451477176880759,
+          "newRank": 38,
+          "item": "Released self-serve platform retrains a customer's open model from production feedback, potentially weekly."
+        },
+        "liquid-ai": {
+          "drop": 4.3090909090909095,
+          "newRank": 28,
+          "item": "STAR evolves and recombines architecture 'genomes' with gradient-free search, optimizing quality and efficiency; paper with method."
+        },
+        "rekursiv-ai": {
+          "drop": 2.7,
+          "newRank": 27,
+          "item": "Its AI scientists generate their own ML research ideas and pick which to pursue, per the YC profile."
+        },
+        "decagon": {
+          "drop": 4.344549959599227,
+          "newRank": 37,
+          "item": "Arcus shipped to production with a public benchmark and leaderboard (adherence-bench), scoring 75.6% at a fraction of frontier cost."
+        },
+        "cognition": {
+          "drop": 5.717442852470078,
+          "newRank": 44,
+          "item": "Devin, largely written by Devin per the company, is a released product anyone can use."
+        },
+        "harmonic": {
+          "drop": 4.444230769230769,
+          "newRank": 38,
+          "item": "Erdős #728 resolved by GPT-5.2 Pro plus Aristotle with a Lean proof; preprint calls it the first fully autonomous AI resolution."
+        },
+        "deepseek": {
+          "drop": 0,
+          "newRank": 23,
+          "item": "Says V4.1-Flash-1214 strengthens skills needed for its own training; built two internal self-training benchmarks, with a 65.3% kernel pass rate."
+        },
+        "edison-scientific": {
+          "drop": 4.320382085020243,
+          "newRank": 42,
+          "item": "Kosmos paper: the agent generates hypotheses; authors report 7 discoveries, 4 described as new and 3 reproducing unseen findings."
+        },
+        "int21": {
+          "drop": 1.620000000000001,
+          "newRank": 33,
+          "item": "PTX Kernel Factory agents generated and benchmarked GPU kernels on Hopper and Blackwell; best result up to 59% faster than the top baseline on KDA."
+        },
+        "litellm": {
+          "drop": 5.931208940643322,
+          "newRank": null,
+          "item": "LiteLLM is open source; its Docker image has been pulled 500M+ times and runs at Nvidia, Netflix, Okta, AT&T and IBM."
+        },
+        "lovable": {
+          "drop": 5.708201639526618,
+          "newRank": null,
+          "item": "Lovable's agent-built-app product is publicly released; Lovable-built apps get 900M+ visits a month per the company."
+        },
+        "applied-compute": {
+          "drop": 2.7,
+          "newRank": 39,
+          "item": "Platform runs asynchronous RL (data generation and weight updates at once) and self-distillation without teacher models."
+        },
+        "normal-computing": {
+          "drop": 3.409090909090909,
+          "newRank": 47,
+          "item": "Taped out CN101, billed as the first thermodynamic computing chip, for AI inference. No source says its AI tools designed it."
+        },
+        "kilo-code": {
+          "drop": 3.7605879934210527,
+          "newRank": 52,
+          "item": "Kilo Code is a released open-source agent; company says 750K+ downloads and 6T+ tokens a month, #1 on OpenRouter."
+        },
+        "axiom-math": {
+          "drop": 3.5749999999999993,
+          "newRank": 52,
+          "item": "Putnam 2025 solutions published as Lean proofs; all 12 verify, 8 found within the exam window and 4 after."
+        },
+        "vercel": {
+          "drop": 4.560827940115482,
+          "newRank": null,
+          "item": "v0, Vercel's agent for generating websites and apps, is a released product used by 4M+ people per Sacra."
+        },
+        "replit": {
+          "drop": 4.5343028058194195,
+          "newRank": null,
+          "item": "Replit Agent, which builds and deploys full apps, is a released product with 50M+ users per the company."
+        },
+        "stackblitz": {
+          "drop": 4.264449146061292,
+          "newRank": null,
+          "item": "Bolt.new, an agent that writes and runs full-stack apps in the browser, is a released product built on Claude."
+        },
+        "zed-industries": {
+          "drop": 4.074999999999999,
+          "newRank": null,
+          "item": "Zed is a released open-source editor with built-in agent features."
+        },
+        "autoscience": {
+          "drop": 4.0718749999999995,
+          "newRank": null,
+          "item": "A paper written by its agent Carl passed peer review at an ICLR 2025 workshop; company says only minor human edits were made."
+        },
+        "makora": {
+          "drop": 3.849999999999999,
+          "newRank": null,
+          "item": "Paper by its founders: fine-tuned GPT-5 kernel agent solves up to 97.4% of expanded KernelBench, 2.12x mean speedup vs TorchInductor. Benchmark only."
+        },
+        "exa": {
+          "drop": 3.7999999999999994,
+          "newRank": null,
+          "item": "Exa's search API is a released product used by 1M+ developers and 8,000 companies, per the company."
+        },
+        "cline": {
+          "drop": 3.2883734314369812,
+          "newRank": null,
+          "item": "Cline is an open-source (Apache 2.0) coding agent; installs grew from 1M (Mar 2025) to 5M (Jan 2026), per Sacra."
+        },
+        "general-intuition": {
+          "drop": 2.7,
+          "newRank": null,
+          "item": "Agents train inside a world model the company generates, which it calls the gym."
+        },
+        "noeri": {
+          "drop": 2.7,
+          "newRank": null,
+          "item": "Guestrin says its loop wrote GPU kernels that beat the top human entry on a kernel contest after 50 iterations (podcast claim)."
+        },
+        "harvey": {
+          "drop": 1.2898809615908895,
+          "newRank": 52,
+          "item": "Tenet was post-trained with RL in which an LLM judge scores agent rollouts against expert legal rubrics; Harvey ran ablations to pick the judge."
+        },
+        "coderabbit": {
+          "drop": 2.4499999999999993,
+          "newRank": null,
+          "item": "CodeRabbit's reviewer is a released product reviewing 3M+ pull requests a week for 20,000+ customers, per the company."
+        },
+        "factory-ai": {
+          "drop": 1.2149999999999999,
+          "newRank": 52,
+          "item": "Signals uses LLM judges to cluster friction in Droid sessions and files tickets when a pattern crosses a threshold."
+        },
+        "greptile": {
+          "drop": 2.025,
+          "newRank": null,
+          "item": "Greptile's reviewer is a released product; company says it reviews and tests over 1% of all GitHub PRs opened daily."
+        },
+        "chipagents": {
+          "drop": 1.8799491077485457,
+          "newRank": null,
+          "item": "Agents take on RTL design and verification tasks at 120+ chip companies; claims 15x faster spec reading. No AI-designed tapeout named."
+        },
+        "inco-ai": {
+          "drop": 1.6200000000000003,
+          "newRank": null,
+          "item": "Agents look for constraints across kernels, chips, memory and models and adjust serving in real time."
+        },
+        "standard-kernel": {
+          "drop": 1.6200000000000003,
+          "newRank": null,
+          "item": "Multi-agent platform generates GPU kernels; reported up to 4x speedups, sometimes beating cuDNN. No production training deployment public."
+        },
+        "together-ai": {
+          "drop": 0,
+          "newRank": 49,
+          "item": "Together Compiler: agents rewrite and fuse forward-pass GPU kernels; reports 2,118 vs 1,649 tok/s on B200 over hand-written megakernels."
+        },
+        "wafer": {
+          "drop": 1.6200000000000003,
+          "newRank": null,
+          "item": "Agents optimize GPU kernels; claims AMD MI355X reaches 80% of B200 throughput at under half the cost on a fine-tuned GLM-5.2."
+        },
+        "warp": {
+          "drop": 1.2149999999999999,
+          "newRank": 54,
+          "item": "Warp documents LLM-judge scorers plus a scheduled agent that reviews failed runs and opens PRs to fix skills and setup."
+        },
+        "inherent": {
+          "drop": 1.4146859294757326,
+          "newRank": null,
+          "item": "Claims its 27B Faraday agent beats Claude Opus 4.8 and GPT-5.5 at replicating published findings; benchmark unnamed."
+        },
+        "tacit-labs": {
+          "drop": 1.0799999999999998,
+          "newRank": null,
+          "item": "LifeSciBench scores models on 750 expert-written tasks across 7 workflows and 7 biology domains; co-published with OpenAI."
+        },
+        "lila-sciences": {
+          "drop": 1.0708223684210525,
+          "newRank": null,
+          "item": "CEO says its AI Science Factory runs closed-loop experiments and found mRNA designs 3x more efficient and catalysts far cheaper than platinum."
+        }
+      }
+    },
+    {
+      "name": "E9 · Can stock prices or revenue see RSI?",
+      "finding": "Among listed companies: index vs 1-year stock return ρ = 0.00 (n=36); index vs revenue-per-head growth ρ = 0.07 (n=34); stock return vs revenue-per-head growth ρ = 0.15 (n=33).",
+      "verdict": "Stock prices are narrative; revenue per head from filings is the clean public signal. The listed tab ranks on both.",
+      "stockVsIndex": {
+        "rho": 0.004890604890604888,
+        "n": 36
+      },
+      "perHeadVsIndex": {
+        "rho": 0.06554621848739495,
+        "n": 34
+      },
+      "stockVsPerHead": {
+        "rho": 0.14505347593582885,
+        "n": 33
+      }
+    },
+    {
+      "name": "E10 · Do loops show up in revenue per head?",
+      "finding": "Revenue-per-head growth by tier: Partial loop median 139%/yr (n=2); Speculative median 24%/yr (n=16); Watchlist median 33%/yr (n=31).",
+      "verdict": "Trajectory is shown next to the index, never folded into it: revenue says a team is lean, not that its AI improves AI.",
+      "byTier": {
+        "partial": [
+          1.386834220877574,
+          0.6834986450553586
+        ],
+        "speculative": [
+          1.3443018369810669,
+          2.2978132545589354,
+          9.006564179348311,
+          0.6561495566542184,
+          2.133373438895209,
+          0.12003562087919128,
+          0.23956568640395592,
+          0.1777487413945662,
+          0.30262004560918143,
+          0.07393128166750529,
+          0.05676672168124597,
+          0.04222884680974315,
+          0.1129911843043443,
+          0.10667605972567529,
+          0.2501521735889849,
+          0.13429743467647715
+        ],
+        "watch": [
+          0.3878731037591219,
+          0.4385178548658879,
+          1.682439751000925,
+          3.285598216136953,
+          2.508735546095323,
+          5.894486545300117,
+          0.7659127394817493,
+          0.5725974162562086,
+          1.196502646203451,
+          0.04204250694081679,
+          0.09625016719229484,
+          0.207572213556811,
+          0.09666628227233809,
+          0.09374133234370308,
+          0.57069883334704,
+          0.7281529335327044,
+          0.041575764426845296,
+          0.5189419027535356,
+          0.09710081904764989,
+          0.2333762422823542,
+          0.0239609034838284,
+          0.5391015551516716,
+          3.1256471281788647,
+          0.22357167096416064,
+          0.4467300927832971,
+          0.04671421706562939,
+          0.11100300076532288,
+          0.3299810017686786,
+          0.1974440014676888,
+          0.04050534677764084,
+          0.20506445574299437
+        ]
+      }
+    },
+    {
+      "name": "E11 · How many companies are superlinear?",
+      "finding": "Superlinear 19, linear 30, sublinear 0, not enough data 124.",
+      "verdict": "Every company with two dated revenue and headcount points gets a class; the rest say so.",
+      "mix": {
+        "unknown": 124,
+        "linear": 30,
+        "superlinear": 19
+      }
+    }
+  ],
+  "watch": [
+    "isara",
+    "moonshot-ai",
+    "1x-technologies",
+    "abridge",
+    "afterquery",
+    "ai21-labs",
+    "ami-labs",
+    "amp",
+    "autoinference",
+    "baseten",
+    "black-forest-labs",
+    "clay",
+    "cognichip",
+    "cohere",
+    "concept",
+    "core-automation",
+    "crusoe",
+    "datologyai",
+    "daytona",
+    "elevenlabs",
+    "essential-ai",
+    "etched",
+    "figure",
+    "fireworks-ai",
+    "formal",
+    "gamma",
+    "genspark",
+    "giga-energy",
+    "glean",
+    "handshake",
+    "hebbia",
+    "hercules",
+    "heygen",
+    "hippocratic-ai",
+    "humans-and",
+    "ineffable-intelligence",
+    "lambda",
+    "latent-worlds",
+    "legora",
+    "lightmatter",
+    "magic-dev",
+    "matx",
+    "mecka",
+    "mercor",
+    "method-security",
+    "micro1",
+    "midjourney",
+    "mintlify",
+    "mistral",
+    "modal",
+    "neocognition",
+    "nous-research",
+    "nscale",
+    "openevidence",
+    "panthalassa",
+    "periodic-labs",
+    "perplexity",
+    "proximal",
+    "reflection-ai",
+    "ricursive-intelligence",
+    "rogo",
+    "runway",
+    "safe-superintelligence",
+    "sambanova",
+    "scale-ai",
+    "sierra",
+    "skild-ai",
+    "stepfun",
+    "suno",
+    "supabase",
+    "surge-ai",
+    "synthesia",
+    "tenstorrent",
+    "tessl",
+    "thinking-machines-lab",
+    "white-circle",
+    "world-labs",
+    "world-mechanics"
+  ],
+  "pillars": {
+    "sakana-ai": {
+      "loop": 0.553125,
+      "compounding": 0.19140625000000003,
+      "autonomy": 0,
+      "leverage": 0.10085832381816964,
+      "rawLeverage": 0.10085832381816964,
+      "verification": 0.7255118110236219,
+      "levParts": {
+        "belief": 0.10085832381816964
+      }
+    },
+    "weco-ai": {
+      "loop": 0.4,
+      "compounding": 0.375,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.7674311926605504,
+      "levParts": {}
+    },
+    "recursive-superintelligence": {
+      "loop": 0.5775,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.4563974751635147,
+      "rawLeverage": 0.4563974751635147,
+      "verification": 0.20461538461538456,
+      "levParts": {
+        "belief": 0.4563974751635147
+      }
+    },
+    "openai": {
+      "loop": 0.18,
+      "compounding": 0.25,
+      "autonomy": 0.45,
+      "leverage": 0.46582233170723863,
+      "rawLeverage": 0.7763705528453978,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.39859533670452835,
+        "revenue": 0.7763705528453978
+      }
+    },
+    "hexo-labs": {
+      "loop": 0.3,
+      "compounding": 0.1875,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.535,
+      "levParts": {}
+    },
+    "intology": {
+      "loop": 0.4365625000000001,
+      "compounding": 0.1125,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.15999999999999998,
+      "levParts": {}
+    },
+    "mirendil": {
+      "loop": 0.27,
+      "compounding": 0.0375,
+      "autonomy": 0.15129002576428763,
+      "leverage": 0.4587219011707251,
+      "rawLeverage": 0.5096910013008056,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.5096910013008056
+      }
+    },
+    "poetiq": {
+      "loop": 0.3252302631578948,
+      "compounding": 0.10892269736842106,
+      "autonomy": 0,
+      "leverage": 0.21551491361404615,
+      "rawLeverage": 0.21551491361404615,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.21551491361404615
+      }
+    },
+    "discovery-loop": {
+      "loop": 0.18,
+      "compounding": 0,
+      "autonomy": 0.4048455006504028,
+      "leverage": 0.26022830228424687,
+      "rawLeverage": 0.43371383714041145,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.43371383714041145
+      }
+    },
+    "deep-cogito": {
+      "loop": 0.1390625,
+      "compounding": 0.173828125,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.36454545454545456,
+      "levParts": {}
+    },
+    "prime-intellect": {
+      "loop": 0.3,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.30454545454545456,
+      "levParts": {}
+    },
+    "imbue": {
+      "loop": 0.12674753289473684,
+      "compounding": 0.0421875,
+      "autonomy": 0,
+      "leverage": 0.08334630289332028,
+      "rawLeverage": 0.1972731957533381,
+      "verification": 0.41,
+      "levParts": {
+        "belief": 0.1972731957533381
+      }
+    },
+    "disarray": {
+      "loop": 0.3,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.1833333333333333,
+      "levParts": {}
+    },
+    "physical-intelligence": {
+      "loop": 0.14235197368421054,
+      "compounding": 0.17793996710526316,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.1833333333333333,
+      "levParts": {}
+    },
+    "poolside": {
+      "loop": 0.19585526315789475,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.35461538461538467,
+      "levParts": {}
+    },
+    "adaption": {
+      "loop": 0.27,
+      "compounding": 0.1125,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "trajectory": {
+      "loop": 0.24,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.12549089886728101,
+      "rawLeverage": 0.15686362358410125,
+      "verification": 0.1183333333333333,
+      "levParts": {
+        "belief": 0.15686362358410125
+      }
+    },
+    "liquid-ai": {
+      "loop": 0.1584375,
+      "compounding": 0.1125,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.13727272727272727,
+      "levParts": {}
+    },
+    "rekursiv-ai": {
+      "loop": 0.18,
+      "compounding": 0.1125,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {
+        "belief": 0
+      }
+    },
+    "decagon": {
+      "loop": 0.18900000000000003,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.018315992458522667,
+      "rawLeverage": 0.029073003902416926,
+      "verification": 0.14809523809523806,
+      "levParts": {
+        "belief": 0.029073003902416926,
+        "revenue": 0
+      }
+    },
+    "cognition": {
+      "loop": 0.108,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.20452723759680852,
+      "rawLeverage": 0.5681312155466903,
+      "verification": 0.1183333333333333,
+      "levParts": {
+        "belief": 0.5043723712126761,
+        "revenue": 0.5681312155466903
+      }
+    },
+    "harmonic": {
+      "loop": 0.12,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.2946153846153846,
+      "levParts": {}
+    },
+    "deepseek": {
+      "loop": 0.09,
+      "compounding": 0.1125,
+      "autonomy": 0,
+      "leverage": 0.12774043380359412,
+      "rawLeverage": 0.4258014460119804,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.4258014460119804
+      }
+    },
+    "edison-scientific": {
+      "loop": 0.11174342105263158,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.23461538461538461,
+      "levParts": {}
+    },
+    "int21": {
+      "loop": 0.198,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "litellm": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.08208059604288813,
+      "rawLeverage": 0.36480264907950277,
+      "verification": 0.17833333333333332,
+      "levParts": {
+        "belief": 0.035677725847732995,
+        "revenue": 0.36480264907950277
+      }
+    },
+    "lovable": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.1272134426351079,
+      "rawLeverage": 0.5653930783782573,
+      "verification": 0.1183333333333333,
+      "levParts": {
+        "belief": 0.37815863425398893,
+        "revenue": 0.5653930783782573
+      }
+    },
+    "applied-compute": {
+      "loop": 0.18,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "normal-computing": {
+      "loop": 0.054000000000000006,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.2272727272727273,
+      "levParts": {}
+    },
+    "kilo-code": {
+      "loop": 0.10589802631578948,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.1183333333333333,
+      "levParts": {}
+    },
+    "axiom-math": {
+      "loop": 0.096,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.1183333333333333,
+      "levParts": {}
+    },
+    "vercel": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.05072186267436552,
+      "rawLeverage": 0.22543050077495785,
+      "verification": 0.1183333333333333,
+      "levParts": {
+        "belief": 0.08536074534072689,
+        "revenue": 0.22543050077495785
+      }
+    },
+    "replit": {
+      "loop": 0.05980263157894737,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.0643482572300666,
+      "rawLeverage": 0.32280313857987203,
+      "verification": 0.1183333333333333,
+      "levParts": {
+        "belief": 0.1682001918509212,
+        "revenue": 0.32280313857987203
+      }
+    },
+    "stackblitz": {
+      "loop": 0.03375,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.038463276404086165,
+      "rawLeverage": 0.3418957902585436,
+      "verification": 0.17833333333333332,
+      "levParts": {
+        "belief": 0.1806179973983887,
+        "revenue": 0.3418957902585436
+      }
+    },
+    "zed-industries": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.13666666666666666,
+      "levParts": {
+        "belief": 0
+      }
+    },
+    "autoscience": {
+      "loop": 0.0765625,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.1183333333333333,
+      "levParts": {
+        "belief": 0
+      }
+    },
+    "makora": {
+      "loop": 0.09,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.07666666666666665,
+      "levParts": {}
+    },
+    "exa": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.1183333333333333,
+      "levParts": {}
+    },
+    "cline": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.007558228762465433,
+      "rawLeverage": 0.0335921278331797,
+      "verification": 0.07666666666666665,
+      "levParts": {
+        "belief": 0.0335921278331797,
+        "revenue": 0
+      }
+    },
+    "general-intuition": {
+      "loop": 0.09,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "noeri": {
+      "loop": 0.09,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "harvey": {
+      "loop": 0.081,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.009984128212118623,
+      "rawLeverage": 0.03697825263747638,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.03697825263747638,
+        "revenue": 0
+      }
+    },
+    "coderabbit": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0.028333333333333294,
+      "levParts": {}
+    },
+    "factory-ai": {
+      "loop": 0.081,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "greptile": {
+      "loop": 0.0675,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "chipagents": {
+      "loop": 0.054000000000000006,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.017329940516569706,
+      "rawLeverage": 0.09627744731427614,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.09627744731427614
+      }
+    },
+    "inco-ai": {
+      "loop": 0.054000000000000006,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "standard-kernel": {
+      "loop": 0.054000000000000006,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "together-ai": {
+      "loop": 0.054000000000000006,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "wafer": {
+      "loop": 0.054000000000000006,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "warp": {
+      "loop": 0.054,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {
+        "belief": 0
+      }
+    },
+    "inherent": {
+      "loop": 0.036,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0.02231239529838218,
+      "rawLeverage": 0.18593662748651815,
+      "verification": 0,
+      "levParts": {
+        "belief": 0.18593662748651815
+      }
+    },
+    "tacit-labs": {
+      "loop": 0.036,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    },
+    "lila-sciences": {
+      "loop": 0.03569407894736842,
+      "compounding": 0,
+      "autonomy": 0,
+      "leverage": 0,
+      "rawLeverage": 0,
+      "verification": 0,
+      "levParts": {}
+    }
+  }
+}

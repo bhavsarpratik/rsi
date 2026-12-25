@@ -1,0 +1,130 @@
+{
+  "id": "cognizant",
+  "name": "Cognizant",
+  "url": "https://www.cognizant.com",
+  "listed": true,
+  "ticker": "CTSH",
+  "exchange": "NASDAQ",
+  "hq": "Teaneck, USA",
+  "region": "US",
+  "founded": "1994",
+  "founders": "Spun out of Dun & Bradstreet; Kumar Mahadeva, Francisco D'Souza",
+  "category": "IT services",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Cognizant runs outsourced IT and business processes with a mostly India-based workforce. Revenue was nearly flat from 2022 to 2024 and grew 7% in 2025 as headcount rose back to about 351,600, so revenue per employee is roughly flat near $0.06M, per its 10-Ks. A textbook sublinear, labor-scaled business with no AI loop of its own.",
+    "missing": "Revenue growth with shrinking headcount attributed to AI-led delivery.",
+    "watch_for": "The fiscal 2026 10-K (February 2027)."
+  },
+  "one_liner": "IT services with ~351,600 staff; revenue per head ~$0.06M and flat since 2022. Stock down ~28% in 2026.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 21891000000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000041/ctsh-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 351600,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm",
+      "grade": "A",
+      "note": "Approximate, as stated in 10-K"
+    },
+    "market_cap_usd": {
+      "value": 26690000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/cognizant-technology-solutions/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -27.9,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/CTSH/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 19428000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829023000027/ctsh-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 19353000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829024000017/ctsh-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 19736000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829025000017/ctsh-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 21108000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 21891000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000041/ctsh-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 355300,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829023000027/ctsh-20221231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2023-12",
+        "value": 347700,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829024000017/ctsh-20231231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2024-12",
+        "value": 336800,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829025000017/ctsh-20241231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      },
+      {
+        "date": "2025-12",
+        "value": 351600,
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm",
+        "grade": "A",
+        "note": "Approximate, as stated in 10-K"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount rose from ~336,800 to ~351,600 in 2025 as revenue grew 7%; no AI-driven decoupling.",
+      "source": "Cognizant 2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm",
+      "date": "2026-02-12"
+    }
+  ]
+}

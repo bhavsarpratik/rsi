@@ -1,0 +1,153 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "decagon",
+  "name": "Decagon",
+  "url": "https://decagon.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Jesse Zhang, Ashwin Sreenivas",
+  "domain": "Customer support",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Support agents that rewrite themselves: Duet/Autopilot authored 70% of merged agent-procedure lines; trains its own RL model, Arcus.",
+  "rsi_note": {
+    "verdict": "Decagon builds customer-service agents. Its Duet Autopilot reads every production conversation, finds failures, writes fixes, tests them in simulation with an AI judge and queues them for review; Decagon says Duet and Autopilot wrote 70% of merged agent-procedure lines. It also trains its own model, Arcus, with RL against an AI-simulated customer and AI-graded rewards. This is one of the clearest product-level self-improvement loops in the index, but every change still needs human approval and the numbers are self-reported.",
+    "missing": "Independent replication of DuetBench-2 results, and evidence that Autopilot or agents run the Arcus training loop (Decagon calls that 'model factory' future work).",
+    "watch_for": "A second Arcus generation and whether Decagon reports agents running its training experiments."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 4500000000,
+      "date": "2026-01",
+      "url": "https://sacra.com/c/decagon/",
+      "grade": "D",
+      "note": "$250M Series D led by Coatue and Index; reported testing interest at $6B in Nov 2026"
+    },
+    "funding_usd": {
+      "value": 481000000,
+      "date": "2026-01",
+      "url": "https://sacra.com/c/decagon/",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 100000000,
+      "date": "2026-07",
+      "url": "https://sacra.com/c/decagon/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 720,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/decagon",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 300 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 44000000,
+        "url": "https://sacra.com/c/decagon/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-07",
+        "value": 100000000,
+        "url": "https://sacra.com/c/decagon/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-04",
+        "value": 300,
+        "url": "https://www.forbes.com/companies/decagon/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 720,
+        "url": "https://www.tipranks.com/private-companies/decagon",
+        "grade": "D",
+        "note": "Different method from Forbes figure"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2024-07",
+        "value": 35000000,
+        "url": "https://sacra.com/c/decagon/",
+        "grade": "D"
+      },
+      {
+        "date": "2024-10",
+        "value": 100000000,
+        "url": "https://sacra.com/c/decagon/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-06",
+        "value": 231000000,
+        "url": "https://sacra.com/c/decagon/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-01",
+        "value": 481000000,
+        "url": "https://sacra.com/c/decagon/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Decagon says 70% of merged agent operating-procedure lines were authored by Duet and Autopilot, and 85% of updates were still live 30 days later.",
+      "source": "Decagon blog",
+      "url": "https://decagon.ai/blog/duetbench-2",
+      "date": "2026-09-09"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "Autopilot writes its own test simulations and an LLM judge, 99.5% accurate vs human labels per Decagon, scores fixes before review.",
+      "source": "Decagon blog",
+      "url": "https://decagon.ai/blog/duetbench-2",
+      "date": "2026-09-09"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Arcus was trained with multi-turn RL against an LLM-simulated customer, with rewards partly from LLM-graded rubrics.",
+      "source": "Decagon blog",
+      "url": "https://decagon.ai/blog/how-we-built-arcus",
+      "date": "2026-12-03"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Arcus shipped to production with a public benchmark and leaderboard (adherence-bench), scoring 75.6% at a fraction of frontier cost.",
+      "source": "Decagon blog",
+      "url": "https://decagon.ai/blog/arcus-and-adherence-bench",
+      "date": "2026-12-03"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Every change Autopilot proposes needs human approval before production, and agents running the training loop is listed as future work.",
+      "source": "Decagon blog",
+      "url": "https://decagon.ai/blog/autopilot",
+      "date": "2026-06-09"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "nous-research",
+  "name": "Nous Research",
+  "url": "https://nousresearch.com",
+  "hq": "United States",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Jeffrey Quesnelle, Karan Malhotra, Teknium, Shivani Mitra",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Open-model lab behind Hermes and the decentralized Psyche training network; $90M Series B at $1.5B in Oct 2026.",
+  "rsi_note": {
+    "verdict": "Nous builds open Hermes models and the Hermes Agent, and trains models across pooled third-party GPUs on its Psyche network. That is a bet on distributed, open training, not on AI automating its own research. No public evidence shows its agents doing its R&D, so it stays on the watchlist.",
+    "missing": "Evidence that Hermes Agent or other models design, run or judge Nous's own training.",
+    "watch_for": "Launch of Hermes for Businesses and the next Psyche-trained model."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 1500000000,
+      "date": "2026-10-07",
+      "url": "https://tech-insider.org/nous-research-90-million-series-b-ai-agents-2026/",
+      "grade": "C"
+    },
+    "funding_usd": {
+      "value": 158000000,
+      "date": "2026-10-07",
+      "url": "https://tech-insider.org/nous-research-90-million-series-b-ai-agents-2026/",
+      "grade": "D",
+      "note": "Sources give $145M–$158M"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Hermes 4.3 reportedly post-trained on the decentralized Psyche network; parameter count unconfirmed.",
+      "source": "Tech Insider",
+      "url": "https://tech-insider.org/nous-research-90-million-series-b-ai-agents-2026/",
+      "date": "2026-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Psyche distributes compute across operators; nothing shows AI automating Nous's research.",
+      "source": "The Block",
+      "url": "https://www.theblock.co/post/408237",
+      "date": "2026-07-14"
+    }
+  ]
+}

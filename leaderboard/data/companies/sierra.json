@@ -1,0 +1,161 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "sierra",
+  "name": "Sierra",
+  "url": "https://sierra.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Bret Taylor (ex-Salesforce co-CEO, OpenAI chair), Clay Bavor (ex-Google)",
+  "domain": "Customer support",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Customer-service agents past $400M ARR. Its Ghostwriter agent builds and tunes other agents from live conversations.",
+  "rsi_note": {
+    "verdict": "Sierra builds AI agents that handle customer service for large companies. Its Ghostwriter product, which Sierra calls 'AI to build AI', builds, tests and deploys customer agents and proposes improvements by reviewing real conversations. That is an automated improvement loop for the agents it sells, but it tunes agent configurations rather than training a model, and Sierra has not published measured results.",
+    "missing": "Published numbers on how much of agent building and tuning Ghostwriter does, and evidence that the loop compounds across generations.",
+    "watch_for": "Any metrics release on Ghostwriter-built agents after the November 2026 Series F."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 30000000000,
+      "date": "2026-11-23",
+      "url": "https://sierra.ai/blog/series-f-30b",
+      "grade": "B",
+      "note": "$1.75B Series F led by Greenoaks and Lightspeed"
+    },
+    "funding_usd": {
+      "value": 3335000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/c/sierra/",
+      "grade": "D",
+      "note": "Sacra's $1.585B through May 2026 plus the $1.75B Series F"
+    },
+    "arr_usd": {
+      "value": 400000000,
+      "date": "2026-11",
+      "url": "https://sierra.ai/blog/series-f-30b",
+      "grade": "C",
+      "note": "Company says over $400M ARR"
+    },
+    "headcount": {
+      "value": 1407,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/sierra",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 549 in June 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 26000000,
+        "url": "https://sacra.com/c/sierra/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-11",
+        "value": 100000000,
+        "url": "https://sacra.com/c/sierra/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-02",
+        "value": 150000000,
+        "url": "https://sierra.ai/blog/year-two-in-review",
+        "grade": "C"
+      },
+      {
+        "date": "2026-05",
+        "value": 200000000,
+        "url": "https://sacra.com/c/sierra/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-10",
+        "value": 400000000,
+        "url": "https://sierra.ai/blog/series-f-30b",
+        "grade": "C"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-09",
+        "value": 123,
+        "url": "https://getlatka.com/companies/sierra",
+        "grade": "D",
+        "note": "Forbes figure via Latka"
+      },
+      {
+        "date": "2025-01",
+        "value": 165,
+        "url": "https://getlatka.com/companies/sierra",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-06",
+        "value": 549,
+        "url": "https://www.forbes.com/companies/sierra/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 1407,
+        "url": "https://www.tipranks.com/private-companies/sierra",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2024-10",
+        "value": 285000000,
+        "url": "https://sacra.com/c/sierra/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-09",
+        "value": 635000000,
+        "url": "https://sacra.com/c/sierra/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-05",
+        "value": 1585000000,
+        "url": "https://sacra.com/c/sierra/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-11",
+        "value": 3335000000,
+        "url": "https://sierra.ai/blog/series-f-30b",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Ghostwriter analyzes real interactions, finds improvements, validates them and prepares changes to customer agents in an automated cycle.",
+      "source": "Sierra blog",
+      "url": "https://sierra.ai/blog/agents-as-a-service",
+      "date": "2026-03-25"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Sierra gives no figures on how much agent building Ghostwriter does or on measured outcomes; the loop tunes agents, not a model.",
+      "source": "Sierra blog",
+      "url": "https://sierra.ai/blog/agents-as-a-service",
+      "date": "2026-03-25"
+    }
+  ]
+}

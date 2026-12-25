@@ -1,0 +1,137 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "vercel",
+  "name": "Vercel",
+  "url": "https://vercel.com",
+  "hq": "San Francisco, CA, US",
+  "region": "US",
+  "founded": "2015",
+  "founders": "Guillermo Rauch (founded as ZEIT)",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Vercel is a frontend cloud that also sells v0, an agent that generates web apps, and the AI SDK. Its loop is commercial: agents (its own and others') deploy apps onto Vercel, which grows usage, but no model is trained or improved by that loop. Rauch says about 30% of apps on the platform now come from agents, which is a demand signal, not self-improvement.",
+    "missing": "A dated figure for how much of Vercel's own code v0 or internal agents write, or a Vercel model improved by v0 usage.",
+    "watch_for": "An IPO filing (S-1), which would give audited revenue and headcount."
+  },
+  "one_liner": "Frontend cloud plus v0 app agent; ~30% of apps deployed now come from agents. Demand loop, not a self-improving model.",
+  "metrics": {
+    "valuation_usd": {
+      "value": 9300000000,
+      "date": "2025-09",
+      "url": "https://www.gic.com.sg/newsroom/all/vercel-closes-series-f-at-9-3b-valuation-to-scale-the-ai-cloud/",
+      "grade": "B",
+      "note": "$300M Series F co-led by Accel and GIC"
+    },
+    "funding_usd": {
+      "value": 863000000,
+      "date": "2025-09",
+      "url": "https://sacra.com/c/vercel/",
+      "grade": "D",
+      "note": "Total raised per Sacra"
+    },
+    "arr_usd": {
+      "value": 700000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/c/vercel/",
+      "grade": "D",
+      "note": "Sacra estimate; last press-reported figure $340M (Feb 2026, Forbes)"
+    },
+    "headcount": {
+      "value": 966,
+      "date": "2026-06",
+      "url": "https://www.reveliolabs.com/companies/vercel/employees",
+      "grade": "D",
+      "note": "Revelio Labs estimate"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-01",
+        "value": 100000000,
+        "url": "https://techcrunch.com/2026/04/13/vercel-ceo-guillermo-rauch-signals-ipo-readiness-as-ai-agents-fuel-revenue-surge/",
+        "grade": "D",
+        "note": "The Information, via TechCrunch"
+      },
+      {
+        "date": "2025-12",
+        "value": 305000000,
+        "url": "https://sacra.com/c/vercel/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2026-02",
+        "value": 340000000,
+        "url": "https://techcrunch.com/2026/04/13/vercel-ceo-guillermo-rauch-signals-ipo-readiness-as-ai-agents-fuel-revenue-surge/",
+        "grade": "C",
+        "note": "Forbes, via TechCrunch"
+      },
+      {
+        "date": "2026-11",
+        "value": 700000000,
+        "url": "https://sacra.com/c/vercel/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2023-12",
+        "value": 566,
+        "url": "https://www.reveliolabs.com/companies/vercel/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2024-12",
+        "value": 701,
+        "url": "https://www.reveliolabs.com/companies/vercel/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 871,
+        "url": "https://www.reveliolabs.com/companies/vercel/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 966,
+        "url": "https://www.reveliolabs.com/companies/vercel/employees",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "CEO says about 30% of apps running on Vercel already come from AI agents.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/04/13/vercel-ceo-guillermo-rauch-signals-ipo-readiness-as-ai-agents-fuel-revenue-surge/",
+      "date": "2026-04-13"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "v0, Vercel's agent for generating websites and apps, is a released product used by 4M+ people per Sacra.",
+      "source": "Sacra",
+      "url": "https://sacra.com/c/vercel/",
+      "date": "2026-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No public figure on AI-written Vercel code; the agent share describes customers' deployments, and revenue after Feb 2026 is estimated.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/04/13/vercel-ceo-guillermo-rauch-signals-ipo-readiness-as-ai-agents-fuel-revenue-surge/",
+      "date": "2026-04-13"
+    }
+  ]
+}

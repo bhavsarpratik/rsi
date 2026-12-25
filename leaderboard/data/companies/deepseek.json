@@ -1,0 +1,87 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "hq": "Hangzhou, China",
+  "founders": "Liang Wenfeng (co-founder of hedge fund High-Flyer, which incubated it)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "First disclosed RSI work in Dec 2026: its newest model writes kernels and training infra better than older ones. Internal tests only.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "date": "2026-05",
+      "value": 7000000000,
+      "url": "https://en.wikipedia.org/wiki/DeepSeek",
+      "grade": "C",
+      "note": "First outside round: ¥50B (about $7B), led by Liang, Tencent and CATL. A second ~¥100B round in Oct 2026 is reported; no USD figure given, so not included."
+    },
+    "valuation_usd": {
+      "date": "2026-05",
+      "value": 52000000000,
+      "url": "https://en.wikipedia.org/wiki/DeepSeek",
+      "grade": "C",
+      "note": "Post-money of the May 2026 round"
+    },
+    "headcount": {
+      "date": "2026",
+      "value": 396,
+      "url": "https://en.wikipedia.org/wiki/DeepSeek",
+      "grade": "D",
+      "note": "Revelio Labs estimate via Wikipedia"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Says V4.1-Flash-1214 strengthens skills needed for its own training; built two internal self-training benchmarks, with a 65.3% kernel pass rate.",
+      "source": "FourWeekMBA",
+      "url": "https://fourweekmba.com/ai-deepseek-builds-self-improvement-tests-kernel-score-65-3/",
+      "date": "2026-12-14"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "In a leaked investor meeting, Liang described a path where continual learning lets AI accelerate AI research, gradually.",
+      "source": "NYU Shanghai RITS",
+      "url": "https://rits.shanghai.nyu.edu/ai/deepseek-founder-details-agi-first-compute-bound-strategy-in-investor-meeting/",
+      "date": "2026-05-20"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Analysts note the benchmarks test selected skills, not an autonomous self-improvement loop.",
+      "source": "NeoTeo",
+      "url": "https://www.neoteo.com/en/what-deepseeks-self-training-benchmarks-actually-test",
+      "date": "2026-12-14"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "V4.1-Flash-1214 completed 65.3% of an internal Ascend chip kernel test and 48.1% of an internal training-infrastructure test.",
+      "source": "ForkLog",
+      "url": "https://forklog.com/en/deepseek-evaluates-ais-self-training-capabilities-with-new-benchmarks/",
+      "date": "2026-12-14"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "C",
+      "text": "Kernel test: 6.7% (V4 Pro) to 50% (Oct) to 65.3% (Dec); infra test 28.8% to 41.5% to 48.1%. Company-run, not verified.",
+      "source": "ForkLog",
+      "url": "https://forklog.com/en/deepseek-evaluates-ais-self-training-capabilities-with-new-benchmarks/",
+      "date": "2026-12-14"
+    }
+  ],
+  "listed": false,
+  "region": "China",
+  "founded": "2023",
+  "domain": "Foundation models",
+  "url": "https://www.deepseek.com",
+  "rsi_note": {
+    "verdict": "DeepSeek is a Chinese lab known for cheap, strong open-weight models. On 2026-12-14 it said for the first time that it is building toward recursive self-improvement, and showed its newest model writing GPU kernels and training infrastructure better than its earlier models on two tests it built itself. That shows the model getting better at the jobs needed to train its successor, not that it is already doing them in production.",
+    "missing": "Evidence that model-written kernels or infrastructure are actually used to train a released DeepSeek model, or outside scoring of its two benchmarks, would move it up.",
+    "watch_for": "The V5 or next V4.x technical report, and whether it says which parts of training were built by the model."
+  }
+}

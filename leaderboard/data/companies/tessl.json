@@ -1,0 +1,82 @@
+{
+  "id": "tessl",
+  "name": "Tessl",
+  "url": "https://tessl.io",
+  "hq": "London, UK",
+  "region": "Europe",
+  "founded": "2024",
+  "founders": "Guy Podjarny (founded Snyk; ex-CTO Akamai)",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Tessl builds spec-driven development tools: humans write specifications and agents generate, test and maintain the code. It is a bet that agents will maintain software from specs, which is a product loop, not a model loop. No revenue, usage or own-code-by-AI figure is public. Not RSI; the only hard data is the $125M raised in 2024.",
+    "missing": "Any revenue or usage figure, or evidence Tessl's own codebase is maintained by its spec-driven agents.",
+    "watch_for": "A first revenue or customer-count disclosure, or a new priced round."
+  },
+  "one_liner": "Spec-driven agent coding from Snyk's founder; $125M raised in 2024. No revenue public; product loop, not RSI.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 125000000,
+      "date": "2024-11-14",
+      "url": "https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/",
+      "grade": "B",
+      "note": "$25M seed (GV, boldstart) plus $100M Series A (Index)"
+    },
+    "valuation_usd": {
+      "value": 500000000,
+      "date": "2024-11-14",
+      "url": "https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/",
+      "grade": "C",
+      "note": "'Above $500M' post-money; TechCrunch sources said $750M"
+    },
+    "headcount": {
+      "value": 59,
+      "date": "2026-06",
+      "url": "https://iconpolls.com/blogs/tessl-review-in-2026-ai-registration-funding-spec-sdd-github-linkedin-user-experience-and-faqs",
+      "grade": "D",
+      "note": "Review-site estimate"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2024-04",
+        "value": 25000000,
+        "url": "https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/",
+        "grade": "B",
+        "note": "Seed"
+      },
+      {
+        "date": "2024-11",
+        "value": 125000000,
+        "url": "https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/",
+        "grade": "B",
+        "note": "After Series A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Tessl aims to have AI generate code from specs, test it in a sandbox and maintain it automatically.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/",
+      "date": "2024-11-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "At funding the product had not launched; no revenue, usage or internal AI-coding share has been disclosed since.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/",
+      "date": "2024-11-14"
+    }
+  ]
+}

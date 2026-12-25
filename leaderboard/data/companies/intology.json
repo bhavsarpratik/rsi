@@ -1,0 +1,97 @@
+{
+  "id": "intology",
+  "name": "Intology",
+  "category": "Research automation",
+  "target": "ai",
+  "one_liner": "Locus automates post-training end to end and says it beat Qwen's human-tuned 1.7B Instruct; its Zochi agent got an ACL 2025 paper accepted.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 8000000,
+      "date": "2025-01",
+      "url": "https://www.premieralts.com/companies/intology/funding-history",
+      "grade": "D",
+      "note": "Single aggregator; no 2026 round found"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.ideate",
+      "grade": "B",
+      "text": "A paper by its Zochi agent passed ACL 2025 main-conference review; Intology says it checked and fixed code and wrote the rebuttal.",
+      "source": "LessWrong",
+      "url": "https://www.lesswrong.com/posts/LtsgfGsXpiLTSGpaW/zochi-publishes-a-paper",
+      "date": "2025"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Locus is said to handle data curation, reward design, hyperparameters and RLHF for post-training without human tuning.",
+      "source": "explainx.ai",
+      "url": "https://explainx.ai/blog/intology-locus-automated-post-training-beats-qwen3-august-2026",
+      "date": "2026-08-04"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Locus runs the post-training cycles itself; claims 44.7% on PostTrainBench, about double the March state of the art.",
+      "source": "aichatdaily",
+      "url": "https://www.aichatdaily.com/ai-models/intology-s-locus-beats-human-baseline-posttrainbench-signaling",
+      "date": "2026-08-04"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "Eval cycles are part of the automated Locus pipeline, per the company.",
+      "source": "explainx.ai",
+      "url": "https://explainx.ai/blog/intology-locus-automated-post-training-beats-qwen3-august-2026",
+      "date": "2026-08-04"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "C",
+      "text": "Says Locus-trained models are in production serving millions of users; the product is not named.",
+      "source": "explainx.ai",
+      "url": "https://explainx.ai/blog/intology-locus-automated-post-training-beats-qwen3-august-2026",
+      "date": "2026-08-04"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "C",
+      "text": "Locus post-trained a Qwen3 base model that beat the human-tuned Qwen3 1.7B Instruct, an explicit human baseline.",
+      "source": "explainx.ai",
+      "url": "https://explainx.ai/blog/intology-locus-automated-post-training-beats-qwen3-august-2026",
+      "date": "2026-08-03"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Claims arrived via X threads with no independent check; commenters asked for real-world tests. Team and funding are barely public.",
+      "source": "explainx.ai",
+      "url": "https://explainx.ai/blog/intology-locus-automated-post-training-beats-qwen3-august-2026",
+      "date": "2026-08-04"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "url": "https://www.intology.ai",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-01",
+        "value": 8000000,
+        "url": "https://www.premieralts.com/companies/intology/funding-history",
+        "grade": "D"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Intology builds AI that does AI research. Its Zochi agent wrote a paper accepted at ACL 2025, a top language-AI conference, though the team checked and fixed the code and wrote the rebuttal. Its Locus system runs the full post-training process (data, rewards, tuning, evaluation) and Intology says a model it post-trained beat Alibaba's own human-tuned Qwen3 1.7B Instruct. That is a real model-improving-model loop on paper, but the Locus results come from company posts on X with no paper, weights or outside check.",
+    "missing": "A Locus technical report or released weights that let outsiders reproduce the claim that it beats human post-training.",
+    "watch_for": "A peer-reviewed Locus paper, an independent PostTrainBench run, or a disclosed funding round that names customers."
+  }
+}

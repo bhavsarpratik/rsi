@@ -1,0 +1,67 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "lambda",
+  "name": "Lambda",
+  "url": "https://lambda.ai",
+  "hq": "San Jose, US",
+  "region": "US",
+  "founded": "2012",
+  "founders": "Stephen Balaban, Michael Balaban",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "GPU cloud preparing a 2027 IPO with a reported $35B Anthropic contract; rents compute to others' loops, none of its own.",
+  "rsi_note": {
+    "verdict": "Lambda builds and rents Nvidia GPU clusters to labs and enterprises, including a reported $35B deal with Anthropic. It supplies the compute frontier labs' self-improvement loops run on. It does not run such a loop itself.",
+    "missing": "Not applicable as RSI; a public S-1 would at least give audited revenue and headcount.",
+    "watch_for": "A public IPO filing, now reported for 2027, and whether the pre-IPO round closes after Blackstone and Coatue stepped back."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 14500000000,
+      "date": "2026-10-06",
+      "url": "https://letsdatascience.com/news/lambda-pursues-4-billion-pre-ipo-funding-round-909f4022",
+      "grade": "C",
+      "note": "Pre-money valuation reported for planned up-to-$4B pre-IPO round"
+    },
+    "revenue_usd": {
+      "value": 1500000000,
+      "date": "2026-08",
+      "url": "https://sacra.com/c/lambda-labs/",
+      "grade": "D",
+      "note": "Media-reported full-year 2026 guidance; a projection"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-12",
+        "value": 760000000,
+        "url": "https://sacra.com/c/lambda-labs/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Reported $35B compute agreement with Anthropic at a Hut 8 Texas site, lifting backlog from $15B to $50B per one source.",
+      "source": "Sacra",
+      "url": "https://sacra.com/research/no-side-quests-for-lambda/",
+      "date": "2026"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Blackstone and Coatue will no longer lead the pre-IPO round; IPO timing has slipped from 2026 to 2027.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/blackstone-coatue-exit-lambda-funding-round/",
+      "date": "2026-12-08"
+    }
+  ]
+}

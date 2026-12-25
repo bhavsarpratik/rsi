@@ -1,0 +1,110 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "legora",
+  "name": "Legora",
+  "url": "https://legora.com",
+  "hq": "Stockholm, Sweden",
+  "region": "Europe",
+  "founded": "2023",
+  "founders": "Max Junestrand, Sigge Labor, August Erseus",
+  "domain": "Legal",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Collaborative legal AI that went from $1M to $100M ARR in about 18 months and passed $200M by October 2026. No model loop disclosed.",
+  "rsi_note": {
+    "verdict": "Legora is a Swedish legal AI workspace for law firms, Harvey's closest rival. Its revenue curve is one of the steepest in enterprise software, but it is a distribution and product story built on third-party models. No public evidence shows its own AI building its product or improving a model.",
+    "missing": "Any disclosure that Legora trains models on its own workflows or that its agents write and evaluate its own product changes.",
+    "watch_for": "Whether Legora follows Harvey into post-training its own legal model after the October 2026 Series E."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 8800000000,
+      "date": "2026-10",
+      "url": "https://legora.com/blog/series-e",
+      "grade": "B",
+      "note": "$550M Series E led by Atreides"
+    },
+    "funding_usd": {
+      "value": 1400000000,
+      "date": "2026-10",
+      "url": "https://dealroom.co/companies/legora-1/",
+      "grade": "D",
+      "note": "Aggregator total; Sacra put it above $850M before the Series E"
+    },
+    "arr_usd": {
+      "value": 200000000,
+      "date": "2026-10",
+      "url": "https://legora.com/blog/series-e",
+      "grade": "C",
+      "note": "Company says more than $200M"
+    },
+    "headcount": {
+      "value": 1244,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/legora",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 400 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 3000000,
+        "url": "https://sacra.com/c/legora/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 50000000,
+        "url": "https://sacra.com/c/legora/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-04",
+        "value": 100000000,
+        "url": "https://thenextweb.com/news/legora-just-hit-100-million-in-revenue-it-took-18-months",
+        "grade": "C"
+      },
+      {
+        "date": "2026-10",
+        "value": 200000000,
+        "url": "https://legora.com/blog/series-e",
+        "grade": "C"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-12",
+        "value": 216,
+        "url": "https://getlatka.com/companies/legora",
+        "grade": "D"
+      },
+      {
+        "date": "2026-04",
+        "value": 400,
+        "url": "https://www.forbes.com/companies/legora/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-06",
+        "value": 650,
+        "url": "https://sacra.com/c/legora/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-12",
+        "value": 1244,
+        "url": "https://www.tipranks.com/private-companies/legora",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

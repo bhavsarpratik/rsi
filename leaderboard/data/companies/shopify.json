@@ -1,0 +1,140 @@
+{
+  "id": "shopify",
+  "name": "Shopify",
+  "url": "https://www.shopify.com",
+  "listed": true,
+  "ticker": "SHOP",
+  "exchange": "NASDAQ; TSX",
+  "hq": "Ottawa, Canada",
+  "region": "Other",
+  "founded": "2006",
+  "founders": "Tobi Lütke, Scott Lake, Daniel Weinand",
+  "category": "Consumer internet",
+  "target": "product",
+  "domain": "Consumer",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Shopify made AI use a baseline job expectation in April 2025 and told teams to show why AI cannot do the work before requesting headcount. Its filings show headcount falling from about 11,600 (2022) to 7,600 (2025) while revenue doubled to $11.6B, so revenue per employee roughly tripled to about $1.5M. That is a strong AI-adopter efficiency curve, but the AI builds Shopify's product, not better AI, so it is not recursive self-improvement.",
+    "missing": "Disclosure of how much Shopify code or merchant support is produced by AI, with numbers.",
+    "watch_for": "The fiscal 2026 10-K (February 2027): whether headcount stays near 7,600 as revenue grows ~30%."
+  },
+  "one_liner": "CEO memo: prove AI can't do it before asking for headcount. Staff fell 11,600 to 7,600 (2022-25) as revenue doubled.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 14167000000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: FY2025 + 2026 YTD - 2025 YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 7600,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+      "grade": "A",
+      "note": "Approximate"
+    },
+    "market_cap_usd": {
+      "value": 213180000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/shopify/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 5.4,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/SHOP/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 5600000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480525000012/shop-20241231.htm",
+        "grade": "A",
+        "note": "Comparative in 2024 10-K"
+      },
+      {
+        "date": "2023-12",
+        "value": 7060000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480525000012/shop-20241231.htm",
+        "grade": "A",
+        "note": "Comparative in 2024 10-K"
+      },
+      {
+        "date": "2024-12",
+        "value": 8880000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480525000012/shop-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 11556000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 14167000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: FY2025 + 2026 YTD - 2025 YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 11600,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480523000011/exhibit11annualinformation.htm",
+        "grade": "A",
+        "note": "Employees and contractors, Annual Information Form (40-F exhibit)"
+      },
+      {
+        "date": "2023-12",
+        "value": 8300,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480524000007/exhibit11annualinformation.htm",
+        "grade": "A",
+        "note": "Employees and contractors, Annual Information Form (40-F exhibit)"
+      },
+      {
+        "date": "2024-12",
+        "value": 8100,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480525000012/shop-20241231.htm",
+        "grade": "A",
+        "note": "Approximate"
+      },
+      {
+        "date": "2025-12",
+        "value": 7600,
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+        "grade": "A",
+        "note": "Approximate"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Lütke memo: reflexive AI use is a baseline expectation; teams must show why AI cannot do the work before asking for more headcount.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2025/04/07/shopify-ceo-tells-teams-to-consider-using-ai-before-growing-headcount",
+      "date": "2025-04-07"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Most of the headcount drop came from 2022-2023 layoffs that predate the AI memo; Forrester argues reflexive AI use is the wrong norm.",
+      "source": "Forrester",
+      "url": "https://www.forrester.com/blogs/what-you-can-learn-from-shopifys-ceos-memo-on-workforce-ai/",
+      "date": "2025-04-08"
+    }
+  ]
+}

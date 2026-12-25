@@ -1,0 +1,160 @@
+{
+  "id": "spacex",
+  "name": "SpaceX",
+  "url": "https://www.spacex.com",
+  "ticker": "SPCX",
+  "exchange": "NASDAQ",
+  "hq": "Starbase, US",
+  "founded": "2002",
+  "founders": "Elon Musk",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "rsi_note": {
+    "verdict": "Since absorbing xAI (Feb 2026) and Cursor (Aug 2026), SpaceX owns a frontier model (Grok), the Colossus training clusters and a top coding agent. Two loops are visible: Cursor says a third of its own merged code is written by its agents, and Musk claims each Grok model is largely built by the one before. The Cursor figure is a specific company claim; the Grok claim is a CEO remark with no published method or metric, and xAI was being rebuilt from scratch in March 2026.",
+    "missing": "A published metric or method showing Grok models automating Grok research, or Cursor agents improving the models Cursor runs.",
+    "watch_for": "SpaceX's first 10-K (due early 2027) and the next Grok release: any disclosure of AI-run research or Cursor data training Grok."
+  },
+  "one_liner": "Owns Grok, Colossus and Cursor. Cursor says ~1/3 of its merged PRs come from agents; Musk claims each Grok builds the next, unverified.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 32040000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/spcx/revenue/",
+      "grade": "B",
+      "note": "TTM to 2026-09-30 incl. xAI and (from 2026-08-14) Cursor, via StockAnalysis; Q3 2026 alone ~$14.6B, AI segment ~$7.6B"
+    },
+    "headcount": {
+      "value": 22000,
+      "date": "2026-03",
+      "url": "https://stockanalysis.com/stocks/spcx/employees/",
+      "grade": "B",
+      "note": "Per StockAnalysis (S&P Global data, from filings); predates the Cursor acquisition"
+    },
+    "market_cap_usd": {
+      "value": 2090000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/spcx/statistics/",
+      "grade": "C",
+      "note": "StockAnalysis, priced at the 2026-12-18 close of $154.00"
+    },
+    "stock_since_ipo_pct": {
+      "value": 14.1,
+      "date": "2026-12-18",
+      "url": "https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk",
+      "grade": "C",
+      "note": "Not a full year: return since the 2026-06-12 IPO, $135 offer price (NPR) to $154.00 close on 2026-12-18 (StockAnalysis)"
+    },
+    "valuation_usd": {
+      "value": 250000000000,
+      "date": "2026-02-02",
+      "url": "https://en.wikipedia.org/wiki/XAI_(company)",
+      "grade": "C",
+      "note": "Value implied for xAI in the SpaceX acquisition"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2023-12",
+        "value": 10390000000,
+        "url": "https://stockanalysis.com/stocks/spcx/revenue/",
+        "grade": "B",
+        "note": "From the S-1 via StockAnalysis"
+      },
+      {
+        "date": "2024-12",
+        "value": 14020000000,
+        "url": "https://stockanalysis.com/stocks/spcx/revenue/",
+        "grade": "B",
+        "note": "From the S-1 via StockAnalysis; Fortune reports $14.1B"
+      },
+      {
+        "date": "2025-12",
+        "value": 18670000000,
+        "url": "https://fortune.com/2026/05/20/spacex-finally-files-ipo-prospectus-reveals-revenue-is-up-but-losses-are-too/",
+        "grade": "A",
+        "note": "S-1 figure as reported by Fortune ($18.7B); StockAnalysis gives $18.67B. Includes the AI division (xAI), which had ~$3.2B revenue in 2025"
+      },
+      {
+        "date": "2026-09",
+        "value": 32040000000,
+        "url": "https://stockanalysis.com/stocks/spcx/revenue/",
+        "grade": "B",
+        "note": "TTM to 2026-09-30, via StockAnalysis"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-12",
+        "value": 21000,
+        "url": "https://stockanalysis.com/stocks/spcx/employees/",
+        "grade": "B",
+        "note": "Per StockAnalysis (S&P Global data)"
+      },
+      {
+        "date": "2026-03",
+        "value": 22000,
+        "url": "https://stockanalysis.com/stocks/spcx/employees/",
+        "grade": "B",
+        "note": "Per StockAnalysis (S&P Global data); before Cursor joined"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Cursor CEO: 35% of PRs Cursor merges internally are created by agents running autonomously in cloud VMs.",
+      "source": "Cursor blog",
+      "url": "https://cursor.com/blog/third-era",
+      "date": "2026-02-26"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Cursor CEO: 30% of internal PRs were built end to end by an agent with no human step.",
+      "source": "xpoze.ai (citing Michael Truell)",
+      "url": "https://xpoze.ai/ai-code-percentage",
+      "date": "2026-05-12"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Musk: 'Every successive model is built by the one before it'; not fully automated yet, maybe by end of 2026, no later than 2027.",
+      "source": "TeamDay (Abundance Summit 2026 summary)",
+      "url": "https://teamday.pages.dev/ai/elon-musk-hard-takeoff-abundance-summit-2026",
+      "date": "2026-03-11"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Musk said xAI 'was not built right first time around' and is being rebuilt from the foundations up.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/03/13/not-built-right-the-first-time-musks-xai-is-starting-over-again-again",
+      "date": "2026-03-12"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Cursor's Composer 2 was built on Moonshot's open Kimi 2.5, so its model loop leaned on an outside base model.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/03/22/cursor-admits-its-new-coding-model-was-built-on-top-of-moonshot-ais-kimi/",
+      "date": "2026-03-22"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Grok 4.7 launch credits a larger base model and longer RL run; it makes no claim that Grok helped build itself.",
+      "source": "SpaceX SI",
+      "url": "https://spacexsi.com/news/grok-4-7",
+      "date": "2026-09-21"
+    }
+  ],
+  "listed": true,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "region": "US",
+  "lists": []
+}

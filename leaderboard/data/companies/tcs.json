@@ -1,0 +1,90 @@
+{
+  "id": "tcs",
+  "name": "Tata Consultancy Services",
+  "url": "https://www.tcs.com",
+  "listed": true,
+  "ticker": "TCS",
+  "exchange": "NSE",
+  "hq": "Mumbai, India",
+  "region": "Asia",
+  "founded": "1968",
+  "founders": "Tata Group (F. C. Kohli first general manager)",
+  "category": "IT services",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "TCS is a labor-scaled IT services firm. In fiscal 2026 its USD revenue slipped 0.5% to $30.0B while headcount fell by 23,460 to 584,519, so revenue per employee rose slightly to about $0.05M. It reports a $2.3B annualized AI revenue run-rate, but this is selling AI services, not AI improving itself.",
+    "missing": "Primary annual report data (not press coverage) and evidence that AI delivery lets revenue grow with fewer people.",
+    "watch_for": "Q3 fiscal 2027 results (January 2027): headcount and AI revenue run-rate."
+  },
+  "one_liner": "India's largest IT firm; FY2026 revenue $30.0B (-0.5%) as headcount fell by 23,460 to 584,519. Shrinking on both lines.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 30017000000,
+      "date": "2026-03",
+      "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+      "grade": "C",
+      "note": "FY2026, company results as reported by Business Today"
+    },
+    "headcount": {
+      "value": 584519,
+      "date": "2026-03",
+      "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+      "grade": "C"
+    },
+    "market_cap_usd": {
+      "value": 99570000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/tata-consultancy-services/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -15.1,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/TCS.NS/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2026-03",
+        "value": 30017000000,
+        "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+        "grade": "C",
+        "note": "FY2026, company results as reported by Business Today"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-03",
+        "value": 607979,
+        "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+        "grade": "C",
+        "note": "Derived: 584,519 minus the stated net reduction of 23,460"
+      },
+      {
+        "date": "2026-03",
+        "value": 584519,
+        "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "FY2026 USD revenue fell 0.5% and headcount fell by 23,460; the shrinkage is demand-driven, not proof of AI productivity.",
+      "source": "Business Today",
+      "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+      "date": "2026-04-09"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "suno",
+  "name": "Suno",
+  "url": "https://suno.com",
+  "hq": "Cambridge, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Mikey Shulman, Georg Kucsko, Martin Camacho, Keenan Freyberg (ex-Kensho)",
+  "domain": "Creative & media",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "AI music generation: ~$45M ARR (May 2024) to ~$300M (Feb 2026). Trains its own models; no evidence of AI running its research.",
+  "rsi_note": {
+    "verdict": "Suno trains its own music generation models and sells subscriptions to consumers and creators. Its growth is among the fastest in consumer AI, but nothing public shows its AI improving its own models or code.",
+    "missing": "Any disclosure that agents run its model development or that user feedback drives automated retraining.",
+    "watch_for": "Outcomes of label licensing deals and a fresh ARR figure."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 5400000000,
+      "date": "2026-06",
+      "url": "https://sacra.com/c/suno/",
+      "grade": "D",
+      "note": "Series led by Bond"
+    },
+    "funding_usd": {
+      "value": 775000000,
+      "date": "2026-06",
+      "url": "https://sacra.com/c/suno/",
+      "grade": "D",
+      "note": "'Over $775M'"
+    },
+    "arr_usd": {
+      "value": 300000000,
+      "date": "2026-02",
+      "url": "https://www.forbes.com/companies/suno/?list=ai50",
+      "grade": "C"
+    },
+    "headcount": {
+      "value": 541,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/suno",
+      "grade": "D",
+      "note": "Forbes listed 200 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-05",
+        "value": 45000000,
+        "url": "https://sacra.com/c/suno/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-11",
+        "value": 200000000,
+        "url": "https://sacra.com/c/suno/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-02",
+        "value": 300000000,
+        "url": "https://www.forbes.com/companies/suno/?list=ai50",
+        "grade": "C"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-07",
+        "value": 203,
+        "url": "https://getlatka.com/companies/suno",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-12",
+        "value": 541,
+        "url": "https://www.tipranks.com/private-companies/suno",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

@@ -1,0 +1,172 @@
+{
+  "id": "microsoft",
+  "name": "Microsoft",
+  "url": "https://www.microsoft.com",
+  "listed": true,
+  "ticker": "MSFT",
+  "exchange": "NASDAQ",
+  "hq": "Redmond, US",
+  "region": "US",
+  "founded": "1975",
+  "founders": "Bill Gates, Paul Allen",
+  "category": "Big tech",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [],
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "rsi_note": {
+    "verdict": "Microsoft mostly buys or licenses frontier AI (OpenAI) and is now building its own MAI models under Mustafa Suleyman's superintelligence team. Its stated improvement loop is a 'hill-climbing machine' of more compute, data and evaluation, plus models that learn from customer workflows, not AI improving its own research. The strongest loop evidence is Nadella's April 2025 estimate that 20-30% of code in its repos is AI-written, and Suleyman openly argues for restricting self-improving autonomy.",
+    "missing": "Any disclosure that AI agents design MAI models, Maia chips or kernels, or an updated, measured share of AI-written code.",
+    "watch_for": "The next MAI frontier model release and whether Microsoft reports AI-run research or kernel work behind it."
+  },
+  "one_liner": "Nadella says 20-30% of repo code is AI-written; MAI models 'hill-climb' on compute, data and user workflows, not self-improvement.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 346450000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/msft/revenue/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026 from 10-K/10-Q, via stockanalysis.com"
+    },
+    "headcount": {
+      "value": 223000,
+      "date": "2026-06",
+      "url": "https://stockanalysis.com/stocks/msft/employees/",
+      "grade": "B",
+      "note": "June 30, 2026 fiscal year end, from 10-K via stockanalysis.com"
+    },
+    "market_cap_usd": {
+      "value": 3360000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/msft/statistics/",
+      "grade": "C",
+      "note": "Rounded to $0.01T at Dec 18, 2026 close"
+    },
+    "stock_1y_pct": {
+      "value": -5.03,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/msft/statistics/",
+      "grade": "C",
+      "note": "52-week price change; excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-06",
+        "value": 198270000000,
+        "url": "https://stockanalysis.com/stocks/msft/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-06",
+        "value": 211920000000,
+        "url": "https://stockanalysis.com/stocks/msft/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-06",
+        "value": 245120000000,
+        "url": "https://stockanalysis.com/stocks/msft/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-06",
+        "value": 281720000000,
+        "url": "https://stockanalysis.com/stocks/msft/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-06",
+        "value": 331840000000,
+        "url": "https://stockanalysis.com/stocks/msft/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 346450000000,
+        "url": "https://stockanalysis.com/stocks/msft/revenue/",
+        "grade": "B",
+        "note": "TTM to Sep 30, 2026 (10-K/10-Q), via stockanalysis.com"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-06",
+        "value": 221000,
+        "url": "https://stockanalysis.com/stocks/msft/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-06",
+        "value": 221000,
+        "url": "https://stockanalysis.com/stocks/msft/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-06",
+        "value": 228000,
+        "url": "https://stockanalysis.com/stocks/msft/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-06",
+        "value": 228000,
+        "url": "https://stockanalysis.com/stocks/msft/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-06",
+        "value": 223000,
+        "url": "https://stockanalysis.com/stocks/msft/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Nadella at LlamaCon: 20-30% of the code in Microsoft's repos is probably written by AI; some projects may be fully AI-written.",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsofts-ceo-reveals-that-ai-writes-up-to-30-percent-of-its-code-some-projects-may-have-all-of-its-code-written-by-ai",
+      "date": "2025-04-30"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Seven in-house MAI models launched as a 'hill-climbing machine'; RL environment lets MAI models learn directly from users' workflows.",
+      "source": "Microsoft",
+      "url": "https://news.microsoft.com/source/asia/features/building-a-hillclimbing-machine-launching-seven-new-mai-models/",
+      "date": "2026-06-08"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The MAI launch credits gains to more compute, data and evaluation and makes no claim that AI builds or improves the models.",
+      "source": "Microsoft",
+      "url": "https://news.microsoft.com/source/asia/features/building-a-hillclimbing-machine-launching-seven-new-mai-models/",
+      "date": "2026-06-08"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Suleyman's superintelligence essay calls for real restrictions on autonomy and a subordinate, controllable AI, treating self-improvement as a risk.",
+      "source": "Microsoft AI",
+      "url": "https://microsoft.ai/news/towards-humanist-superintelligence/",
+      "date": "2025-11-06"
+    }
+  ]
+}

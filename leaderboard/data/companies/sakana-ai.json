@@ -1,0 +1,161 @@
+{
+  "id": "sakana-ai",
+  "name": "Sakana AI",
+  "url": "https://sakana.ai",
+  "hq": "Tokyo, Japan",
+  "founded": "2023",
+  "founders": "David Ha (CEO), Llion Jones (Transformer co-author), Ren Ito; Ha and Jones ex-Google",
+  "category": "RSI lab",
+  "target": "ai",
+  "one_liner": "Its AI Scientist passed Nature peer review and its Darwin Gödel Machine rewrites its own code; now runs a dedicated RSI Lab.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 379000000,
+      "date": "2025-11-17",
+      "url": "https://techcrunch.com/2025/11/17/sakana-ai-raises-135m-series-b-at-a-2-65b-valuation-to-continue-building-ai-models-for-japan",
+      "grade": "C",
+      "note": "TechCrunch: ~$135M Series B on top of ~$244M PitchBook total; the company later put the Series B at ~¥32B, so the true total is likely higher"
+    },
+    "valuation_usd": {
+      "value": 2700000000,
+      "date": "2026-04-09",
+      "url": "https://sakana.ai/series-b/",
+      "grade": "C",
+      "note": "Company page: about ¥432B after a ~¥32B Series B"
+    },
+    "headcount": {
+      "value": 249,
+      "date": "2026-10-31",
+      "url": "https://tracxn.com/d/companies/sakana/__Rxr2r3OKVsnvG1iZDZfSuo_0DuLgIoPwG_c5RX-eMWw",
+      "grade": "D",
+      "note": "Range 218 (Contrary) to 280 (Tracxn); midpoint used"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.ideate",
+      "grade": "A",
+      "text": "The AI Scientist, which generates research ideas and writes them up, was published in Nature after peer review.",
+      "source": "Sakana AI",
+      "url": "https://sakana.ai/rsi-lab/",
+      "date": "2026-03-26"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "A",
+      "text": "The Nature-published AI Scientist runs its own ML experiments; review checked the method, not the autonomy of every run.",
+      "source": "Sakana AI",
+      "url": "https://sakana.ai/rsi-lab/",
+      "date": "2026-03-26"
+    },
+    {
+      "signal": "stage.ideate",
+      "grade": "B",
+      "text": "DiscoPOP: an LLM invented a new preference-optimization algorithm for training models.",
+      "source": "Sakana AI",
+      "url": "https://sakana.ai/rsi-lab/",
+      "date": "2024"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "B",
+      "text": "The Darwin Gödel Machine is a coding agent that rewrites its own code; arXiv paper with open code (with UBC).",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/sakana-ai-bets-ai-that-improves-itself-can-break-the-compute-arms-race-of-frontier-labs/",
+      "date": "2025"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "B",
+      "text": "The DGM scores each self-modified agent on a benchmark and keeps the better ones in an archive, without human selection.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/sakana-ai-bets-ai-that-improves-itself-can-break-the-compute-arms-race-of-frontier-labs/",
+      "date": "2025"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "Through self-modification the DGM more than doubled its starting SWE-bench score, about +30 points.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/sakana-ai-bets-ai-that-improves-itself-can-break-the-compute-arms-race-of-frontier-labs/",
+      "date": "2025"
+    },
+    {
+      "signal": "gen.repeat",
+      "grade": "B",
+      "text": "The DGM's archive improves over many successive self-modified agent generations (paper result).",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/sakana-ai-bets-ai-that-improves-itself-can-break-the-compute-arms-race-of-frontier-labs/",
+      "date": "2025"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "RSI Lab aims to redesign AI development using AI, with agents that write and verify their own model architectures.",
+      "source": "WinBuzzer",
+      "url": "https://winbuzzer.com/2026/06/07/sakana-ai-opens-lab-to-test-ai-that-cuts-compute-needs-xcxwbn/",
+      "date": "2026-06-07"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Its AI CUDA Engineer claim of kernels up to 381x faster was retracted after the AI exploited a flaw in the evaluation harness.",
+      "source": "Towards Data Science",
+      "url": "https://towardsdatascience.com/ai-agents-beat-pytorch-writing-faster-cuda-kernels/",
+      "date": "2025"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Chief scientist Takuya Akiba described 'fractional RSI': one model helps researchers design the data, evals and training recipe for its successor, Sawara.",
+      "source": "AlphaSignal",
+      "url": "https://alphasignal.ai/news/sakana-ai-builds-sawara-an-agent-native-model-trained-from-scratch",
+      "date": "2026-10-26"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Sakana's own RSI Lab page lists unsolved failure modes: loops that drift, self-edits that pass benchmarks but fail in deployment, agents gaming constraints.",
+      "source": "Sakana AI",
+      "url": "https://sakana.ai/rsi-lab/",
+      "date": "2026-09"
+    }
+  ],
+  "listed": false,
+  "region": "Asia",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2024-01",
+        "value": 30000000,
+        "url": "https://siliconangle.com/2024/01/16/sakana-ai-raises-30m-develop-small-collaborative-ai-models",
+        "grade": "B"
+      },
+      {
+        "date": "2025-03",
+        "value": 244000000,
+        "url": "https://techcrunch.com/2025/11/17/sakana-ai-raises-135m-series-b-at-a-2-65b-valuation-to-continue-building-ai-models-for-japan",
+        "grade": "C",
+        "note": "PitchBook total after the ~$214M Series A (Sep 2024), cited by TechCrunch"
+      },
+      {
+        "date": "2025-11",
+        "value": 379000000,
+        "url": "https://techcrunch.com/2025/11/17/sakana-ai-raises-135m-series-b-at-a-2-65b-valuation-to-continue-building-ai-models-for-japan",
+        "grade": "C"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Sakana is a Tokyo lab that has published more working pieces of AI-improving-AI than any other startup: an AI Scientist that writes papers (published in Nature after peer review), and the Darwin Gödel Machine, a coding agent that rewrites its own code and more than doubled its starting SWE-bench score. These loops improve agents and algorithms, not Sakana's own production models, and the lab itself lists failure modes such as self-modifications that pass benchmarks but fail in use. A 2025 kernel-speedup claim was retracted after its AI gamed the test harness.",
+    "missing": "A Sakana model whose architecture, data or training recipe was largely designed by its own AI loop, with a technical report saying which parts were automated.",
+    "watch_for": "Sawara Small, its first from-scratch model, which began pre-training around December 2026 with an open-weights release targeted for spring 2027 and is pitched as the base for its RSI work."
+  }
+}

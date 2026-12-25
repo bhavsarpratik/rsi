@@ -1,0 +1,118 @@
+{
+  "listed": false,
+  "status": "removed",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "region": "US",
+  "lists": [],
+  "id": "augment-code",
+  "name": "Augment Code",
+  "url": "https://www.augmentcode.com",
+  "hq": "Palo Alto, US",
+  "founded": "2022",
+  "founders": "Igor Ostrovsky (co-founder, CTO); CEO Matt McClernan",
+  "removed_reason": "Harness acquired Augment's Cosmos, Auggie CLI and Context Engine assets in October 2026 and the team joined Harness.",
+  "removed_date": "2026-10-08",
+  "one_liner": "Said AI wrote nearly 100% of its new code by Nov 2025; assets and team went to Harness in Oct 2026.",
+  "rsi_note": {
+    "verdict": "Augment built context-aware coding agents and said AI was writing nearly 100% of its new code by November 2025. That is a product loop: agents build the agent product, but Augment did not train frontier models and nothing fed back into model weights. In October 2026 Harness bought its main assets and hired the team, so it no longer competes as an independent company.",
+    "missing": "Not applicable after the asset sale; Harness disclosures on Cosmos usage would be the next evidence.",
+    "watch_for": "Whether Harness reports adoption of the renamed Harness Cosmos Software Factory."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 252000000,
+      "date": "2024-04",
+      "url": "https://www.augmentcode.com/blog/augment-inc-raises-227-million",
+      "grade": "B",
+      "note": "$227M Series B at $977M post-money plus $25M Series A"
+    },
+    "valuation_usd": {
+      "value": 977000000,
+      "date": "2024-04",
+      "url": "https://www.augmentcode.com/blog/augment-inc-raises-227-million",
+      "grade": "B"
+    },
+    "arr_usd": {
+      "value": 20000000,
+      "date": "2025-10",
+      "url": "https://amplifying.ai/coding-agents/augment-code",
+      "grade": "D",
+      "note": "Press-reported, not company-confirmed"
+    },
+    "headcount": {
+      "value": 69,
+      "date": "2026-11-30",
+      "url": "https://tracxn.com/d/companies/augment/__zpGdmVDTCW_fQSm2fU1yEc-_YF5RFXVzB6569LIElHo",
+      "grade": "D",
+      "note": "Aggregator, after Harness deal"
+    }
+  },
+  "series": {
+    "headcount": [
+      {
+        "date": "2025-10",
+        "value": 156,
+        "url": "https://www.getlatka.com/companies/augmentcode.com",
+        "grade": "D"
+      },
+      {
+        "date": "2026-11",
+        "value": 69,
+        "url": "https://tracxn.com/d/companies/augment/__zpGdmVDTCW_fQSm2fU1yEc-_YF5RFXVzB6569LIElHo",
+        "grade": "D"
+      }
+    ],
+    "arr_usd": [
+      {
+        "date": "2025-10",
+        "value": 20000000,
+        "url": "https://www.getlatka.com/companies/augmentcode.com",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2023-12",
+        "value": 25000000,
+        "url": "https://www.getlatka.com/companies/augmentcode.com",
+        "grade": "D"
+      },
+      {
+        "date": "2024-04",
+        "value": 252000000,
+        "url": "https://www.augmentcode.com/blog/augment-inc-raises-227-million",
+        "grade": "B"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "By November 2025 AI was writing nearly 100% of Augment's new code; 17,200 PRs merged Nov 2025 to Jul 2026.",
+      "source": "Augment Code",
+      "url": "https://augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory",
+      "date": "2026-09-11"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Researcher said over 90% of a ~20,000-line agent codebase was written by the agent with human supervision.",
+      "source": "AI Engineer Summit 2025",
+      "url": "https://www.ai.engineer/talks/Iw_3cRf3lnM-building-self-coding-agents",
+      "date": "2025"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "Harness bought select assets and hired the team rather than the whole company, a sign the standalone business did not scale.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/10/08/harness-acquires-augment-code-to-bridge-software-engineering-from-idea-to-deployment/",
+      "date": "2026-10-08"
+    }
+  ]
+}

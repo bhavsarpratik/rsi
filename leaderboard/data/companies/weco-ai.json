@@ -1,0 +1,108 @@
+{
+  "id": "weco-ai",
+  "name": "Weco AI",
+  "hq": "London, UK",
+  "founded": "2023",
+  "founders": "Zhengyao Jiang (CEO), Yuxiang Wu (CTO)",
+  "category": "Research automation",
+  "target": "ai",
+  "one_liner": "Its AIDE agent is OpenAI's MLE-bench scaffold; its AIDE² loop rewrote its own research agent 7 times in 8 days (arXiv paper).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 8000000,
+      "date": "2025-07-30",
+      "url": "https://www.trysignalbase.com/news/funding/weco-ai-secures-8m-seed-round-to-transform-machine-learning-with-ai-assistance",
+      "grade": "B",
+      "note": "Seed led by Golden Ventures"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "A",
+      "text": "OpenAI used AIDE, which searches over ML programs, as the scaffold in its MLE-bench paper and ran it independently.",
+      "source": "MLE-bench paper (arXiv)",
+      "url": "https://arxiv.org/pdf/2410.07095",
+      "date": "2024-10"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "A",
+      "text": "In OpenAI's runs AIDE trained and tuned models on Kaggle competitions end to end.",
+      "source": "MLE-bench paper (arXiv)",
+      "url": "https://arxiv.org/pdf/2410.07095",
+      "date": "2024-10"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "AIDE² has an outer loop that rewrites the inner research agent under fixed eval budgets; described as first evidence of RSI.",
+      "source": "AI Engineer",
+      "url": "https://ai.engineer/orgs/weco-ai",
+      "date": "2026"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "B",
+      "text": "AIDE² paper: an outer loop proposes and writes changes to its own research agent's code, autonomously over an 8-day run.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-22"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "B",
+      "text": "Each modified agent is benchmarked on AI R&D tasks and only the best on hidden evaluations is kept, with no human picking.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-22"
+    },
+    {
+      "signal": "gen.repeat",
+      "grade": "B",
+      "text": "The loop found seven successive improvements in one run, including a new search policy and memory for its growing context.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-22"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "Best discovered agent matches or beats a strong human-built production research agent on four held-out benchmarks, incl. weather forecasting.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-22"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "What improves is the agent's code around fixed frontier models, not model weights; results are the authors' own, not peer reviewed.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-22"
+    }
+  ],
+  "listed": false,
+  "region": "Europe",
+  "domain": "AI research",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-07-30",
+        "value": 8000000,
+        "url": "https://www.trysignalbase.com/news/funding/weco-ai-secures-8m-seed-round-to-transform-machine-learning-with-ai-assistance",
+        "grade": "B",
+        "note": "Seed led by Golden Ventures"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Weco, a small London startup, builds AI agents that do machine-learning research; OpenAI used its earlier agent, AIDE, as the reference agent in its MLE-bench benchmark. In September 2026 it published AIDE², a loop in which an AI rewrites its own research agent, tests each version on research tasks, and keeps the winners: seven successive improvements in eight days, ending level with a strong human-built agent on four unseen benchmarks. That is genuine self-improvement at the agent level, documented in a paper with method. It stops short of full RSI because the underlying AI models are fixed and bought in, and the results are self-reported.",
+    "missing": "Open code or an independent rerun of AIDE², or evidence that improved agents become better at improving themselves, which Weco itself says has not happened yet.",
+    "watch_for": "Peer review or code release for AIDE², and any run where the discovered agent is used as the new outer-loop optimizer."
+  }
+}

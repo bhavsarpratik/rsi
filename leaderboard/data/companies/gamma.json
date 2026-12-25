@@ -1,0 +1,71 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "gamma",
+  "name": "Gamma",
+  "url": "https://gamma.app",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2020",
+  "founders": "Grant Lee, Jon Noronha, James Fox",
+  "domain": "Productivity",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "AI presentations and docs; ~$30M to ~$100M ARR in 2025 with under 100 staff, profitable since 2023. No self-improvement loop.",
+  "rsi_note": {
+    "verdict": "Gamma turns prompts into presentations, documents and websites using third-party models. It is a standout for efficiency, profitable since 2023 per Forbes with about 75 staff in April 2026, but it is an application, not a loop where AI improves AI.",
+    "missing": "Any evidence that Gamma's AI builds its own product or that usage trains its own models.",
+    "watch_for": "A 2026 ARR update."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 2100000000,
+      "date": "2025-11",
+      "url": "https://www.forbes.com/companies/gamma/?list=ai50",
+      "grade": "C",
+      "note": "$68M round led by a16z"
+    },
+    "funding_usd": {
+      "value": 80000000,
+      "date": "2025-11",
+      "url": "https://sacra.com/c/gamma/",
+      "grade": "D"
+    },
+    "arr_usd": {
+      "value": 102000000,
+      "date": "2025-10",
+      "url": "https://sacra.com/c/gamma/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 75,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/gamma/?list=ai50",
+      "grade": "C",
+      "note": "A LinkedIn-based tracker shows 464 in Dec 2026; methods differ"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 30500000,
+        "url": "https://sacra.com/c/gamma/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-10",
+        "value": 102000000,
+        "url": "https://sacra.com/c/gamma/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

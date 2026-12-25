@@ -1,0 +1,97 @@
+{
+  "id": "nebius",
+  "name": "Nebius Group",
+  "url": "https://nebius.com",
+  "listed": true,
+  "ticker": "NBIS",
+  "exchange": "NASDAQ",
+  "hq": "Amsterdam, Netherlands",
+  "region": "Europe",
+  "founded": "2024",
+  "founders": "Arkady Volozh (Yandex co-founder); successor to Yandex N.V.",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Nebius rents GPU capacity and AI tooling to model builders, so it powers other companies' loops rather than running one. Revenue rose from $117.5M (2024) to $529.8M (2025) with headcount roughly flat near 1,400-1,500, so revenue per employee is climbing fast, driven by capacity coming online. No AI-builds-AI claim.",
+    "missing": "Not an RSI candidate; evidence of AI automating its own engineering would be relevant.",
+    "watch_for": "The 2026 20-F (spring 2027): revenue per employee as new data centers come online."
+  },
+  "one_liner": "European-run GPU cloud spun out of Yandex; revenue up 4.5x to $530M in 2025 with ~1,500 staff.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 529800000,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+      "grade": "A"
+    },
+    "headcount": {
+      "value": 1500,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+      "grade": "A",
+      "note": "Approximate"
+    },
+    "market_cap_usd": {
+      "value": 31090000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/nebius-group/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 5.5,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/NBIS/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2024-12",
+        "value": 117500000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000155837025005991/nbis-20241231x20f.htm",
+        "grade": "A",
+        "note": "Continuing operations after Yandex divestiture"
+      },
+      {
+        "date": "2025-12",
+        "value": 529800000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+        "grade": "A"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-03",
+        "value": 1371,
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000155837025005991/nbis-20241231x20f.htm",
+        "grade": "A",
+        "note": "As of March 31, 2025, stated in 2024 20-F"
+      },
+      {
+        "date": "2025-12",
+        "value": 1500,
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+        "grade": "A",
+        "note": "Approximate"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "About 1,500 staff, mostly engineers, at end of 2025; growth comes from GPU capacity, not from AI doing the engineering.",
+      "source": "Nebius 2025 Form 20-F",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+      "date": "2026-04-30"
+    }
+  ]
+}

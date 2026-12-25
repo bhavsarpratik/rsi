@@ -1,0 +1,147 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "openevidence",
+  "name": "OpenEvidence",
+  "url": "https://www.openevidence.com",
+  "hq": "Cambridge, US",
+  "region": "US",
+  "founded": "2021",
+  "founders": "Daniel Nadler (founded Kensho), Zachary Ziegler",
+  "domain": "Healthcare",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Ad-funded medical answer engine for doctors: ~$300M annualized revenue with fewer than 200 staff. Mission talk, no loop evidence.",
+  "rsi_note": {
+    "verdict": "OpenEvidence is a free, ad-supported search and answer engine for physicians, grounded in medical literature. It is one of the leanest companies in the index, with a Forbes-listed staff of 70 in April 2026 against a revenue run-rate estimated at $300M. It talks about building 'medical superintelligence', but has published no evidence of a loop where its AI improves its own models or product.",
+    "missing": "Any published method for how physician usage feeds model training, or how much of its engineering is done by agents.",
+    "watch_for": "Whether its 2026 revenue confirms the ad model at scale, and any technical report on its models."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 15000000000,
+      "date": "2026-09-30",
+      "url": "https://www.forbes.com/companies/openevidence/?list=ai50",
+      "grade": "C",
+      "note": "$250M led by Byers Capital and a16z"
+    },
+    "funding_usd": {
+      "value": 985000000,
+      "date": "2026-09",
+      "url": "https://sacra.com/c/openevidence/",
+      "grade": "D",
+      "note": "Sum of five disclosed rounds"
+    },
+    "arr_usd": {
+      "value": 300000000,
+      "date": "2026-07",
+      "url": "https://sacra.com/c/openevidence/",
+      "grade": "D",
+      "note": "Sacra estimate of annualized revenue, mostly advertising"
+    },
+    "headcount": {
+      "value": 177,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/openevidence",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 70 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 7900000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 150000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-07",
+        "value": 300000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-09",
+        "value": 55,
+        "url": "https://getlatka.com/companies/openevidence",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2025-11",
+        "value": 83,
+        "url": "https://getlatka.com/companies/openevidence",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-04",
+        "value": 70,
+        "url": "https://www.forbes.com/companies/openevidence/?list=ai50",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 177,
+        "url": "https://www.tipranks.com/private-companies/openevidence",
+        "grade": "D"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-02",
+        "value": 75000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-07",
+        "value": 285000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-10",
+        "value": 485000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-01",
+        "value": 735000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-09",
+        "value": 985000000,
+        "url": "https://sacra.com/c/openevidence/",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "January 2026 $250M raise was framed as building 'medical superintelligence' for doctors; no method or loop is described.",
+      "source": "Business Wire",
+      "url": "https://www.businesswire.com/news/home/20260121029132/en",
+      "date": "2026-01-21"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "reflection-ai",
+  "name": "Reflection AI",
+  "founders": "Misha Laskin (CEO), Ioannis Antonoglou; both ex-Google DeepMind (Gemini)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "Open-weight frontier lab; released Beam, a 501B MoE model with a technical report, in October 2026. No RSI or AI R&D automation claims found.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 4630000000,
+      "date": "2026",
+      "url": "https://sacra.com/research/reflection-ai",
+      "grade": "D",
+      "note": "$130M (Mar 2025) + $2B (Oct 2025) + a $2.5B Series C listed by trackers (March or May 2026)"
+    },
+    "valuation_usd": {
+      "value": 27500000000,
+      "date": "2026-04-23",
+      "url": "https://sacra.com/research/reflection-ai",
+      "grade": "C",
+      "note": "CEO confirmed a round at $25B pre-money; trackers list $27.5B post-money"
+    }
+  },
+  "evidence": [],
+  "listed": false,
+  "region": "US",
+  "domain": "Foundation models",
+  "url": "https://reflection.ai",
+  "hq": "Brooklyn, New York, US",
+  "founded": "2024",
+  "lists": [
+    "Forbes AI 50 2026",
+    "sibuilders.io directory"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-03",
+        "value": 130000000,
+        "url": "https://turingpost.substack.com/p/inside-reflection-ai-the-20b-open",
+        "grade": "C"
+      },
+      {
+        "date": "2025-10",
+        "value": 2130000000,
+        "url": "https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek",
+        "grade": "B"
+      },
+      {
+        "date": "2026-04",
+        "value": 4630000000,
+        "url": "https://sacra.com/research/reflection-ai",
+        "grade": "D",
+        "note": "Series C per trackers; dates conflict"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Reflection is a Brooklyn lab founded by two former Google DeepMind researchers that positions itself as America's answer to DeepSeek, building large open-weight models. Its first model, Beam (a 501B-parameter mixture-of-experts), shipped with open weights and a technical report in October 2026. Nothing it has published says AI is doing its research, so it is a well-funded frontier lab, not an RSI company.",
+    "missing": "Any public statement or measurement of AI agents designing, running or judging its own training experiments.",
+    "watch_for": "Whether Beam's successor or its Asimov coding agent is described as having been used to build Reflection's own models."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "discovery-loop",
+  "name": "Discovery Loop",
+  "hq": "Mountain View (unconfirmed)",
+  "founded": "2026-08",
+  "founders": "Jeff Dean (CEO; ex-Google chief scientist), Sanjay Ghemawat (ex-Google senior fellow), Quoc Le (Google Brain founding member), Oriol Vinyals (ex-Gemini co-lead)",
+  "category": "RSI lab",
+  "target": "ai",
+  "one_liner": "Agents improve its tools, models and infra; claims 5,000+ automated improvement loops, but no public model, paper or benchmark yet.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 1200000000,
+      "date": "2026-12-02",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "grade": "B",
+      "note": "Seed led by Radical and Khosla; valuation undisclosed"
+    },
+    "headcount": {
+      "value": 43,
+      "date": "2026-12-02",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "grade": "C"
+    },
+    "improvement_loops": {
+      "value": 5000,
+      "date": "2026-12-02",
+      "url": "https://thenextweb.com/news/discovery-loop-1-2b-seed-jeff-dean-automate-research",
+      "grade": "C",
+      "note": "'More than 5,000 automated improvement loops'; size of a loop not defined"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Company says agents automatically improve its internal tools and infrastructure, including a from-scratch scheduler and coding harness.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "date": "2026-12-02"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "More than 5,000 automated improvement loops run so far on models and research subproblems; Dean says it is early but the loop is starting to close.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/discovery-loop-1-2b-seed-jeff-dean-automate-research",
+      "date": "2026-12-02"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Says staff are at least 10x as productive per person as elsewhere, on undisclosed metrics; plans thousands of parallel experiments.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "date": "2026-12-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Press flags the 10x figure as unexplained; early results went only to a few companies, with no public model, paper or benchmark.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/discovery-loop-1-2b-seed-jeff-dean-automate-research",
+      "date": "2026-12-02"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "url": "https://www.discoveryloop.com",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-12",
+        "value": 1200000000,
+        "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+        "grade": "B"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-12",
+        "value": 43,
+        "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+        "grade": "C"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Discovery Loop was founded in August 2026 by Jeff Dean and three other senior Google researchers to run thousands of AI-driven experiments in parallel, starting with machine learning itself. It says agents already improve its internal tools, models and infrastructure and that it has run over 5,000 automated improvement loops, but it has not defined a loop or released any model, paper or benchmark. It ranks on pedigree and capital ($1.2B seed), not evidence.",
+    "missing": "Any public output (a model, paper or benchmark result) traceable to its automated loops, with a definition of what a 'loop' does.",
+    "watch_for": "Its first public research post or model, and whether the 'early results' shared privately with a few companies are published."
+  }
+}

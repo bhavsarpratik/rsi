@@ -1,0 +1,83 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "rekursiv-ai",
+  "name": "rekursiv.ai",
+  "url": "https://rekursiv.ai",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2026",
+  "founders": "Joshua Dillon (ex-Google/DeepMind, Luma; created TensorFlow Probability), Dan Kondratyuk (ex-Google, Luma; VideoPoet first author)",
+  "category": "RSI lab",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [
+    "Y Combinator S26"
+  ],
+  "one_liner": "Fleets of AI scientists propose ML ideas, run experiments in parallel and learn from results; five-person YC S26 team.",
+  "rsi_note": {
+    "verdict": "rekursiv.ai builds fleets of autonomous AI scientists that pick ML research problems, run many experiments at once and fold the results into the next round, with the stated goal that each breakthrough speeds the next. That is the right shape for recursive self-improvement, but every result so far is a company claim from a five-person team. The strongest claim is ARC-AGI accuracy matching frontier LLMs at up to 10,000x lower cost.",
+    "missing": "A paper, open code or externally scored result showing an AI-scientist discovery, and evidence the discoveries improve the AI scientists themselves.",
+    "watch_for": "A YC Demo Day raise or first arXiv paper credited to its AI scientists."
+  },
+  "metrics": {
+    "headcount": {
+      "value": 5,
+      "date": "2026-12",
+      "url": "https://www.ycombinator.com/companies/rekursivai",
+      "grade": "C",
+      "note": "YC company page"
+    },
+    "funding_usd": {
+      "value": 125000,
+      "date": "2026",
+      "url": "https://app.dealroom.co/companies/rekursiv_ai",
+      "grade": "D",
+      "note": "Aggregator figure, investors not shown"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.ideate",
+      "grade": "C",
+      "text": "Its AI scientists generate their own ML research ideas and pick which to pursue, per the YC profile.",
+      "source": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/rekursivai",
+      "date": "2026"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Fleets run many experiments in parallel; the system reportedly wrote 100,000+ lines of code on combinatorial ML problems.",
+      "source": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/rekursivai",
+      "date": "2026"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "C",
+      "text": "Claims its AI scientists matched top frontier LLMs on ARC-AGI at up to 10,000x lower cost and hit 100% on Sudoku from input-output pairs.",
+      "source": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/rekursivai",
+      "date": "2026"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Tagline: scale AI scientists whose own breakthroughs accelerate the next, from a few to millions.",
+      "source": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/rekursivai",
+      "date": "2026"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No paper, code or third-party score backs the ARC-AGI or Sudoku claims; it is a five-person seed-stage company.",
+      "source": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/rekursivai",
+      "date": "2026"
+    }
+  ]
+}

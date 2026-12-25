@@ -1,0 +1,31 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "formal",
+  "name": "Formal",
+  "url": "https://www.formal.ai",
+  "founders": "Mokhtar Bacha (founder and CEO)",
+  "region": "US",
+  "domain": "Security",
+  "lists": [],
+  "one_liner": "Proxies that keep credentials away from AI agents and audit every action; $35M Series A led by a16z in Dec 2026.",
+  "rsi_note": {
+    "verdict": "Formal sells network proxies that sit between people or AI agents and databases, servers and APIs, injecting short-lived credentials and logging every action. It is security infrastructure for the agent era, a control on AI rather than an AI that improves itself.",
+    "missing": "Not applicable as an RSI candidate; relevant as a guardrail vendor.",
+    "watch_for": "Adoption by frontier labs and coding-agent companies beyond the named customers."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 35000000,
+      "date": "2026-12-08",
+      "url": "https://www.formal.ai/blog/least-privilege-for-a-world-of-agents/",
+      "grade": "B",
+      "note": "Series A led by a16z; customers named include Cursor, Notion and xAI"
+    }
+  },
+  "evidence": []
+}

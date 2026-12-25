@@ -1,0 +1,127 @@
+{
+  "id": "arm",
+  "name": "Arm Holdings",
+  "url": "https://www.arm.com",
+  "listed": true,
+  "ticker": "ARM",
+  "exchange": "NASDAQ",
+  "hq": "Cambridge, UK",
+  "region": "Europe",
+  "founded": "1990",
+  "founders": "Spun out of Acorn Computers, Apple and VLSI; majority owned by SoftBank",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Arm licenses CPU designs and royalties, increasingly into AI data center chips. Headcount grew from 5,963 (March 2023) to 9,584 (March 2026) while revenue grew from $2.68B to $4.92B, so revenue per employee is roughly flat, per its filings. There is no public evidence that AI designs Arm's cores.",
+    "missing": "A shipped Arm core whose design or verification was mostly done by AI, with disclosed effort savings.",
+    "watch_for": "The FY2027 20-F (May 2027): whether engineering headcount keeps growing as fast as revenue."
+  },
+  "one_liner": "CPU designs licensed into most phones and many AI servers; revenue per employee roughly flat near $0.5M as staff grow with revenue.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 5464000000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 9584,
+      "date": "2026-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 208910000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/arm-holdings/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 25.8,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/ARM/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2023-03",
+        "value": 2679000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323924000012/arm-20240331.htm",
+        "grade": "A",
+        "note": "Prior-year comparative in FY2024 20-F"
+      },
+      {
+        "date": "2024-03",
+        "value": 3233000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323924000012/arm-20240331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-03",
+        "value": 4007000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323925000016/arm-20250331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-03",
+        "value": 4920000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 5464000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2023-03",
+        "value": 5963,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000119312523235320/d550931d424b4.htm",
+        "grade": "A",
+        "note": "IPO prospectus (424B4), full-time employees"
+      },
+      {
+        "date": "2024-03",
+        "value": 7096,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323924000012/arm-20240331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-03",
+        "value": 8330,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323925000016/arm-20250331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-03",
+        "value": 9584,
+        "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "84% of 9,584 staff are engineers and headcount grew 15% in FY2026; growth still needs people in step with revenue.",
+      "source": "Arm FY2026 Form 20-F",
+      "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+      "date": "2026-05-26"
+    }
+  ]
+}

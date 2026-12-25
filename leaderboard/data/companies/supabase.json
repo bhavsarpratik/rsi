@@ -1,0 +1,129 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "supabase",
+  "name": "Supabase",
+  "url": "https://supabase.com",
+  "hq": "Remote-first (Supabase Pte Ltd, Singapore)",
+  "region": "Other",
+  "founded": "2020",
+  "founders": "Paul Copplestone, Ant Wilson",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Supabase is an open-source Postgres backend that became the default database for vibe-coding tools like Lovable and Bolt. Its loop is demand-side: AI tools launch over 60% of new Supabase databases, which grows the business, but nothing feeds back into a model and no data shows AI building Supabase itself. It is an AI beneficiary, not an RSI candidate.",
+    "missing": "Any figure for AI-written share of Supabase's own (open-source) code.",
+    "watch_for": "A company-disclosed revenue figure, which so far exists only as third-party estimates."
+  },
+  "one_liner": "Postgres backend for vibe-coding tools; 60%+ of new databases launched by AI tools. Demand loop, not self-improvement.",
+  "metrics": {
+    "valuation_usd": {
+      "value": 10500000000,
+      "date": "2026-06",
+      "url": "https://supabase.com/blog/supabase-series-f",
+      "grade": "B",
+      "note": "$500M Series F led by GIC, $10B pre-money"
+    },
+    "funding_usd": {
+      "value": 1000000000,
+      "date": "2026-06",
+      "url": "https://techcrunch.com/2025/10/03/supabase-nabs-5b-valuation-four-months-after-hitting-2b/",
+      "grade": "C",
+      "note": "Derived: ~$500M raised through Series E per company (Oct 2025) plus $500M Series F"
+    },
+    "arr_usd": {
+      "value": 395000000,
+      "date": "2026-11",
+      "url": "https://sacra.com/c/supabase/",
+      "grade": "D",
+      "note": "Sacra estimate"
+    },
+    "headcount": {
+      "value": 512,
+      "date": "2026-06",
+      "url": "https://www.reveliolabs.com/companies/supabase/employees",
+      "grade": "D",
+      "note": "Revelio Labs estimate"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 30400000,
+        "url": "https://sacra.com/c/supabase/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2025-12",
+        "value": 101000000,
+        "url": "https://sacra.com/c/supabase/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2026-05",
+        "value": 170000000,
+        "url": "https://sacra.com/c/supabase/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      },
+      {
+        "date": "2026-11",
+        "value": 395000000,
+        "url": "https://sacra.com/c/supabase/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-12",
+        "value": 178,
+        "url": "https://www.reveliolabs.com/companies/supabase/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-06",
+        "value": 236,
+        "url": "https://www.reveliolabs.com/companies/supabase/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 365,
+        "url": "https://www.reveliolabs.com/companies/supabase/employees",
+        "grade": "D"
+      },
+      {
+        "date": "2026-06",
+        "value": 512,
+        "url": "https://www.reveliolabs.com/companies/supabase/employees",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Over 60% of new databases on Supabase are launched by some sort of AI tool; database launches grew 600%+ in a year.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/06/05/supabase-doubles-valuation-to-10b-in-8-months/",
+      "date": "2026-06-05"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Supabase discloses no revenue or headcount, and makes no claim about AI writing its own code; its AI exposure is customer demand.",
+      "source": "Supabase",
+      "url": "https://supabase.com/blog/supabase-series-f",
+      "date": "2026-06-04"
+    }
+  ]
+}

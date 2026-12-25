@@ -1,0 +1,92 @@
+{
+  "id": "cerebras",
+  "name": "Cerebras Systems",
+  "url": "https://www.cerebras.ai",
+  "listed": true,
+  "ticker": "CBRS",
+  "exchange": "NASDAQ",
+  "hq": "Sunnyvale, USA",
+  "region": "US",
+  "founded": "2016",
+  "founders": "Andrew Feldman, Gary Lauterbach, Michael James, Sean Lie, Jean-Philippe Fricker (ex-SeaMicro)",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Cerebras builds wafer-scale processors and sells fast inference, which AI labs can use to run their own loops faster. It does not claim AI designs its chips, and its prospectus shows heavy revenue concentration in UAE customers. Revenue per employee is high for a chip company of its size, but there is only one public headcount point so far.",
+    "missing": "Evidence that AI tools designed or verified a Cerebras wafer-scale generation, or a second headcount disclosure.",
+    "watch_for": "Its first 10-K as a public company (early 2027), with year-end headcount."
+  },
+  "one_liner": "Wafer-scale AI chips and inference cloud; IPO May 2026. Revenue $510M in 2025 with 708 staff, about $0.72M per head.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 755767000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: FY2025 + 2026 YTD - 2025 YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 708,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm",
+      "grade": "A",
+      "note": "IPO prospectus (424B4)"
+    },
+    "market_cap_usd": {
+      "value": 34630000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/cerebras-systems/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2024-12",
+        "value": 290252000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm",
+        "grade": "A",
+        "note": "IPO prospectus (424B4)"
+      },
+      {
+        "date": "2025-12",
+        "value": 509991000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm",
+        "grade": "A",
+        "note": "IPO prospectus (424B4)"
+      },
+      {
+        "date": "2026-09",
+        "value": 755767000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: FY2025 + 2026 YTD - 2025 YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-12",
+        "value": 708,
+        "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm",
+        "grade": "A",
+        "note": "IPO prospectus (424B4)"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Prospectus discloses a large share of revenue from customers headquartered in the UAE; no AI-designed hardware is claimed.",
+      "source": "Cerebras 424B4 prospectus",
+      "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm",
+      "date": "2026-05-14"
+    }
+  ]
+}

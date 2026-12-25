@@ -1,0 +1,49 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "tacit-labs",
+  "name": "Tacit Labs",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Anne Marie Droste, Nicole Fitzgerald",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Data & evals",
+  "lists": [],
+  "one_liner": "Evaluation and verification for AI in drug development; co-published LifeSciBench (750 expert tasks) with OpenAI.",
+  "rsi_note": {
+    "verdict": "Tacit Labs measures where frontier models fail at drug-development work and builds verification tools, including LifeSciBench, a 750-task benchmark co-published with OpenAI. Good evaluations are the scoring step any science self-improvement loop needs, but Tacit does not run such a loop itself. It sits on the watchlist as evaluation infrastructure.",
+    "missing": "Not a loop company; relevance would rise if labs publicly train against its benchmarks in closed loops.",
+    "watch_for": "Frontier-lab results reported on LifeSciBench."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 48000000,
+      "date": "2026-12-10",
+      "url": "https://cryptobriefing.com/tacit-labs-48m-series-a-sequoia-a16z/",
+      "grade": "C",
+      "note": "Series A co-led by Sequoia and a16z, per Fortune; earlier rounds undisclosed"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "LifeSciBench scores models on 750 expert-written tasks across 7 workflows and 7 biology domains; co-published with OpenAI.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/tacit-labs-48m-series-a-sequoia-a16z/",
+      "date": "2026-12-10"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Builds evaluations for others' models; it does not run an AI loop that improves its own systems.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/tacit-labs-48m-series-a-sequoia-a16z/",
+      "date": "2026-12-10"
+    }
+  ]
+}

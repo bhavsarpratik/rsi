@@ -1,0 +1,45 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "panthalassa",
+  "name": "Panthalassa",
+  "region": "US",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Energy",
+  "one_liner": "Wave-powered offshore computing and energy; raised $250M more in Dec 2026 at a reported $1.95B. No AI loop.",
+  "rsi_note": {
+    "verdict": "Panthalassa builds ocean-wave-powered platforms that generate energy and run computing offshore. It is a bet on new power sources for AI compute, not on AI improving itself. Included for the energy-for-AI view.",
+    "missing": "Not applicable as RSI.",
+    "watch_for": "A deployed platform running paying compute workloads."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 250000000,
+      "date": "2026-12-03",
+      "url": "https://techstartups.com/2026/12/04/startup-funding-news-today-december-4-2026-cognition-baseten-gestala-pangram-panthalassa-more",
+      "grade": "B",
+      "note": "At least $390M raised across May and Dec 2026 rounds"
+    },
+    "valuation_usd": {
+      "value": 1950000000,
+      "date": "2026-12-03",
+      "url": "https://techstartups.com/2026/12/04/startup-funding-news-today-december-4-2026-cognition-baseten-gestala-pangram-panthalassa-more",
+      "grade": "D",
+      "note": "WSJ report, not confirmed by company"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Valuation comes from a press report the company did not confirm; no operating compute disclosed.",
+      "source": "Tech Startups",
+      "url": "https://techstartups.com/2026/12/04/startup-funding-news-today-december-4-2026-cognition-baseten-gestala-pangram-panthalassa-more",
+      "date": "2026-12-04"
+    }
+  ]
+}

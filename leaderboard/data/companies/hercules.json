@@ -1,0 +1,48 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "hercules",
+  "name": "Hercules",
+  "hq": "San Francisco",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Brendan Falk (Fig co-founder, acquired by AWS), Grant Gurvis",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "one_liner": "Vibe-coding app builder for manufacturers and logistics firms; tens of millions in revenue with about seven staff.",
+  "rsi_note": {
+    "verdict": "Hercules lets non-technical businesses build internal apps by describing them, and reportedly earns tens of millions in revenue with about seven people, an extreme revenue-per-employee case. It is an AI product, not an AI improving itself: nothing feeds back into a model. It is on the watchlist mainly as a lean-team data point.",
+    "missing": "Evidence that its own agents build Hercules itself, or that usage feeds back into its models.",
+    "watch_for": "The AI features it plans to detect and fix problems in customer apps."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 46000000,
+      "date": "2026-12-09",
+      "url": "https://siliconangle.com/2026/12/09/vibe-coding-startup-hercules-raises-41m-in-funding/",
+      "grade": "C",
+      "note": "$5M seed + $41M Series A"
+    },
+    "headcount": {
+      "value": 7,
+      "date": "2026-12-09",
+      "url": "https://siliconangle.com/2026/12/09/vibe-coding-startup-hercules-raises-41m-in-funding/",
+      "grade": "C",
+      "note": "About seven employees"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Reportedly 150,000+ users and tens of millions in revenue with ~7 staff, but no model or self-improving loop.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/09/vibe-coding-startup-hercules-raises-41m-in-funding/",
+      "date": "2026-12-09"
+    }
+  ]
+}

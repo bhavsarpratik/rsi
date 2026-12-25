@@ -1,0 +1,132 @@
+{
+  "id": "mirendil",
+  "name": "Mirendil",
+  "url": "https://mirendil.com",
+  "hq": "San Francisco, US",
+  "founded": "2026",
+  "founders": "Behnam Neyshabur (CEO), Harsh Mehta (CTO); both ex-Anthropic",
+  "category": "RSI lab",
+  "target": "ai",
+  "one_liner": "One researcher plus agents pretrained a 100B–500B model in 3.5 months for under $10M; agents wrote over 99% of the code (company claim).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 1200000000,
+      "date": "2026-11-12",
+      "url": "https://mirendil.com/news/series-a/",
+      "grade": "B",
+      "note": "$200M seed (Jun 2026) plus $1B Series A (Nov 2026); total derived"
+    },
+    "valuation_usd": {
+      "value": 5000000000,
+      "date": "2026-11-12",
+      "url": "https://www.unite.ai/mirendil-raises-1b-series-a-to-bring-frontier-ai-r-and-d-to-more-teams/",
+      "grade": "D",
+      "note": "Reported, not stated by the company; a '$10B' headline elsewhere is unsupported"
+    },
+    "headcount": {
+      "value": 20,
+      "date": "2026-06",
+      "url": "https://ai.miraheze.org/wiki/Mirendil",
+      "grade": "D",
+      "note": "Secondary wiki, June 2026; company now says only 'a small team'"
+    },
+    "parallel_agents": {
+      "value": 102,
+      "date": "2026-10-28",
+      "url": "https://mirendil.com/news/meet-lor/",
+      "grade": "C",
+      "note": "One example run on its Lor platform; company says hundreds of agents per user"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Agents wrote more than 99% of the code for pretraining Mirendil-Base; a single researcher chose what to try and what to trust.",
+      "source": "postcutoff",
+      "url": "https://postcutoff.com/e/2026-10-21-mirendil-base-one-researcher-agents-pretraining/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Agent tokens, data, experiments and the final pretraining run cost under $10M all-in, with no pretraining team.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/180209-mirendil-one-researcher-built-a-model-for-under-10m-in-3-5-months/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "C",
+      "text": "Fern, post-trained from the agent-built base model, runs inside the Lor agent platform, which is in private beta.",
+      "source": "Mirendil blog",
+      "url": "https://mirendil.com/news/series-a/",
+      "date": "2026-11-12"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "D",
+      "text": "Larger Base-Large and Base-XL runs reportedly beat Kimi-K3 on bits per byte; this comes second-hand via Import AI.",
+      "source": "postcutoff",
+      "url": "https://postcutoff.com/e/2026-10-21-mirendil-base-one-researcher-agents-pretraining/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Mission: solve recursive self-improvement and use it to democratize frontier AI development.",
+      "source": "Behnam Neyshabur on X",
+      "url": "https://x.com/bneyshabur/status/2112941025862008949",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No weights or technical report; only a narrow bits-per-byte metric vs a post-trained rival; announced mid-fundraise; Mirendil says full RSI is not reached.",
+      "source": "postcutoff",
+      "url": "https://postcutoff.com/e/2026-10-21-mirendil-base-one-researcher-agents-pretraining/",
+      "date": "2026-10-21"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map",
+    "sibuilders.io directory"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-06",
+        "value": 200000000,
+        "url": "https://techcrunch.com/2026/08/06/exclusive-mirendil-inks-100m-google-cloud-deal-to-scale-self-improving-ai/",
+        "grade": "C",
+        "note": "Seed at $1B valuation; TechCrunch confirms valuation and implies ~$200M"
+      },
+      {
+        "date": "2026-11",
+        "value": 1200000000,
+        "url": "https://mirendil.com/news/series-a/",
+        "grade": "B",
+        "note": "After $1B Series A; total derived"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-06",
+        "value": 20,
+        "url": "https://ai.miraheze.org/wiki/Mirendil",
+        "grade": "D"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Mirendil, started in 2026 by two former Anthropic researchers, says a single researcher working with AI agents pretrained a 100B–500B-parameter model in 3.5 months for under $10M, with agents writing over 99% of the code. That is the most specific claim any startup has made that AI is doing the bulk of model-building work, and the person's role was to choose what to try and what to trust. But it is entirely self-reported: no weights, no technical report, and the only comparison is a narrow metric against a rival model. The company itself says it has not reached fully autonomous RSI.",
+    "missing": "Open weights or a technical report for Mirendil-Base, plus evidence that a later model was built with less human effort or compute than the first.",
+    "watch_for": "Results from the larger Base-Large and Base-XL runs, which were mid-training in October 2026, and whether any are released for outside testing."
+  }
+}

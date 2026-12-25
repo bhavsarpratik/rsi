@@ -1,0 +1,51 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "ami-labs",
+  "name": "AMI Labs",
+  "hq": "Paris",
+  "region": "Europe",
+  "founded": "2025",
+  "founders": "Yann LeCun (ex-Meta FAIR), Alexandre LeBrun (CEO)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026",
+    "sibuilders.io superintelligence directory"
+  ],
+  "one_liner": "Yann LeCun's world-model lab (JEPA) with a $1.03B seed; first product about a year out. No self-improvement claim.",
+  "rsi_note": {
+    "verdict": "AMI Labs is LeCun's bet that AI should learn world models from reality rather than from text, using his JEPA architecture. It is an early research lab with no released model and no claim that AI runs its research. It sits on the watchlist mainly for its scale and founder.",
+    "missing": "A released model or paper, and any statement on automated R&D.",
+    "watch_for": "Its first industrial world-model release, which the CEO put about a year after the March 2026 raise."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 1030000000,
+      "date": "2026-03-09",
+      "url": "https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/",
+      "grade": "C",
+      "note": "Seed round"
+    },
+    "valuation_usd": {
+      "value": 4530000000,
+      "date": "2026-03-09",
+      "url": "https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/",
+      "grade": "C",
+      "note": "Derived: $3.5B pre-money + $1.03B"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "CEO said it would take about a year to reach a usable product; no released model or automation claim.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/",
+      "date": "2026-03-09"
+    }
+  ]
+}

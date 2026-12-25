@@ -1,0 +1,158 @@
+{
+  "id": "tesla",
+  "name": "Tesla",
+  "url": "https://www.tesla.com",
+  "ticker": "TSLA",
+  "exchange": "NASDAQ",
+  "hq": "Austin, US",
+  "founded": "2003",
+  "founders": "Martin Eberhard, Marc Tarpenning; Elon Musk led early funding",
+  "category": "Big tech",
+  "target": "product",
+  "domain": "Robotics",
+  "rsi_note": {
+    "verdict": "Tesla runs a data flywheel, not recursive self-improvement: fleet video trains the end-to-end FSD network, the new network ships to cars, and the cars collect more data. Nothing in that loop has AI improving the AI research or the training stack itself. Its in-house training chip effort, Dojo, was disbanded in August 2025, and there is no public evidence of AI-designed Tesla chips. Strongest evidence is FSD v12 replacing hand-written driving code with a network trained on fleet data.",
+    "missing": "Public evidence that AI systems, not engineers, design Tesla's networks, training code or AI5/AI6 chips.",
+    "watch_for": "AI5 chip production status and any disclosure on how much of FSD's training pipeline is automated, likely in the 2026 10-K (due early 2027)."
+  },
+  "one_liner": "Fleet data trains FSD, which ships back to cars: a data flywheel, not RSI. Dojo was shut in 2025; no evidence of AI-designed chips.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 103570000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/tsla/revenue/",
+      "grade": "B",
+      "note": "TTM to 2026-09-30, via StockAnalysis"
+    },
+    "headcount": {
+      "value": 134785,
+      "date": "2025-12",
+      "url": "https://stockanalysis.com/stocks/tsla/employees/",
+      "grade": "B",
+      "note": "Year-end 2025, from the 10-K via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 1550000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/tsla/statistics/",
+      "grade": "C",
+      "note": "StockAnalysis, priced at the 2026-12-18 close"
+    },
+    "stock_1y_pct": {
+      "value": -15.82,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/tsla/statistics/",
+      "grade": "C",
+      "note": "52-week price change, StockAnalysis; Tesla pays no dividend"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 81460000000,
+        "url": "https://stockanalysis.com/stocks/tsla/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2023-12",
+        "value": 96770000000,
+        "url": "https://stockanalysis.com/stocks/tsla/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2024-12",
+        "value": 97690000000,
+        "url": "https://stockanalysis.com/stocks/tsla/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2025-12",
+        "value": 94830000000,
+        "url": "https://stockanalysis.com/stocks/tsla/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2026-09",
+        "value": 103570000000,
+        "url": "https://stockanalysis.com/stocks/tsla/revenue/",
+        "grade": "B",
+        "note": "TTM to 2026-09-30, via StockAnalysis"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 127855,
+        "url": "https://stockanalysis.com/stocks/tsla/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2023-12",
+        "value": 140473,
+        "url": "https://stockanalysis.com/stocks/tsla/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2024-12",
+        "value": 125665,
+        "url": "https://stockanalysis.com/stocks/tsla/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2025-12",
+        "value": 134785,
+        "url": "https://stockanalysis.com/stocks/tsla/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "FSD v12 moved to an end-to-end network trained on fleet driving, replacing hand-written code; training reached 10B miles by May 2026.",
+      "source": "Wikipedia (Tesla Autopilot)",
+      "url": "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+      "date": "2026-05"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Tesla disbanded the Dojo supercomputer team in Aug 2025, ending in-house training chips for now and leaning on Nvidia, AMD and Samsung.",
+      "source": "TechCrunch (citing Bloomberg)",
+      "url": "https://techcrunch.com/2025/08/07/tesla-shuts-down-dojo-the-ai-training-supercomputer-that-musk-said-would-be-key-to-full-self-driving/",
+      "date": "2025-08-07"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Wikipedia notes a reported Jan 2026 Dojo restart, but gives no AI5 tape-out or production dates; chip plans keep shifting.",
+      "source": "Wikipedia (Tesla Dojo)",
+      "url": "https://en.wikipedia.org/wiki/Tesla_Dojo",
+      "date": "2026-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Consumer FSD still needs driver supervision; Musk said in Apr 2026 that HW3 cars cannot reach unsupervised FSD.",
+      "source": "Wikipedia (Tesla Autopilot)",
+      "url": "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+      "date": "2026-04"
+    }
+  ],
+  "listed": true,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "region": "US",
+  "lists": []
+}

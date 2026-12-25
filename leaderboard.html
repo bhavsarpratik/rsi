@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSI Index · Who is closest to AI that builds AI</title>
+  <meta name="description" content="Private and public AI companies ranked on public evidence that their AI runs the loop that improves it, with revenue-per-person trajectories, 2x2s and forecasts." />
+  <meta property="og:title" content="RSI Index · Who is closest to AI that builds AI" />
+  <meta property="og:description" content="Which companies have AI doing their AI research? Ranked on graded public evidence, with superlinear and sublinear trajectories and forecasts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thersibook.com/leaderboard.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ptkbhv" />
+  <meta name="theme-color" content="#1b1815" />
+  <link rel="canonical" href="https://thersibook.com/leaderboard.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff5532'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23101113' stroke-width='5' stroke-dasharray='80 30'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..650&amp;family=Geist+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="leaderboard/base.css" />
+  <link rel="stylesheet" href="leaderboard/rsi.css" />
+  <script type="module" src="leaderboard/rsi.js"></script>
+</head>
+<body class="rsi">
+  <a class="skip" href="#board">Skip to the leaderboard</a>
+  <div data-nav="results"></div>
+
+  <main id="main">
+    <section class="wrap rsi-hero" aria-labelledby="hero-title">
+      <div class="rsi-hero-art is-missing" aria-hidden="true"></div>
+      <div class="rsi-hero-copy">
+        <p class="rsi-kicker">RSI Index <span data-asof></span></p>
+        <h1 id="hero-title">Has anyone built the AI that builds the next AI?</h1>
+        <p class="rsi-verdict" data-verdict>Loading the evidence…</p>
+        <dl class="rsi-tally" data-tally></dl>
+      </div>
+    </section>
+
+    <section class="wrap board" id="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <div>
+          <h2 id="board-title">Leaderboard</h2>
+          <div class="tabs" role="tablist" aria-label="Company type" data-tabs>
+            <button role="tab" type="button" data-tab="unlisted" aria-selected="true">Unlisted <span class="num" data-count="unlisted"></span></button>
+            <button role="tab" type="button" data-tab="listed" aria-selected="false">Listed <span class="num" data-count="listed"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters" data-filters>
+        <label class="search"><span class="sr">Find a company</span><input type="search" placeholder="Find a company" data-f="q" /></label>
+        <label><span class="sr">Tier</span><select data-f="tier"></select></label>
+        <label><span class="sr">Domain</span><select data-f="domain"></select></label>
+        <label><span class="sr">Team size</span><select data-f="size"></select></label>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="more-filters" data-more-toggle>More filters</button>
+        <button class="weights-toggle" type="button" aria-expanded="false" aria-controls="weights" data-weights-toggle>Weights</button>
+        <button type="button" class="link-btn" data-clear hidden>Clear</button>
+        <div class="more-filters" id="more-filters" hidden data-more>
+          <label><span class="sr">Category</span><select data-f="category"></select></label>
+          <label><span class="sr">Trajectory</span><select data-f="traj"></select></label>
+          <label><span class="sr">Region</span><select data-f="region"></select></label>
+          <label><span class="sr">Revenue</span><select data-f="rev"></select></label>
+        </div>
+      </div>
+
+      <div class="weights" id="weights" hidden data-weights>
+        <p>Move a slider to re-rank.</p>
+        <div class="weights-grid" data-weights-grid></div>
+        <button type="button" class="weights-reset" data-weights-reset>Reset to defaults</button>
+      </div>
+
+      <p class="result-line" data-result-line aria-live="polite"></p>
+
+      <div data-panel="table">
+        <div class="board-cols">
+          <span aria-hidden="true">Rank</span><span aria-hidden="true">Loop</span><span aria-hidden="true">Company</span>
+          <button type="button" class="sort-btn" data-sort="index" aria-pressed="true">RSI Index</button>
+          <span class="per-head">
+            <button type="button" class="sort-btn" data-sort="per" aria-pressed="false" data-per-label>Valuation per person</button>
+            <span class="seg" role="group" aria-label="Money per person" data-per-toggle>
+              <button type="button" data-per="valuation" aria-pressed="true">Valuation</button>
+              <button type="button" data-per="revenue" aria-pressed="false">Revenue</button>
+            </span>
+          </span>
+        </div>
+        <ol class="rows" data-rows></ol>
+        <button type="button" class="show-all" aria-controls="board" aria-expanded="false" data-show-all hidden></button>
+      </div>
+      <p class="board-empty" hidden data-empty>No company matches these filters. Clear a filter or switch tabs.</p>
+      <div class="board-charts" data-panel="quadrants">
+        <div class="quads">
+          <figure class="quad" data-quad="leverage"></figure>
+        </div>
+      </div>
+      <div class="board-charts" data-panel="coverage">
+        <h3 class="panel-title">Loop coverage</h3>
+        <div class="coverage-wrap" data-coverage></div>
+      </div>
+
+      <details class="watch" data-watch hidden>
+        <summary>Watchlist <span class="num" data-watch-count></span> <small>no public loop evidence yet</small></summary>
+        <ul class="watch-grid" data-watch-list></ul>
+      </details>
+      <details class="removed" data-removed hidden>
+        <summary>Removed from the index</summary>
+        <ul data-removed-list></ul>
+      </details>
+    </section>
+
+    <section class="wrap insights" id="insights" aria-labelledby="insights-title">
+      <h2 id="insights-title">Takeaways</h2>
+      <ol class="insight-grid" data-insights></ol>
+    </section>
+
+    <section class="wrap belief" id="belief" aria-labelledby="belief-title">
+      <div class="belief-head">
+        <h2 id="belief-title">Where money and proof disagree</h2>
+      </div>
+      <figure class="quad quad-hero" data-quad="belief"></figure>
+    </section>
+
+    
+    
+    
+    <section class="wrap dissect" aria-labelledby="dissect-title">
+      <h2 id="dissect-title">Breakdown</h2>
+      <div class="dissect-grid">
+        <figure class="chart-card" data-chart="domains"></figure>
+        <figure class="chart-card" data-chart="trajectory"></figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap rsi-foot">
+    <p>Built by <a href="https://pratik.ai">Pratik Bhavsar</a> from public information; nothing here is investment advice. <a href="leaderboard/method.html">Method, stress tests and update log</a>. Corrections with a source are welcome on <a href="https://x.com/ptkbhv">X</a>.</p>
+  </footer>
+</body>
+</html>

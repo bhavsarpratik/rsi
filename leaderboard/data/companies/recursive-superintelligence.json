@@ -1,0 +1,149 @@
+{
+  "id": "recursive-superintelligence",
+  "name": "Recursive Superintelligence",
+  "hq": "San Francisco, US (office in London)",
+  "founded": "2025",
+  "founders": "Richard Socher (CEO; ex-Salesforce chief scientist, You.com), Tim Rocktäschel (ex-Google DeepMind), Yuandong Tian (ex-Meta FAIR), Josh Tobin (ex-OpenAI), Jeff Clune (UBC), Alexey Dosovitskiy, Caiming Xiong, Tim Shi",
+  "category": "RSI lab",
+  "target": "ai",
+  "one_liner": "Its Eureka Machine proposes, builds and tests model changes; it helped build Flint, an open-weight coding model anyone can download.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 650000000,
+      "date": "2026-05-14",
+      "url": "https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding",
+      "grade": "B",
+      "note": "Stealth-exit round led by GV and Greycroft; an earlier FT report said $500M at $4B"
+    },
+    "valuation_usd": {
+      "value": 4650000000,
+      "date": "2026-05-14",
+      "url": "https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding",
+      "grade": "C"
+    },
+    "headcount": {
+      "value": 28,
+      "date": "2026-05-14",
+      "url": "https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding",
+      "grade": "C",
+      "note": "TNW: more than 25 researchers and engineers, fewer than 30 employees; midpoint used. No later figure."
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Released Flint, a 40B-total MoE coding model, as Apache 2.0 open weights; the company says its AI research system helped with nearly every step.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.ideate",
+      "grade": "C",
+      "text": "Company says the Eureka Machine proposes improvements to architecture, training and inference, such as Flint's sparser model shape.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Credited with implementing low-bit training that shrank Flint by 71% with little quality loss. No share of the pipeline was given.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Company says the system worked across pretraining, post-training and inference for Flint, built from scratch in under 4 months.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/recursive-flint-local-coding-model-eureka-machine",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "The Eureka Machine is described as validating the improvements it proposes before they are adopted.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Custom kernels used in Flint are credited to the Eureka Machine.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Pre-launch goals included a 'Level 1' autonomous training system by mid-2026 and automating AI research at the scale of 50,000 experts.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding",
+      "date": "2026-05-14"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "TechCrunch calls it an AI research assistant overseen by people; no researcher time saved was disclosed, and no third-party benchmark run of Flint exists yet.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/",
+      "date": "2026-10-21"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Released Flint 1.1 open weights: same 40B base, new post-training for tool use; says 76.6% SWE-bench Verified. No Eureka Machine role stated.",
+      "source": "Complete AI Training",
+      "url": "https://completeaitraining.com/news/recursive-releases-flint-11-with-improved-tool-call.md",
+      "date": "2026-12-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The Decoder: Flint's benchmarks are unverified, and it does not yet show RSI, which needs a Flint-built model to make the Eureka Machine a better researcher.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/recursive-shows-first-result-of-its-ai-driven-research-process-with-flint/",
+      "date": "2026-10-22"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map",
+    "sibuilders.io directory"
+  ],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-05",
+        "value": 650000000,
+        "url": "https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding",
+        "grade": "B",
+        "note": "Only disclosed round"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-05",
+        "value": 28,
+        "url": "https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding",
+        "grade": "C",
+        "note": "'More than 25', 'fewer than 30'; no later figure"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Recursive, founded by Richard Socher and seven well-known researchers, runs an internal system called the Eureka Machine that proposes, codes and tests changes to model design, training and inference. It says that system helped with nearly every step of Flint, an open-weight coding model anyone can download and run on a laptop, and credits it with specific pieces such as low-bit training and custom kernels. That makes it one of the few RSI labs with a testable artifact, but there is still no number for how much of the work the machine did, no paper on it, and no second model showing the loop gets better each round.",
+    "missing": "A technical report quantifying the Eureka Machine's share of the work, plus a second-generation model built faster, cheaper or better by a machine improved with Flint.",
+    "watch_for": "A new Flint base model (Flint 1.1 in December 2026 only re-post-trained the same base) or an independent benchmark run of Flint."
+  }
+}

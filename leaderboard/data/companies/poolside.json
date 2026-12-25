@@ -1,0 +1,75 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "poolside",
+  "name": "Poolside",
+  "url": "https://poolside.ai",
+  "hq": "Paris / San Francisco",
+  "region": "Europe",
+  "founded": "2023",
+  "founders": "Jason Warner (ex-GitHub CTO), Eiso Kant",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Coding",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Trains coding models with RL from code execution across hundreds of thousands of repos; released Laguna models in 2026.",
+  "rsi_note": {
+    "verdict": "Poolside's core loop is reinforcement learning from code execution feedback: its models write code, run it against tests in hundreds of thousands of real repositories, and learn from what passes. That automates the evaluation and data side of training a coding model, and the company describes training an agent to build repositories inside its 'Model Factory'. It is not evidence the models design Poolside's own research or training runs. Strongest evidence: released Laguna models built with this pipeline.",
+    "missing": "A statement or artifact showing its models write the training code or choose experiments for the next Laguna generation.",
+    "watch_for": "The next Laguna release and its technical report on how much of the pipeline is model-run."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 500000000,
+      "date": "2024-10-02",
+      "url": "https://techcrunch.com/2024/10/02/ai-coding-startup-poolside-raises-500m-from-ebay-nvidia-and-others",
+      "grade": "B",
+      "note": "Series B only; seed and the 2026 Nvidia-linked deal excluded"
+    },
+    "valuation_usd": {
+      "value": 13000000000,
+      "date": "2026-08",
+      "url": "https://multiples.vc/private-comps/poolside",
+      "grade": "D",
+      "note": "Aggregator; tied to a reported $1B Nvidia strategic investment"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.evaluate",
+      "grade": "B",
+      "text": "RLCEF: models learn from executing code against tests in an environment with hundreds of thousands of repos, 800K+ indexed.",
+      "source": "Poolside blog",
+      "url": "https://poolside.ai/blog/designing-a-world-class-code-execution-environment",
+      "date": "2025-08-12"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Its Model Factory series describes training an agent to build repositories for the RL environment.",
+      "source": "Poolside blog",
+      "url": "https://poolside.ai/blog/designing-a-world-class-code-execution-environment",
+      "date": "2025-08-12"
+    },
+    {
+      "signal": "claim",
+      "grade": "B",
+      "text": "First public models Laguna M.1 and XS.2 (Apr 2026), then Laguna S 2.1, a 118B MoE with 1M context (Jul 2026).",
+      "source": "Latent Space wiki",
+      "url": "https://latent.space/wiki/poolside-3cc500e3/",
+      "date": "2026-07-21"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Reported $6B Nvidia agreement and $1B investment are not reconciled across sources; an aggregator mentions a hosted-service shutdown.",
+      "source": "Latent Space wiki",
+      "url": "https://latent.space/wiki/poolside-3cc500e3/",
+      "date": "2026-11"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "klarna",
+  "name": "Klarna",
+  "url": "https://www.klarna.com",
+  "listed": true,
+  "ticker": "KLAR",
+  "exchange": "NYSE",
+  "hq": "Stockholm, Sweden",
+  "region": "Europe",
+  "founded": "2005",
+  "founders": "Sebastian Siemiatkowski, Niklas Adalberth, Victor Jacobsson",
+  "category": "Consumer internet",
+  "target": "product",
+  "domain": "Finance",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Klarna is the most aggressive public example of replacing staff with AI: it said its AI assistant did the work of 700 support agents in 2024, and its 20-F shows full-time headcount falling 35% from 2023 to 2025 while revenue rose from $2.28B to $3.51B. Revenue per employee more than doubled to about $1.24M. But the CEO later said cost-cutting hurt service quality and resumed hiring human agents, and the AI runs operations rather than improving itself.",
+    "missing": "Audited breakdown of which functions AI replaced, and evidence that the cuts held without quality loss.",
+    "watch_for": "The 2026 Form 20-F (early 2027): whether headcount keeps falling or rebounds with human support hiring."
+  },
+  "one_liner": "Froze hiring and let AI take over support; staff fell 4,352 to 2,831 (2023-25) as revenue rose 54%. Later rehired some humans.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 3509000000,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+      "grade": "A"
+    },
+    "headcount": {
+      "value": 2831,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+      "grade": "A",
+      "note": "Full-time employees"
+    },
+    "market_cap_usd": {
+      "value": 5850000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/klarna/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -51.4,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/KLAR/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2023-12",
+        "value": 2276000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+        "grade": "A",
+        "note": "Comparative in 2025 Form 20-F"
+      },
+      {
+        "date": "2024-12",
+        "value": 2811000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+        "grade": "A",
+        "note": "Comparative in 2025 Form 20-F"
+      },
+      {
+        "date": "2025-12",
+        "value": 3509000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+        "grade": "A"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2023-12",
+        "value": 4352,
+        "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2024-12",
+        "value": 3422,
+        "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2025-12",
+        "value": 2831,
+        "url": "https://www.sec.gov/Archives/edgar/data/2003292/000200329226000007/klar-20251231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "AI assistant handled 2.3M conversations (two-thirds of chats) in its first month, doing the work of 700 full-time agents.",
+      "source": "Klarna press release",
+      "url": "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/",
+      "date": "2024-02-27"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "CEO says cost weighed too heavily and quality suffered; Klarna is hiring human customer service agents again.",
+      "source": "Entrepreneur",
+      "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396",
+      "date": "2025-05-09"
+    }
+  ]
+}

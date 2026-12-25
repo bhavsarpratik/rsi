@@ -1,0 +1,114 @@
+{
+  "id": "chipagents",
+  "name": "ChipAgents",
+  "founders": "William Wang (CEO; UC Santa Barbara professor, on leave)",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "one_liner": "Agents for chip design and verification, deployed at 120+ semiconductor companies with 6x ARR growth in H1 2026 (company figures).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 134000000,
+      "date": "2026-07-29",
+      "url": "https://qz.com/chipagents-series-a2-funding-nvidia-partnership-072926",
+      "grade": "B",
+      "note": "Series A total; Seedtable's tranches sum to $131M"
+    },
+    "headcount": {
+      "date": "2026-07-29",
+      "value": 64,
+      "url": "https://qz.com/chipagents-series-a2-funding-nvidia-partnership-072926",
+      "grade": "C",
+      "note": "About 64 employees, per Reuters as cited by Quartz"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Agents take on RTL design and verification tasks at 120+ chip companies; claims 15x faster spec reading. No AI-designed tapeout named.",
+      "source": "Quartz",
+      "url": "https://qz.com/chipagents-series-a2-funding-nvidia-partnership-072926",
+      "date": "2026-07-29"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Claims more than 99% less time to generate formal assertions; agents meant to take full ownership of design tasks.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/02/18/chipagents-secures-50m-funding-accelerate-agentic-chip-design/",
+      "date": "2026-02-18"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Reports 6x ARR growth in H1 2026 but no absolute ARR; its agents serve chip design generally, with no tie to training its own models.",
+      "source": "Quartz",
+      "url": "https://qz.com/chipagents-series-a2-funding-nvidia-partnership-072926",
+      "date": "2026-07-29"
+    }
+  ],
+  "listed": false,
+  "hq": "Santa Clara, US",
+  "region": "US",
+  "founded": "2024",
+  "domain": "Chips & hardware",
+  "lists": [
+    "CB Insights AI 100 2026"
+  ],
+  "series": {
+    "headcount": [
+      {
+        "date": "2025-10",
+        "value": 25,
+        "url": "https://www.pacbiztimes.com/2025/10/22/santa-barbara-ai-firm-raises-21m-in-series-a/",
+        "grade": "C",
+        "note": "About 25 staff at the Series A (local press; page read via search summary)"
+      },
+      {
+        "date": "2026-02",
+        "value": 46,
+        "url": "https://iconnect007.com/article/148861/chipagents-raises-74m-to-scale-an-agentic-ai-platform-to-accelerate-chip-design/148858/ein",
+        "grade": "C",
+        "note": "Company release: grew from 10 to 46 employees"
+      },
+      {
+        "date": "2026-07",
+        "value": 64,
+        "url": "https://qz.com/chipagents-series-a2-funding-nvidia-partnership-072926",
+        "grade": "C",
+        "note": "Reuters figure cited by Quartz"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2025-10",
+        "value": 24000000,
+        "url": "https://builtin.com/articles/chipagents-raises-21m-series-a-20251021",
+        "grade": "B",
+        "note": "$21M Series A led by Bessemer; $24M total"
+      },
+      {
+        "date": "2026-02",
+        "value": 74000000,
+        "url": "https://iconnect007.com/article/148861/chipagents-raises-74m-to-scale-an-agentic-ai-platform-to-accelerate-chip-design/148858/ein",
+        "grade": "B",
+        "note": "$50M Series A1 led by Matter Venture Partners"
+      },
+      {
+        "date": "2026-07",
+        "value": 134000000,
+        "url": "https://qz.com/chipagents-series-a2-funding-nvidia-partnership-072926",
+        "grade": "B",
+        "note": "$60M Series A2 led by B Capital"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "ChipAgents sells AI agents that read chip specifications, write chip design code (RTL) and check it for bugs, used at more than 120 chipmakers including MediaTek and Micron. It is a real business, but it is not recursive self-improvement: it speeds up chip design for its customers in general, and nothing public shows its agents designing the chips that train its own or anyone's next AI model. Its strongest evidence is commercial: three priced rounds in nine months and a place on the CB Insights AI 100.",
+    "missing": "A named AI accelerator taped out largely by its agents, or independent measurements of its speedup claims, would move it up.",
+    "watch_for": "Whether the expanded Nvidia partnership produces a disclosed AI-chip design or tapeout credited to ChipAgents' agents."
+  }
+}

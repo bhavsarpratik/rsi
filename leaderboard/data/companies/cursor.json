@@ -1,0 +1,135 @@
+{
+  "id": "cursor",
+  "name": "Cursor (Anysphere)",
+  "category": "AI-native product",
+  "target": "product",
+  "one_liner": "About a third of Cursor's merged PRs were built by autonomous agents. Acquired by SpaceX in August 2026.",
+  "status": "removed",
+  "removed_reason": "Acquired by SpaceX for $60B (all-stock); the deal closed on 2026-08-14.",
+  "removed_date": "2026-08-14",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "value": 60000000000,
+      "date": "2026-08-14",
+      "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+      "grade": "C",
+      "note": "SpaceX acquisition price"
+    },
+    "arr_usd": {
+      "value": 3000000000,
+      "date": "2026-05-21",
+      "url": "https://www.bloomberg.com/news/articles/2026-05-21/cursor-hits-3-billion-annual-sales-rate-ahead-of-spacex-deal",
+      "grade": "C"
+    },
+    "headcount": {
+      "value": 300,
+      "date": "2025-12-08",
+      "url": "https://fortune.com/2025/12/08/cursor-developed-an-internal-ai-help-desk-that-handles-80-of-its-employees-support-tickets-says-the-29-billion-startups-ceo/",
+      "grade": "C",
+      "note": "'More than 300'; 2026 aggregator figures range 50–700+"
+    },
+    "funding_usd": {
+      "date": "2025-11",
+      "value": 3268000000,
+      "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+      "grade": "C",
+      "note": "Sum of reported rounds before the SpaceX deal"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "CEO: 35% of merged internal PRs created by agents in cloud VMs (Feb 2026); 30% fully agent-built with no human step (May 2026).",
+      "source": "Xpoze",
+      "url": "https://xpoze.ai/ai-code-percentage",
+      "date": "2026-05"
+    }
+  ],
+  "listed": false,
+  "url": "https://cursor.com",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Michael Truell, Sualeh Asif, Aman Sanger, Arvid Lunnemark (MIT students)",
+  "domain": "Coding",
+  "lists": [
+    "Forbes AI 50 2026",
+    "Lean AI Leaderboard"
+  ],
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-01",
+        "value": 100000000,
+        "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+        "grade": "C"
+      },
+      {
+        "date": "2025-06",
+        "value": 500000000,
+        "url": "https://techcrunch.com/2025/06/05/cursors-anysphere-nabs-9-9b-valuation-soars-past-500m-arr/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-05",
+        "value": 3000000000,
+        "url": "https://www.bloomberg.com/news/articles/2026-05-21/cursor-hits-3-billion-annual-sales-rate-ahead-of-spacex-deal",
+        "grade": "C"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-02",
+        "value": 20,
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7296176430453854208/",
+        "grade": "C",
+        "note": "Lean AI Leaderboard row, founder post"
+      },
+      {
+        "date": "2025-12",
+        "value": 300,
+        "url": "https://fortune.com/2025/12/08/cursor-developed-an-internal-ai-help-desk-that-handles-80-of-its-employees-support-tickets-says-the-29-billion-startups-ceo/",
+        "grade": "C",
+        "note": "'More than 300'"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2023-10",
+        "value": 8000000,
+        "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+        "grade": "C",
+        "note": "Seed led by OpenAI Startup Fund"
+      },
+      {
+        "date": "2024-07",
+        "value": 68000000,
+        "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+        "grade": "C",
+        "note": "+$60M Series A; month approximate"
+      },
+      {
+        "date": "2025-06",
+        "value": 968000000,
+        "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+        "grade": "C",
+        "note": "+$900M led by Thrive"
+      },
+      {
+        "date": "2025-11",
+        "value": 3268000000,
+        "url": "https://en.wikipedia.org/wiki/Cursor_(company)",
+        "grade": "C",
+        "note": "+$2.3B at $29.3B"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Cursor is an AI code editor, bought by SpaceX in August 2026 and since renamed Grok Build. Its CEO said about a third of the pull requests it merged were built end to end by its own agents, so the product partly builds itself. It also trains its own coding models (Composer), but no evidence shows those agents improving the models that power them.",
+    "missing": "Not applicable: removed after the acquisition; before that, evidence that its agents train or improve Composer would have counted.",
+    "watch_for": "SpaceX filings for any figures on agent-written code or model training at the unit."
+  }
+}

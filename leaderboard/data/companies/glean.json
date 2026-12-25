@@ -1,0 +1,107 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "glean",
+  "name": "Glean",
+  "url": "https://www.glean.com",
+  "hq": "Palo Alto, US",
+  "region": "US",
+  "founded": "2019",
+  "founders": "Arvind Jain (co-founded Rubrik, ex-Google), T.R. Vishwanath, Piyush Prahladka, Tony Gentilcore",
+  "domain": "Search & knowledge",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Enterprise search and agents over company data; ARR roughly tripled from $100M (Jan 2025) to an estimated $385M (Oct 2026).",
+  "rsi_note": {
+    "verdict": "Glean indexes a company's documents, tickets and chats and lets employees search and run agents over them. It learns each customer's knowledge graph, but that is personalization, not an AI improving its own models or code. No public evidence of recursive self-improvement.",
+    "missing": "Evidence that Glean's agents build its product or that usage automatically improves its ranking and agent models across customers.",
+    "watch_for": "An IPO filing, which would give audited revenue and headcount."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 7200000000,
+      "date": "2025-06",
+      "url": "https://www.forbes.com/companies/glean/?list=ai50",
+      "grade": "C",
+      "note": "$150M Series F led by Wellington"
+    },
+    "funding_usd": {
+      "value": 770000000,
+      "date": "2026-04",
+      "url": "https://www.forbes.com/companies/glean/?list=ai50",
+      "grade": "C"
+    },
+    "arr_usd": {
+      "value": 385000000,
+      "date": "2026-10",
+      "url": "https://sacra.com/c/glean/",
+      "grade": "D",
+      "note": "Sacra estimate; company reported $300M in May 2026"
+    },
+    "headcount": {
+      "value": 1770,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/glean",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 1,000 in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-01",
+        "value": 100000000,
+        "url": "https://sacra.com/c/glean/",
+        "grade": "C",
+        "note": "Fiscal year ended January 2025"
+      },
+      {
+        "date": "2025-12",
+        "value": 208000000,
+        "url": "https://sacra.com/c/glean/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-05",
+        "value": 300000000,
+        "url": "https://sacra.com/c/glean/",
+        "grade": "C",
+        "note": "Company-reported"
+      },
+      {
+        "date": "2026-10",
+        "value": 385000000,
+        "url": "https://sacra.com/c/glean/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-09",
+        "value": 630,
+        "url": "https://getlatka.com/companies/glean",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2025-11",
+        "value": 1323,
+        "url": "https://getlatka.com/companies/glean",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-12",
+        "value": 1770,
+        "url": "https://www.tipranks.com/private-companies/glean",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": []
+}

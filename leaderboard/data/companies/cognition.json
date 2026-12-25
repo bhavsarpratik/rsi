@@ -1,0 +1,111 @@
+{
+  "id": "cognition",
+  "name": "Cognition",
+  "category": "AI-native product",
+  "target": "product",
+  "one_liner": "Devin writes 89% of the code Cognition engineers commit, up from 13% in Dec 2025. The loop builds a product, not a model.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "valuation_usd": {
+      "date": "2026-12",
+      "value": 78000000000,
+      "url": "https://en.wikipedia.org/wiki/Cognition_AI",
+      "grade": "C",
+      "note": "Reuters via Wikipedia: more than $3B raised at $78B; the earlier Sep 2026 $48B figure was a report"
+    },
+    "arr_usd": {
+      "value": 900000000,
+      "date": "2026-08",
+      "url": "https://cryptobriefing.com/cognition-900m-arr-800m-cash-burn/",
+      "grade": "D",
+      "note": "Lower-tier press; company said $492M in May 2026"
+    },
+    "headcount": {
+      "value": 325,
+      "date": "2026",
+      "url": "https://komo.ai/directory/cognition",
+      "grade": "D",
+      "note": "Range 250 (Forbes, spring 2026) to 400 (directory estimate); midpoint used"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Devin writes 89% of code committed by Cognition engineers, up from 13% in December 2025.",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ai-coding-agent-devin-maker-cognition-more-than-doubles-its-valuation-to-26-billion-in-under-nine-months/",
+      "date": "2026-05-27"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Devin, largely written by Devin per the company, is a released product anyone can use.",
+      "source": "The Next Web",
+      "url": "https://thenextweb.com/news/cognition-just-raised-1-billion-at-a-26-billion-valuation-and-90-of-its-own-code-is-written-by-its-ai",
+      "date": "2026-05-27"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The 89% figure was announced with a $26B fundraise, and a share of committed code is not a share of engineering judgment.",
+      "source": "Forkast",
+      "url": "https://forkast.news/cognitions-devin-writes-89-of-its-own-companys-code-the-real-story-is-whats-left-for-humans/",
+      "date": "2026-05-27"
+    }
+  ],
+  "listed": false,
+  "url": "https://cognition.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Scott Wu, Steven Hao, Walden Yan (IOI gold-medal competitive programmers)",
+  "domain": "Coding",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-06",
+        "value": 73000000,
+        "url": "https://siliconangle.com/2026/05/27/vibe-coding-startup-cognition-doubles-valuation-new-1b-round/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-05",
+        "value": 492000000,
+        "url": "https://siliconangle.com/2026/05/27/vibe-coding-startup-cognition-doubles-valuation-new-1b-round/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-08",
+        "value": 900000000,
+        "url": "https://cryptobriefing.com/cognition-900m-arr-800m-cash-burn/",
+        "grade": "D"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-03",
+        "value": 10,
+        "url": "https://en.wikipedia.org/wiki/Cognition_AI",
+        "grade": "C"
+      },
+      {
+        "date": "2026-03",
+        "value": 200,
+        "url": "https://en.wikipedia.org/wiki/Cognition_AI",
+        "grade": "C",
+        "note": "San Francisco Standard via Wikipedia; other estimates 250–400"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Cognition makes Devin, an AI software engineer, and owns the Windsurf editor (now Devin Desktop). It says Devin writes 89% of the code its engineers commit, up from 13% in December 2025, so its product is largely built by its own product. That loop improves software, not a model: there is no public evidence that Devin trains or improves the models it runs on.",
+    "missing": "Evidence that Devin trains, evaluates or improves Cognition's own models, or an outside audit of the 89% figure, would move it up.",
+    "watch_for": "Whether Cognition ships its own frontier coding model and says how much of that work Devin did."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "disarray",
+  "name": "Disarray",
+  "founders": "Doris Xin (CEO; UC Berkeley RISELab PhD, ex-LinkedIn, Databricks)",
+  "category": "Research automation",
+  "target": "ai",
+  "one_liner": "Its ML-engineering agent tops OpenAI's MLE-bench leaderboard with a 77.78% medal rate; building a harness aimed at RSI.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {},
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "B",
+      "text": "Listed as state of the art on OpenAI's MLE-bench: 77.78% overall medal rate in 24h runs, writing the model code itself. Self-submitted.",
+      "source": "OpenAI MLE-bench (GitHub)",
+      "url": "https://github.com/openai/mle-bench",
+      "date": "2026-02-03"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "B",
+      "text": "MLE-bench runs require the agent to train and tune models on Kaggle tasks; 90.91% medal rate on the Low split.",
+      "source": "OpenAI MLE-bench (GitHub)",
+      "url": "https://github.com/openai/mle-bench",
+      "date": "2026-02-03"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "The leaderboard entry is an ensemble of Claude, GPT and Gemini models, not Disarray's own; it measures ML engineering, not research.",
+      "source": "OpenAI MLE-bench (GitHub)",
+      "url": "https://github.com/openai/mle-bench",
+      "date": "2026-02-03"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Disarray builds an agent that turns a company's data into working machine-learning models, and its entry tops OpenAI's MLE-bench, a public test where agents compete in Kaggle-style contests, with medals in 77.78% of tasks. That shows AI doing real ML engineering: writing model code, training and tuning. It is not yet recursive self-improvement, because the agent is built on other companies' models (Claude, GPT, Gemini) and nothing it produces feeds back into improving those models or the agent itself. The score was self-submitted, not rerun by a third party.",
+    "missing": "Evidence that its agent improves its own harness or trains models that make the next agent better, or an independent rerun of its MLE-bench result.",
+    "watch_for": "A funding announcement or a published method for the long-horizon research harness it says it is building."
+  }
+}

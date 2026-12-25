@@ -1,0 +1,132 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "harvey",
+  "name": "Harvey",
+  "url": "https://www.harvey.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Winston Weinberg (ex-litigator), Gabe Pereyra (ex-DeepMind, Meta AI)",
+  "domain": "Legal",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "one_liner": "Legal AI used by 80% of the Am Law 100. Post-trained its own open-weight model with LLM-judged RL, but no customer-data loop.",
+  "rsi_note": {
+    "verdict": "Harvey sells AI assistants and agents to law firms and in-house legal teams. In 2026 it began post-training its own model (Tenet) with reinforcement learning where an AI judge grades legal work against expert rubrics, which automates part of model evaluation. It says no customer data went into training, so usage does not feed back into the model, and humans still write the rubrics and repair the synthetic data. This is a strong vertical model team, not a self-improving loop.",
+    "missing": "Evidence that Harvey's own agents design or run the post-training experiments, or that successive Tenet versions were produced with less human work.",
+    "watch_for": "A second Tenet release and whether Harvey publishes how much of its training pipeline is run by agents."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 15500000000,
+      "date": "2026-09-09",
+      "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
+      "grade": "B",
+      "note": "$550M round co-led by Diffusion and Lightspeed"
+    },
+    "funding_usd": {
+      "value": 1780000000,
+      "date": "2026-09",
+      "url": "https://sacra.com/c/harvey/",
+      "grade": "D",
+      "note": "Sacra sum of disclosed rounds"
+    },
+    "arr_usd": {
+      "value": 400000000,
+      "date": "2026-08",
+      "url": "https://sacra.com/c/harvey/",
+      "grade": "D",
+      "note": "Sacra estimate; Harvey does not disclose ARR"
+    },
+    "headcount": {
+      "value": 2334,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/harvey",
+      "grade": "D",
+      "note": "LinkedIn-based tracker; Forbes listed 725 (company-stated) in April 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2023-12",
+        "value": 10000000,
+        "url": "https://getlatka.com/companies/harvey",
+        "grade": "D"
+      },
+      {
+        "date": "2025-08",
+        "value": 100000000,
+        "url": "https://sacra.com/c/harvey/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-12",
+        "value": 195000000,
+        "url": "https://sacra.com/c/harvey/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-08",
+        "value": 400000000,
+        "url": "https://sacra.com/c/harvey/",
+        "grade": "D",
+        "note": "Sacra estimate"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2024-12",
+        "value": 372,
+        "url": "https://getlatka.com/companies/harvey",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2025-11",
+        "value": 859,
+        "url": "https://getlatka.com/companies/harvey",
+        "grade": "D",
+        "note": "LinkedIn"
+      },
+      {
+        "date": "2026-12",
+        "value": 2334,
+        "url": "https://www.tipranks.com/private-companies/harvey",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "Tenet was post-trained with RL in which an LLM judge scores agent rollouts against expert legal rubrics; Harvey ran ablations to pick the judge.",
+      "source": "Harvey blog",
+      "url": "https://www.harvey.ai/blog/post-training-update-harvey-tenet",
+      "date": "2026-08-20"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "C",
+      "text": "Harvey released Tenet, its first post-trained open-weight model, as a research preview; it nearly doubles base Kimi K3 on held-out legal tasks.",
+      "source": "Harvey blog",
+      "url": "https://www.harvey.ai/blog/post-training-update-harvey-tenet",
+      "date": "2026-08-20"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Harvey says no customer data was used in post-training, and human experts reviewed and fixed the synthetic data, so usage does not feed the model.",
+      "source": "Harvey blog",
+      "url": "https://www.harvey.ai/blog/post-training-update-harvey-tenet",
+      "date": "2026-08-20"
+    }
+  ]
+}

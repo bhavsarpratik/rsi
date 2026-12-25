@@ -1,0 +1,69 @@
+{
+  "id": "ineffable-intelligence",
+  "name": "Ineffable Intelligence",
+  "listed": false,
+  "hq": "London",
+  "region": "Europe",
+  "founded": "2025-11",
+  "founders": "David Silver (ex-DeepMind, AlphaGo/AlphaZero lead)",
+  "category": "RSI lab",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "rsi_note": {
+    "verdict": "Ineffable is David Silver's new lab, aiming to build a 'superlearner' that learns from its own experience through reinforcement learning rather than human data, the approach behind AlphaZero. That is self-learning, which is related to but not the same as AI doing AI research. It raised a record $1.1B European seed but has shown no model, paper or result yet.",
+    "missing": "Any released model, paper or benchmark result showing the system learning from its own experience.",
+    "watch_for": "Its first research paper or model release, and disclosed headcount."
+  },
+  "one_liner": "Building a 'superlearner' that learns from its own experience via RL, skipping human data. Record European seed, no outputs yet.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 1100000000,
+      "date": "2026-04-27",
+      "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/",
+      "grade": "B",
+      "note": "Seed led by Sequoia and Lightspeed"
+    },
+    "valuation_usd": {
+      "value": 5100000000,
+      "date": "2026-04-27",
+      "url": "https://siliconangle.com/2026/04/27/ineffable-intelligence-raises-1-1b-5-1b-valuation-build-ai-superlearner/",
+      "grade": "C",
+      "note": "Sources disagree on pre- vs post-money"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-04",
+        "value": 1100000000,
+        "url": "https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/",
+        "grade": "B",
+        "note": "Seed led by Sequoia and Lightspeed"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Aims for a superlearner trained by RL on self-generated experience rather than human data.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/04/27/ineffable-intelligence-raises-1-1b-5-1b-valuation-build-ai-superlearner/",
+      "date": "2026-04-27"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No product, revenue or public roadmap; its self-play thesis is self-learning, not AI doing AI research.",
+      "source": "Unite.AI",
+      "url": "https://www.unite.ai/?p=414910",
+      "date": "2026-04-27"
+    }
+  ]
+}

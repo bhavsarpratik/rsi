@@ -1,0 +1,87 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "general-intuition",
+  "name": "General Intuition",
+  "hq": "New York",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Pim de Witte (Medal CEO), Eloi Alonso, Adam Jelley, Vincent Micheli",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Robotics",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Trains agents inside its own world model built from Medal gameplay; one model drives game agents and a robot. No self-improvement claim.",
+  "rsi_note": {
+    "verdict": "General Intuition trains a world model on hundreds of millions of hours of labeled gameplay, then trains agents inside that generated world (its 'gym'). A model that generates the training ground for the next agent is one ingredient of a self-improving loop, but the company does not claim agents improve the world model or each other. Strongest evidence: the same model drove a game agent for 100 hours and a quadruped robot after about eight minutes of real data.",
+    "missing": "Evidence that agent experience is fed back to improve the world model across generations.",
+    "watch_for": "The broader API release and next world-model pretraining run funded by the September round."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 674000000,
+      "date": "2026-09-29",
+      "url": "https://siliconangle.com/2026/09/29/world-model-startup-general-intuition-closes-220m-investment/",
+      "grade": "C",
+      "note": "$454M through Series A + $220M; derived"
+    },
+    "valuation_usd": {
+      "value": 6200000000,
+      "date": "2026-09-29",
+      "url": "https://siliconangle.com/2026/09/29/world-model-startup-general-intuition-closes-220m-investment/",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-10",
+        "value": 133700000,
+        "url": "https://siliconangle.com/2025/10/16/spatial-temporal-reasoning-startup-general-intuition-closes-133-7m-investment/",
+        "grade": "B"
+      },
+      {
+        "date": "2026-06",
+        "value": 454000000,
+        "url": "https://techcrunch.com/2026/06/25/general-intuitions-2-3b-bet-that-video-games-can-train-ai-agents-for-the-real-world/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-09",
+        "value": 674000000,
+        "url": "https://siliconangle.com/2026/09/29/world-model-startup-general-intuition-closes-220m-investment/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Agents train inside a world model the company generates, which it calls the gym.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/06/25/general-intuitions-2-3b-bet-that-video-games-can-train-ai-agents-for-the-real-world/",
+      "date": "2026-06-25"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "One model runs a game agent (100 hours straight) and a quadruped robot fine-tuned on about eight minutes of street data.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/06/25/general-intuitions-2-3b-bet-that-video-games-can-train-ai-agents-for-the-real-world/",
+      "date": "2026-06-25"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No claim that agents improve the world model or each other; only a handful of customers and no revenue disclosed.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/06/25/general-intuitions-2-3b-bet-that-video-games-can-train-ai-agents-for-the-real-world/",
+      "date": "2026-06-25"
+    }
+  ]
+}

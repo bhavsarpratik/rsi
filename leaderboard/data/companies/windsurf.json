@@ -1,0 +1,95 @@
+{
+  "listed": false,
+  "status": "removed",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "region": "US",
+  "lists": [],
+  "id": "windsurf",
+  "name": "Windsurf (Codeium)",
+  "url": "https://windsurf.com",
+  "hq": "Mountain View, US",
+  "founded": "2021",
+  "founders": "Varun Mohan, Douglas Chen (MIT; started as Exafunction GPU optimization)",
+  "removed_reason": "Google hired the CEO, a co-founder and ~40 staff with a $2.4B license deal; Cognition acquired the remaining company in July 2025.",
+  "removed_date": "2025-07-14",
+  "one_liner": "AI IDE that said 94% of its code was AI-written; split between Google and Cognition in July 2025 at $82M ARR.",
+  "rsi_note": {
+    "verdict": "Windsurf made an AI code editor and its own SWE-1 coding models, and said Cascade wrote about 94% of code per user. The product and models improved from user data, but there is no public evidence of an AI-driven loop that built its own models. Google licensed its tech and hired its leaders, and Cognition bought the rest, so it is tracked under Cognition now.",
+    "missing": "Not applicable; the company no longer exists independently.",
+    "watch_for": "How Cognition folds Windsurf's models and IDE into Devin."
+  },
+  "metrics": {
+    "arr_usd": {
+      "value": 82000000,
+      "date": "2025-07",
+      "url": "https://www.techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/",
+      "grade": "C",
+      "note": "Figure stated by Cognition at acquisition"
+    },
+    "valuation_usd": {
+      "value": 1250000000,
+      "date": "2024-08",
+      "url": "https://sacra.com/c/codeium/",
+      "grade": "D",
+      "note": "Series C; OpenAI's $3B offer collapsed in 2025"
+    },
+    "funding_usd": {
+      "value": 243000000,
+      "date": "2024-08",
+      "url": "https://sacra.com/c/codeium/",
+      "grade": "D"
+    },
+    "headcount": {
+      "value": 250,
+      "date": "2025-07",
+      "url": "https://www.techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/",
+      "grade": "C"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-02",
+        "value": 40000000,
+        "url": "https://sacra.com/c/codeium/",
+        "grade": "D"
+      },
+      {
+        "date": "2025-07",
+        "value": 82000000,
+        "url": "https://www.techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/",
+        "grade": "C"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-07",
+        "value": 250,
+        "url": "https://www.techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "D",
+      "text": "Windsurf-linked post put its internal percent-of-code-written by AI at 94% after Wave 10 (June 2025).",
+      "source": "Devin blog",
+      "url": "https://devin.ai/blog/percentage-code-written",
+      "date": "2025"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Percent-of-code-written counts accepted AI characters, a metric the vendor defines and measures itself.",
+      "source": "Claude customer story",
+      "url": "https://claude.com/customers/windsurf",
+      "date": "2025"
+    }
+  ]
+}

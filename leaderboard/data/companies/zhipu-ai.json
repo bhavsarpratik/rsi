@@ -1,0 +1,168 @@
+{
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "listed": true,
+  "region": "China",
+  "lists": [],
+  "id": "zhipu-ai",
+  "name": "Zhipu AI (Z.ai)",
+  "url": "https://z.ai",
+  "ticker": "2513",
+  "exchange": "HKEX",
+  "hq": "Beijing, China",
+  "founded": "2019",
+  "founders": "Tang Jie and colleagues from Tsinghua University's KEG lab",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "rsi_note": {
+    "verdict": "Zhipu builds the GLM model family and has made 'fully self-training' (training the next GLM inside environments built by the previous one) its stated core R&D direction, earmarking about 60% of a ~US$5B September 2026 raise for it. Its strongest shown result is narrower: a GLM-5.3-driven infra agent built and tuned the GLM-5.3-Flash serving stack for ~3x throughput, which Tang Jie calls a 'minimal closed loop'. That loop improves serving cost, not model weights, so this is a declared RSI plan with one early infrastructure loop.",
+    "missing": "A released next-generation GLM with a technical report showing the previous GLM built its training data and environments, and how much of the work it did.",
+    "watch_for": "Release of the next-generation GLM ('GLM-6') and its paper, and whether it documents the self-training loop with numbers."
+  },
+  "one_liner": "Plans to train the next GLM in environments built by the last one; a GLM-5.3 agent tuned its own serving stack for ~3x throughput.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 221609538,
+      "date": "2026-06",
+      "url": "https://stockanalysis.com/quote/hkg/2513/financials/",
+      "grade": "B",
+      "note": "TTM to Jun 30, 2026: RMB 1,487M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+    },
+    "headcount": {
+      "value": 981,
+      "date": "2026-06",
+      "url": "https://stockanalysis.com/quote/hkg/2513/employees/",
+      "grade": "B",
+      "note": "S&P Global data via StockAnalysis; down from 1,094 at Dec 31, 2025"
+    },
+    "market_cap_usd": {
+      "value": 31880769231,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/quote/hkg/2513/statistics/",
+      "grade": "C",
+      "note": "HK$248.67B at HK$510.00 close. Converted at 7.80 HKD/USD"
+    },
+    "stock_since_ipo_pct": {
+      "value": 338.9,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/quote/hkg/2513/",
+      "grade": "C",
+      "note": "Listed Jan 8, 2026, so not a full 12 months: change from HK$116.20 IPO price to HK$510.00. 52-week range HK$116.10-2,980.00"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 8555887,
+        "url": "https://saranormous.github.io/filing-websites/zhipu/",
+        "grade": "B",
+        "note": "RMB 57.4M, prospectus. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2023-12",
+        "value": 18560358,
+        "url": "https://saranormous.github.io/filing-websites/zhipu/",
+        "grade": "B",
+        "note": "RMB 124.5M, prospectus. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2024-12",
+        "value": 46558867,
+        "url": "https://saranormous.github.io/filing-websites/zhipu/",
+        "grade": "B",
+        "note": "RMB 312.4M, prospectus. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2025-12",
+        "value": 107947839,
+        "url": "https://www.thestandard.com.hk/finance/article/328208/Chinas-Zhipu-posts-132-percent-rise-in-annual-revenue-on-AI-boom",
+        "grade": "C",
+        "note": "RMB 724.33M, 2025 annual results as reported. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2026-06",
+        "value": 221609538,
+        "url": "https://stockanalysis.com/quote/hkg/2513/financials/",
+        "grade": "B",
+        "note": "TTM RMB 1,487M; H1 2026 revenue was ~RMB 954M, up ~400%. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-12",
+        "value": 1094,
+        "url": "https://stockanalysis.com/quote/hkg/2513/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2026-06",
+        "value": 981,
+        "url": "https://stockanalysis.com/quote/hkg/2513/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Defines 'fully self-training' as training the next GLM in environments built by the previous GLM; ~60% of Sept 2026 raise (~HK$23.5B) goes to it and compute.",
+      "source": "36Kr",
+      "url": "https://eu.36kr.com/en/p/3984088056019714",
+      "date": "2026-09-15"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "A GLM-5.3-driven infra agent built and tuned the GLM-5.3-Flash serving stack on 100k+ domestic chips, ~3x throughput; Tang Jie calls it a minimal RSI loop.",
+      "source": "36Kr",
+      "url": "https://eu.36kr.com/en/p/3988417023071872",
+      "date": "2026-09-18"
+    },
+    {
+      "signal": "claim",
+      "grade": "D",
+      "text": "Tang Jie's internal 'Touch High' letter lists fully self-training, via AI-to-AI self-play, as one of four AGI research priorities.",
+      "source": "The Standard",
+      "url": "https://www.thestandard.com.hk/innovation/article/337011/Zhipu-AI-pivots-to-AGI-with-Touch-High-Plan-rather-than-short-term-commercial-gains",
+      "date": "2026-07-12"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "GLM-5 released open-weight (MIT) and beats GLM-4.7 on its card: SWE-bench Verified 77.8 vs 73.8, HLE 30.5 vs 24.8.",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/zai-org/GLM-5",
+      "date": "2026-02-11"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The shown loop improves the serving system, not model weights; Tang Jie says it extends only to cheaply verifiable areas like code, not strategy.",
+      "source": "36Kr",
+      "url": "https://eu.36kr.com/en/p/3988417023071872",
+      "date": "2026-09-18"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "As of Sept 2026 the self-evolving next-gen GLM and its papers were not released; the plan is a stated direction, not a shown result.",
+      "source": "36Kr",
+      "url": "https://eu.36kr.com/en/p/3984088056019714",
+      "date": "2026-09-15"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Shares swung from a HK$2,980 52-week high to HK$510 by Dec 18, 2026, so market cap is a noisy signal of progress.",
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/quote/hkg/2513/",
+      "date": "2026-12-18"
+    }
+  ]
+}

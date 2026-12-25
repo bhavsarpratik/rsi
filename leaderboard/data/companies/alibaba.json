@@ -1,0 +1,179 @@
+{
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "listed": true,
+  "region": "China",
+  "lists": [],
+  "id": "alibaba",
+  "name": "Alibaba",
+  "url": "https://www.alibabagroup.com",
+  "ticker": "BABA",
+  "exchange": "NYSE (also HKEX: 9988)",
+  "hq": "Hangzhou, China",
+  "founded": "1999",
+  "founders": "Jack Ma and 17 co-founders",
+  "category": "Big tech",
+  "target": "ai",
+  "domain": "Compute & infra",
+  "rsi_note": {
+    "verdict": "Alibaba builds the Qwen model family, its own T-Head chips and China's largest cloud, and has shipped a fast cadence of Qwen generations (Qwen3 in April 2025 through Qwen4 in late 2026), many with open weights. Public evidence of a loop is missing: no disclosed share of AI-written code, no AI-designed T-Head chips, and Qwen model cards describe ordinary pre- and post-training. It is a strong model builder, not shown to be self-improving.",
+    "missing": "Any disclosure that Qwen models write Alibaba's training code, generate Qwen's training data and environments, or help design T-Head chips.",
+    "watch_for": "The Qwen4 technical report and whether it credits earlier Qwen models for data, RL environments or code; Alibaba's March-quarter results in May 2027."
+  },
+  "one_liner": "Ships Qwen generations fast (Qwen3 to Qwen4 in 19 months) on its own cloud and chips, but discloses no AI-builds-AI loop.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 159269001490,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/baba/financials/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026: RMB 1,068,695M. Fiscal year ends Mar 31. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+    },
+    "headcount": {
+      "value": 133073,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/baba/employees/",
+      "grade": "B",
+      "note": "S&P Global data via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 208070000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/baba/statistics/",
+      "grade": "C",
+      "note": "At US$83.64 ADS close"
+    },
+    "stock_1y_pct": {
+      "value": -43.14,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/baba/statistics/",
+      "grade": "C",
+      "note": "52-week ADS price change, excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-03",
+        "value": 127132935917,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/Revenues.json",
+        "grade": "A",
+        "note": "FY2022 RMB 853,062M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2023-03",
+        "value": 129461549925,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/Revenues.json",
+        "grade": "A",
+        "note": "FY2023 RMB 868,687M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2024-03",
+        "value": 140263487332,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/Revenues.json",
+        "grade": "A",
+        "note": "FY2024 RMB 941,168M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2025-03",
+        "value": 148486885246,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/Revenues.json",
+        "grade": "A",
+        "note": "FY2025 RMB 996,347M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2026-03",
+        "value": 152558867362,
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/Revenues.json",
+        "grade": "A",
+        "note": "FY2026 RMB 1,023,670M, 20-F XBRL. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      },
+      {
+        "date": "2026-09",
+        "value": 159269001490,
+        "url": "https://stockanalysis.com/stocks/baba/financials/",
+        "grade": "B",
+        "note": "TTM RMB 1,068,695M. Converted at a constant 6.71 RMB/USD (the rate implied by StockAnalysis's Dec 2026 TTM conversions) for comparability across years"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-03",
+        "value": 254941,
+        "url": "https://stockanalysis.com/stocks/baba/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis; the FY2024-FY2025 drop mostly reflects divestments (e.g. Sun Art, Intime), not AI"
+      },
+      {
+        "date": "2023-03",
+        "value": 235216,
+        "url": "https://stockanalysis.com/stocks/baba/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis; the FY2024-FY2025 drop mostly reflects divestments (e.g. Sun Art, Intime), not AI"
+      },
+      {
+        "date": "2024-03",
+        "value": 204891,
+        "url": "https://stockanalysis.com/stocks/baba/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis; the FY2024-FY2025 drop mostly reflects divestments (e.g. Sun Art, Intime), not AI"
+      },
+      {
+        "date": "2025-03",
+        "value": 124320,
+        "url": "https://stockanalysis.com/stocks/baba/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis; the FY2024-FY2025 drop mostly reflects divestments (e.g. Sun Art, Intime), not AI"
+      },
+      {
+        "date": "2026-03",
+        "value": 131462,
+        "url": "https://stockanalysis.com/stocks/baba/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      },
+      {
+        "date": "2026-09",
+        "value": 133073,
+        "url": "https://stockanalysis.com/stocks/baba/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "gen.repeat",
+      "grade": "D",
+      "text": "Shipped Qwen3 (Apr 2025), 3.5, 3.6, 3.7, 3.8 and Qwen4 (Nov-Dec 2026), most sizes open-weight; no claim the same AI loop made them.",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Qwen",
+      "date": "2026-12-04"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "Qwen4-35B-A3B card describes standard pre- and post-training and does not say earlier Qwen models built its data or code.",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "date": "2026-12-07"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Flagships moved closed: Qwen3.7-Max, Qwen3.8-Max (cloud) and Qwen4-Max are proprietary, limiting outside inspection.",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Qwen",
+      "date": "2026-11-16"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "No public share of Alibaba code written by AI, or of AI-designed T-Head chips, was found in its public profile.",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alibaba_Group",
+      "date": "2026-12-20"
+    }
+  ]
+}

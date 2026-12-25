@@ -1,0 +1,130 @@
+{
+  "id": "palantir",
+  "name": "Palantir",
+  "url": "https://www.palantir.com",
+  "listed": true,
+  "ticker": "PLTR",
+  "exchange": "NASDAQ",
+  "hq": "Denver, USA",
+  "region": "US",
+  "founded": "2003",
+  "founders": "Peter Thiel, Alex Karp, Joe Lonsdale, Stephen Cohen, Nathan Gettings",
+  "category": "Enterprise software",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Palantir sells AI platforms (AIP) that let customers run agents on their own data; revenue nearly doubled from 2023 to 2025 while full-time headcount grew only 19%, per its 10-Ks. That is the clearest superlinear revenue-per-employee curve among large US software firms. But it is AI sold to customers, not AI building Palantir's software or models, so it is not recursive self-improvement.",
+    "missing": "Disclosure that AI agents write most of Palantir's own code or run its forward-deployed engineering.",
+    "watch_for": "The fiscal 2026 10-K (February 2027): headcount against TTM revenue above $7B."
+  },
+  "one_liner": "AIP platform; TTM revenue $7.3B (Sep 2026) vs 4,429 staff. Revenue per head rose from $0.50M (2022) to $1.0M (2025).",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 7288260000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 4429,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+      "grade": "A",
+      "note": "Full-time employees"
+    },
+    "market_cap_usd": {
+      "value": 492160000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/palantir/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -2.9,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/PLTR/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 1905871000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165523000011/pltr-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 2225012000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165524000022/pltr-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 2865507000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165525000022/pltr-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 4475446000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 7288260000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 3838,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165523000011/pltr-20221231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2023-12",
+        "value": 3735,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165524000022/pltr-20231231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2024-12",
+        "value": 3936,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165525000022/pltr-20241231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2025-12",
+        "value": 4429,
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Revenue rose 56% in 2025 while full-time staff rose 12.5% to 4,429; the filing ties growth to AIP demand, not to AI doing internal engineering.",
+      "source": "Palantir 2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+      "date": "2026-02-17"
+    }
+  ]
+}

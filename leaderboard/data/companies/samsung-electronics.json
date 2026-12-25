@@ -1,0 +1,121 @@
+{
+  "id": "samsung-electronics",
+  "name": "Samsung Electronics",
+  "url": "https://www.samsung.com",
+  "listed": true,
+  "ticker": "005930",
+  "exchange": "KRX",
+  "hq": "Suwon, South Korea",
+  "region": "Asia",
+  "founded": "1969",
+  "founders": "Lee Byung-chul (Samsung Group)",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Samsung makes HBM memory and other chips that AI systems run on, and its foundry taped out a flagship mobile CPU using Synopsys' AI design optimizer in 2024. That is a customer using AI design tools, not a closed loop. Sales rose from KRW 258.9T (2023) to 333.6T (2025) while global headcount slipped from 267,860 to 259,149, per its sustainability report, so revenue per employee is rising, mostly on memory pricing.",
+    "missing": "Disclosure of how much of a Samsung chip or process was designed by AI, and whether that work feeds its own AI.",
+    "watch_for": "Q4 2026 results (late January 2027) and the next sustainability report headcount table."
+  },
+  "one_liner": "Memory, foundry and devices; used Synopsys DSO.ai on a production mobile CPU tapeout. Sales up 29% 2023-25 as staff fell 3%.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 234797000000,
+      "date": "2025-12",
+      "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+      "grade": "B",
+      "note": "KRW 333.6T consolidated sales converted at ECB annual average (~1420.8 KRW/USD)"
+    },
+    "headcount": {
+      "value": 259149,
+      "date": "2025-12",
+      "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+      "grade": "B",
+      "note": "Global employees, Sustainability Report 2026 data table"
+    },
+    "market_cap_usd": {
+      "value": 864410000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/samsung/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 68.0,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/005930.KS/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2023-12",
+        "value": 198133000000,
+        "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+        "grade": "B",
+        "note": "KRW 258.9T consolidated sales converted at ECB annual average (~1306.7 KRW/USD)"
+      },
+      {
+        "date": "2024-12",
+        "value": 220747000000,
+        "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+        "grade": "B",
+        "note": "KRW 300.9T consolidated sales converted at ECB annual average (~1363.1 KRW/USD)"
+      },
+      {
+        "date": "2025-12",
+        "value": 234797000000,
+        "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+        "grade": "B",
+        "note": "KRW 333.6T consolidated sales converted at ECB annual average (~1420.8 KRW/USD)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2023-12",
+        "value": 267860,
+        "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+        "grade": "B",
+        "note": "Global employees, Sustainability Report 2026 data table"
+      },
+      {
+        "date": "2024-12",
+        "value": 262647,
+        "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+        "grade": "B",
+        "note": "Global employees, Sustainability Report 2026 data table"
+      },
+      {
+        "date": "2025-12",
+        "value": 259149,
+        "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+        "grade": "B",
+        "note": "Global employees, Sustainability Report 2026 data table"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Production tapeout of a high-performance mobile SoC CPU on Samsung Foundry GAA using Synopsys DSO.ai.",
+      "source": "Synopsys press release",
+      "url": "https://news.synopsys.com/2024-05-02-Synopsys-and-Samsung-Electronics-Collaborate-to-Achieve-First-Production-Tapeout-of-Flagship-Mobile-CPU-with-Leading-Performance-on-Samsung-Foundrys-GAA-Process",
+      "date": "2024-05-02"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "Sales grew 29% from 2023 to 2025 with headcount down 3%; the swing tracks the memory cycle, not an AI-built product.",
+      "source": "Samsung Sustainability Report 2026",
+      "url": "https://www.samsung.com/global/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+      "date": "2026-07-09"
+    }
+  ]
+}

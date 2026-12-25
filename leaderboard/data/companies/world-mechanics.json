@@ -1,0 +1,39 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "world-mechanics",
+  "name": "World Mechanics",
+  "region": "US",
+  "founded": "2026",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Robotics",
+  "one_liner": "New PBC lab building interpretability tools for robot and self-driving models; $30M a16z pre-seed, no product shown.",
+  "rsi_note": {
+    "verdict": "World Mechanics launched in December 2026 to make physical-AI models (robots, cars, factory machines) interpretable. Tools like this could one day let labs debug and improve robot policies faster, but today it is an evals-style supplier with no product or results public. Not RSI.",
+    "missing": "Any published interpretability result on a real robot model.",
+    "watch_for": "First research release or a robot lab naming it as a partner."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 30000000,
+      "date": "2026-12-09",
+      "url": "https://cryptobriefing.com/world-mechanics-30m-physical-ai-interpretability/",
+      "grade": "C",
+      "note": "Pre-seed led by a16z; one record lists the amount as undisclosed"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Public benefit corp calling itself a frontier research lab for interpretability of physical-AI models.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/180490-world-mechanics-launches-with-30m-to-make-physical-ai-interpretable/",
+      "date": "2026-12-09"
+    }
+  ]
+}

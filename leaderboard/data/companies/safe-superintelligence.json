@@ -1,0 +1,97 @@
+{
+  "id": "safe-superintelligence",
+  "name": "Safe Superintelligence",
+  "founders": "Ilya Sutskever (ex-OpenAI chief scientist), Daniel Gross (ex-Apple AI, left 2025), Daniel Levy (ex-OpenAI)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "one_liner": "About $8B raised and a $32B valuation, but no product, no published research and no public model as of December 2026.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 8000000000,
+      "date": "2026-08-14",
+      "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-ilya-sutskever-ssi-first-model-2026-08-14",
+      "grade": "D",
+      "note": "Estimate including a reported ~$5B Nvidia investment; Sutskever said $3B in Nov 2025"
+    },
+    "valuation_usd": {
+      "value": 32000000000,
+      "date": "2025-04",
+      "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-ilya-sutskever-ssi-financial-breakdown-2026-06-06",
+      "grade": "C",
+      "note": "Last priced valuation; reported unchanged through Sep 2026"
+    },
+    "headcount": {
+      "value": 50,
+      "date": "2026",
+      "url": "https://moneywise.com/news/top-stories/nvidia-ssi-ai-startup-sutskever-investment-valuation",
+      "grade": "D"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "A rumored August 2026 model launch did not happen; no public model, product or research by December 2026.",
+      "source": "StartupHub",
+      "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-ilya-sutskever-ssi-first-model-2026-08-14",
+      "date": "2026-08-14"
+    }
+  ],
+  "listed": false,
+  "url": "https://ssi.inc",
+  "hq": "Palo Alto, US and Tel Aviv, Israel",
+  "region": "US",
+  "founded": "2024",
+  "domain": "Foundation models",
+  "lists": [
+    "Forbes AI 50 2026"
+  ],
+  "series": {
+    "headcount": [
+      {
+        "date": "2025-03",
+        "value": 20,
+        "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
+        "grade": "C",
+        "note": "About 20"
+      },
+      {
+        "date": "2025-07",
+        "value": 50,
+        "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
+        "grade": "C"
+      }
+    ],
+    "funding_usd": [
+      {
+        "date": "2024-09",
+        "value": 1000000000,
+        "url": "https://en.wikipedia.org/wiki/Safe_Superintelligence_Inc.",
+        "grade": "C",
+        "note": "$1B at $5B"
+      },
+      {
+        "date": "2025-11",
+        "value": 3000000000,
+        "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-ilya-sutskever-ssi-first-model-2026-08-14",
+        "grade": "C",
+        "note": "Sutskever said $3B raised in total"
+      },
+      {
+        "date": "2026-08",
+        "value": 8000000000,
+        "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-ilya-sutskever-ssi-first-model-2026-08-14",
+        "grade": "D",
+        "note": "Estimate including the planned ~$5B Nvidia investment (Jul 2026)"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Safe Superintelligence is Ilya Sutskever's lab, set up to build superintelligence directly, skipping products. It has raised about $8B but has released no model, product or research paper, so there is nothing public to judge. Its place here rests on pedigree and capital, not evidence.",
+    "missing": "Any public model, paper or description of how its research is done would give it a first piece of evidence.",
+    "watch_for": "Its first model or paper, expected after the Nvidia compute deal of July 2026."
+  }
+}

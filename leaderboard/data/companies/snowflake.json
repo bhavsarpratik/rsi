@@ -1,0 +1,137 @@
+{
+  "id": "snowflake",
+  "name": "Snowflake",
+  "url": "https://www.snowflake.com",
+  "listed": true,
+  "ticker": "SNOW",
+  "exchange": "NYSE",
+  "hq": "Bozeman, USA",
+  "region": "US",
+  "founded": "2012",
+  "founders": "Benoit Dageville, Thierry Cruanes (ex-Oracle), Marcin Zukowski",
+  "category": "Enterprise software",
+  "target": "product",
+  "domain": "Data & evals",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Snowflake sells the data warehouse many companies feed into AI, plus its own AI features (Cortex). Revenue per employee rose from about $0.31M to $0.52M between fiscal 2022 and 2026 as revenue grew faster than its 9,060-person headcount, per its 10-Ks. That is classic software scale, not AI improving itself.",
+    "missing": "Evidence that AI agents build Snowflake's own product with flat headcount.",
+    "watch_for": "The fiscal 2027 10-K (March 2027)."
+  },
+  "one_liner": "Cloud data platform adding AI agents; revenue per head up from $0.31M (FY22) to $0.52M (FY26) as growth outpaced hiring.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 5957113000,
+      "date": "2026-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 9060,
+      "date": "2026-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 105030000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/snowflake/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": 31.0,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/SNOW/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-01",
+        "value": 1219327000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014722000023/snow-20220131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-01",
+        "value": 2065659000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014723000030/snow-20230131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-01",
+        "value": 2806489000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014724000101/snow-20240131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-01",
+        "value": 3626396000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014725000052/snow-20250131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-01",
+        "value": 4683946000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-10",
+        "value": 5957113000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-01",
+        "value": 3992,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014722000023/snow-20220131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-01",
+        "value": 5884,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014723000030/snow-20230131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-01",
+        "value": 7004,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014724000101/snow-20240131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-01",
+        "value": 7834,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014725000052/snow-20250131.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-01",
+        "value": 9060,
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount grew 16% to 9,060 in fiscal 2026 while revenue grew 29%; operating leverage, not an AI loop.",
+      "source": "Snowflake FY2026 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+      "date": "2026-03-20"
+    }
+  ]
+}

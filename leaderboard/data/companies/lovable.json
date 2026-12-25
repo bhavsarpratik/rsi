@@ -1,0 +1,143 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "lovable",
+  "name": "Lovable",
+  "url": "https://lovable.dev",
+  "hq": "Stockholm, Sweden",
+  "region": "Europe",
+  "founded": "2023",
+  "founders": "Anton Osika, Fabian Hedin (gpt-engineer open-source project)",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Lovable sells an app builder where users describe software and an AI agent writes it. The loop is a product loop: user prompts and outcomes shape the product and prompts, but Lovable runs on third-party models and has published nothing showing its own agent builds Lovable or feeds a model it trains. It is the clearest case of AI-driven revenue per head (about $2.7M ARR per employee in Feb 2026), not of recursive self-improvement.",
+    "missing": "A dated, specific figure for how much of Lovable's own codebase its agent writes, or evidence of an in-house model trained on its usage data.",
+    "watch_for": "Whether Lovable confirms the $1B ARR pace and discloses headcount after its planned growth to about 450 people."
+  },
+  "one_liner": "App builder at ~$400M ARR with 146 staff (Feb 2026); a product loop on third-party models, no public data on AI writing its own code.",
+  "metrics": {
+    "valuation_usd": {
+      "value": 13300000000,
+      "date": "2026-08",
+      "url": "https://aimagazine.com/news/lovable-europes-vibe-coding-platform-crosses-us-600m-arr",
+      "grade": "C",
+      "note": "$400M Series C led by Menlo Ventures and EQT"
+    },
+    "funding_usd": {
+      "value": 950000000,
+      "date": "2026-08",
+      "url": "https://aimagazine.com/news/lovable-europes-vibe-coding-platform-crosses-us-600m-arr",
+      "grade": "C",
+      "note": "Total raised 'past' $950M after Series C"
+    },
+    "arr_usd": {
+      "value": 400000000,
+      "date": "2026-02",
+      "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+      "grade": "C",
+      "note": "Company-confirmed; AI Magazine says tracking toward ~$600M by end of Aug 2026"
+    },
+    "headcount": {
+      "value": 146,
+      "date": "2026-02",
+      "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+      "grade": "C",
+      "note": "Full-time, per CRO; ~70 open roles; plan to reach ~450 in 2026"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2024-12",
+        "value": 4000000,
+        "url": "https://aimagazine.com/news/lovable-europes-vibe-coding-platform-crosses-us-600m-arr",
+        "grade": "C",
+        "note": "Four weeks after Nov 2024 launch"
+      },
+      {
+        "date": "2025-06",
+        "value": 75000000,
+        "url": "https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone",
+        "grade": "C"
+      },
+      {
+        "date": "2025-07",
+        "value": 100000000,
+        "url": "https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone",
+        "grade": "C"
+      },
+      {
+        "date": "2025-11",
+        "value": 200000000,
+        "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-01",
+        "value": 300000000,
+        "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-02",
+        "value": 400000000,
+        "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-08",
+        "value": 600000000,
+        "url": "https://aimagazine.com/news/lovable-europes-vibe-coding-platform-crosses-us-600m-arr",
+        "grade": "D",
+        "note": "'Tracking toward' figure, not a confirmed milestone"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-07",
+        "value": 45,
+        "url": "https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone",
+        "grade": "C",
+        "note": "Full-time"
+      },
+      {
+        "date": "2026-02",
+        "value": 146,
+        "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+        "grade": "C",
+        "note": "Full-time"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Added $100M ARR in a single month (Feb 2026) with 146 full-time staff, about $2.7M ARR per employee.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/",
+      "date": "2026-03-11"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Lovable's agent-built-app product is publicly released; Lovable-built apps get 900M+ visits a month per the company.",
+      "source": "AI Magazine",
+      "url": "https://aimagazine.com/news/lovable-europes-vibe-coding-platform-crosses-us-600m-arr",
+      "date": "2026-10-29"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "ARR is volatile and self-reported: Lovable lost $1.5M ARR in one day after a pricing-tier change; no figure on AI-written internal code.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone",
+      "date": "2025-07-23"
+    }
+  ]
+}

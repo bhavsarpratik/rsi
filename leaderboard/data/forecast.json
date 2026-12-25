@@ -1,0 +1,1095 @@
+{
+  "as_of": "2026-12-20",
+  "indicators": [
+    {
+      "id": "metr_horizon",
+      "name": "Longest task the best AI agent finishes half the time (METR 50% time horizon)",
+      "unit": "hours of skilled-human work",
+      "org": "METR",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2024-05-13",
+          "value": 0.12,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "GPT-4o; 95% CI 0.1-0.2 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2024-12-05",
+          "value": 0.59,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "o1; 95% CI 0.3-1.1 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2025-08-07",
+          "value": 3.01,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "GPT-5; 95% CI 1.6-5.6 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2025-11-24",
+          "value": 4.59,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Opus 4.5; 95% CI 2.4-8.5 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-02-05",
+          "value": 6.4,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Opus 4.6; 95% CI 3.2-12.2 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-04-16",
+          "value": 8.38,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Opus 4.7; 95% CI 4.3-15.6 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-04-23",
+          "value": 11.07,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "GPT-5.5; 95% CI 6.1-18.6 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-05-28",
+          "value": 11.84,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Opus 4.8; 95% CI 6.1-21.1 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-06-09",
+          "value": 15.58,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Fable 5; 95% CI 8.9-32.3 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-07-24",
+          "value": 19.91,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Opus 5; 95% CI 9.4-86.2 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 30.21,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "Claude Fable 5.1; 95% CI 12.0-307.7 h (TH1.1+TH2 pooled)"
+        },
+        {
+          "date": "2026-09-03",
+          "value": 40.27,
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "grade": "A",
+          "note": "GPT-6 Astra; 95% CI 13.2-2645.0 h (TH1.1+TH2 pooled)"
+        }
+      ],
+      "fit": {
+        "doubling_months": 3.61,
+        "doubling_months_ci95": [
+          2.08,
+          4.94
+        ],
+        "from": "2024-05-13",
+        "to": "2026-09-03",
+        "r_squared": 0.986,
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+      },
+      "milestones": [
+        {
+          "value": 40,
+          "label": "One work week (40 h)"
+        },
+        {
+          "value": 174,
+          "label": "One work month (~174 h); Wildeford trend median May 2027"
+        },
+        {
+          "value": 200,
+          "label": "Longest task METR can score; naive trend hits it ~Jul 2027"
+        },
+        {
+          "value": 2000,
+          "label": "One work year (~2,000 h)"
+        }
+      ],
+      "caveat": "Measures how long a software/research task (timed by human experts) an agent can finish at 50% reliability on METR's suite; recent points have enormous upper CIs (GPT-6 Astra 13-2,645 h) and it does not measure open-ended research judgment."
+    },
+    {
+      "id": "metr_horizon_th11",
+      "name": "METR 50% time horizon, original task suite (history back to 2023)",
+      "unit": "hours",
+      "org": "METR",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2023-03-14",
+          "value": 0.066,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "gpt_4; 95% CI 0.03-0.13 h (TH1.1 suite)"
+        },
+        {
+          "date": "2023-11-06",
+          "value": 0.067,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "gpt_4_1106_inspect; 95% CI 0.03-0.14 h (TH1.1 suite)"
+        },
+        {
+          "date": "2024-05-13",
+          "value": 0.117,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "gpt_4o_inspect; 95% CI 0.07-0.22 h (TH1.1 suite)"
+        },
+        {
+          "date": "2024-06-20",
+          "value": 0.19,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "claude_3_5_sonnet_20240620_inspect; 95% CI 0.09-0.37 h (TH1.1 suite)"
+        },
+        {
+          "date": "2024-09-12",
+          "value": 0.339,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "o1_preview; 95% CI 0.2-0.56 h (TH1.1 suite)"
+        },
+        {
+          "date": "2024-10-22",
+          "value": 0.342,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "claude_3_5_sonnet_20241022_inspect; 95% CI 0.17-0.68 h (TH1.1 suite)"
+        },
+        {
+          "date": "2024-12-05",
+          "value": 0.647,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "o1_inspect; 95% CI 0.35-1.08 h (TH1.1 suite)"
+        },
+        {
+          "date": "2025-02-24",
+          "value": 1.006,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "claude_3_7_sonnet_inspect; 95% CI 0.55-1.74 h (TH1.1 suite)"
+        },
+        {
+          "date": "2025-04-16",
+          "value": 1.996,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "o3_inspect; 95% CI 1.24-3.18 h (TH1.1 suite)"
+        },
+        {
+          "date": "2025-08-07",
+          "value": 3.384,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "gpt_5_2025_08_07_inspect; 95% CI 1.88-6.76 h (TH1.1 suite)"
+        },
+        {
+          "date": "2025-11-18",
+          "value": 3.739,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "gemini_3_pro; 95% CI 2.33-6.32 h (TH1.1 suite)"
+        },
+        {
+          "date": "2025-11-24",
+          "value": 4.883,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "claude_opus_4_5_inspect; 95% CI 2.7-10.4 h (TH1.1 suite)"
+        },
+        {
+          "date": "2025-12-11",
+          "value": 5.871,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "gpt_5_2; 95% CI 3.3-13.59 h (TH1.1 suite)"
+        },
+        {
+          "date": "2026-02-05",
+          "value": 11.98,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "claude_opus_4_6_inspect; 95% CI 5.28-60.56 h (TH1.1 suite)"
+        },
+        {
+          "date": "2026-04-07",
+          "value": 17.413,
+          "url": "https://metr.org/time-horizons/",
+          "grade": "A",
+          "note": "claude_mythos_preview_early_inspect; 95% CI 8.48-55.07 h (TH1.1 suite)"
+        }
+      ],
+      "fit": {
+        "doubling_days_from_2023": 128.7,
+        "doubling_days_ci": [
+          104.4,
+          158.0
+        ],
+        "url": "https://metr.org/time-horizons/"
+      },
+      "milestones": [
+        {
+          "value": 8,
+          "label": "One work day (8 h)"
+        },
+        {
+          "value": 40,
+          "label": "One work week (40 h)"
+        }
+      ],
+      "caveat": "Older TH1.1 suite saturates around 16-30 h (longest task 30 h), so METR stopped extending it after Claude Mythos Preview (Apr 2026); values differ from the pooled suite for the same model (e.g. Opus 4.6: 12.0 h here vs 6.4 h pooled)."
+    },
+    {
+      "id": "eci_frontier",
+      "name": "Best AI model's general capability score (Epoch Capabilities Index, frontier record)",
+      "unit": "ECI points",
+      "org": "Epoch AI",
+      "scale": "linear",
+      "points": [
+        {
+          "date": "2023-03-14",
+          "value": 121.57,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-4 (Mar 2023) (OpenAI) sets new frontier; 90% CI 117.75-124.99"
+        },
+        {
+          "date": "2024-01-25",
+          "value": 124.84,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-4 Turbo (Nov 2023) (OpenAI) sets new frontier; 90% CI 121.64-127.83"
+        },
+        {
+          "date": "2024-02-29",
+          "value": 125.68,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Claude 3 Opus (Anthropic) sets new frontier; 90% CI 122.83-128.3"
+        },
+        {
+          "date": "2024-04-09",
+          "value": 125.9,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-4 Turbo (Apr 2024) (OpenAI) sets new frontier; 90% CI 122.89-128.65"
+        },
+        {
+          "date": "2024-05-13",
+          "value": 128.13,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-4o (May 2024) (OpenAI) sets new frontier; 90% CI 125.37-130.6"
+        },
+        {
+          "date": "2024-06-20",
+          "value": 130.0,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Claude 3.5 Sonnet (Anthropic) sets new frontier; calibration anchor"
+        },
+        {
+          "date": "2024-09-12",
+          "value": 135.43,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "o1-mini (OpenAI) sets new frontier; 90% CI 133.31-137.4"
+        },
+        {
+          "date": "2024-12-17",
+          "value": 141.27,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "o1 (OpenAI) sets new frontier; 90% CI 139.65-142.86"
+        },
+        {
+          "date": "2025-03-31",
+          "value": 144.09,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Gemini 2.5 Pro (Mar 2025) (Google DeepMind) sets new frontier; 90% CI 142.18-146.0"
+        },
+        {
+          "date": "2025-04-16",
+          "value": 147.01,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "o3 (OpenAI) sets new frontier; 90% CI 145.53-148.46"
+        },
+        {
+          "date": "2025-06-10",
+          "value": 147.38,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "o3-pro (OpenAI) sets new frontier; 90% CI 145.51-149.29"
+        },
+        {
+          "date": "2025-08-07",
+          "value": 150.0,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-5 (OpenAI) sets new frontier; calibration anchor"
+        },
+        {
+          "date": "2025-10-07",
+          "value": 151.34,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-5 Pro (OpenAI) sets new frontier; 90% CI 149.4-153.43"
+        },
+        {
+          "date": "2025-11-18",
+          "value": 152.98,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Gemini 3 Pro (Google DeepMind) sets new frontier; 90% CI 151.38-154.62"
+        },
+        {
+          "date": "2025-12-11",
+          "value": 157.36,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-5.2 Pro (OpenAI) sets new frontier; 90% CI 155.17-159.72"
+        },
+        {
+          "date": "2026-03-05",
+          "value": 160.32,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-5.4 Pro (OpenAI) sets new frontier; 90% CI 158.03-162.96"
+        },
+        {
+          "date": "2026-04-23",
+          "value": 162.83,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-5.5 Pro (OpenAI) sets new frontier; 90% CI 160.3-165.78"
+        },
+        {
+          "date": "2026-06-09",
+          "value": 164.02,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Claude Fable 5 (Anthropic) sets new frontier; 90% CI 161.74-166.6"
+        },
+        {
+          "date": "2026-07-24",
+          "value": 164.4,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Claude Opus 5 (Anthropic) sets new frontier; 90% CI 162.04-167.08"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 166.36,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Claude Fable 5.1 (Anthropic) sets new frontier; 90% CI 163.81-169.15"
+        },
+        {
+          "date": "2026-09-03",
+          "value": 169.14,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-6 Astra (OpenAI) sets new frontier; 90% CI 166.38-172.22"
+        },
+        {
+          "date": "2026-11-09",
+          "value": 172.51,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Claude Fable 5.2 (Anthropic) sets new frontier; 90% CI 169.33-176.05"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 174.7,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "GPT-6.3 Astra (OpenAI) sets new frontier; 90% CI 171.04-178.85"
+        }
+      ],
+      "fit": {
+        "points_per_year_since_sep_2024": 14,
+        "note": "Epoch baseline ~14 pts/yr since late 2024; FRI linear fit to 17 frontier models since Sep 2024 ~17 pts/yr; METR refit 16.3 pts/yr before Oct 2025 vs 17.5 after (slope ratio 1.08, 95% CI 0.96-1.38)",
+        "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+      },
+      "milestones": [
+        {
+          "value": 204.7,
+          "label": "'Fast year' (FRI): +30 points in 12 months from today's 174.7"
+        },
+        {
+          "value": 189,
+          "label": "Straight-line trend (~14 pts/yr) by end of 2027"
+        }
+      ],
+      "caveat": "A benchmark-stitched general capability score; Epoch re-fits it as new benchmarks arrive (GPT-6.2 Astra moved from 174.6 in the Nov 18 snapshot to 170.9 now), and it says nothing directly about who did the R&D."
+    },
+    {
+      "id": "anthropic_rd_index",
+      "name": "Share of Anthropic's AI R&D work led end-to-end by Claude (R&D Automation Index, AL4+)",
+      "unit": "% of R&D tasks",
+      "org": "Anthropic",
+      "scale": "linear",
+      "points": [
+        {
+          "date": "2026-02-01",
+          "value": 1,
+          "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+          "grade": "C",
+          "note": "Reported as 'under 1%' in Feb 2026 (plotted at the 1% ceiling); METR's appendix quotes Anthropic as 'near zero in January'."
+        },
+        {
+          "date": "2026-08-01",
+          "value": 26,
+          "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+          "grade": "C",
+          "note": "26% 'leads' (AL4) as of Aug 2026; >90% at AL3 'collaborates' or above; no subset at AL5 (fully autonomous). ~15,000 tasks from July 2026 work records, rated largely by a Claude judge (59% exact agreement with humans). Published Sep 2026."
+        }
+      ],
+      "milestones": [
+        {
+          "value": 50,
+          "label": "AI leads half of R&D"
+        },
+        {
+          "value": 80,
+          "label": "Anthropic staff poll median for AI share of frontier-model work by end-2027 (Aug 2026)"
+        }
+      ],
+      "caveat": "Self-measured, unaudited prototype with only two data points; 'leads' means Claude completes the task end-to-end under human supervision, not autonomous research."
+    },
+    {
+      "id": "openai_agent_workdays",
+      "name": "OpenAI: agent workdays per researcher per day",
+      "unit": "agent workdays (8 agent-hours each) per researcher per calendar day",
+      "org": "OpenAI",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2026-05-15",
+          "value": 0.5,
+          "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+          "grade": "C",
+          "note": "Start of OpenAI's charted series (May 2026 per FRI summary of OpenAI's Nov 18 post; OpenAI's text gives only '0.5')."
+        },
+        {
+          "date": "2026-10-15",
+          "value": 5.7,
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "grade": "C",
+          "note": "Oct 2026, 'an elevenfold increase'. Pretraining ~8.2, posttraining ~7.8, scaling/infra ~4.2 (secondary). Counts interactive use; may miss automated runs."
+        }
+      ],
+      "milestones": [
+        {
+          "value": 10,
+          "label": "10 agent workdays per researcher per day"
+        },
+        {
+          "value": 100,
+          "label": "100x: each researcher directs a 100-agent team"
+        }
+      ],
+      "caveat": "Measures wall-clock agent effort, not capability or output quality; OpenAI notes it ignores model and price changes."
+    },
+    {
+      "id": "openai_agent_vs_human",
+      "name": "OpenAI: agent workdays per human workday across the research org",
+      "unit": "ratio",
+      "org": "OpenAI",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2026-06-30",
+          "value": 1.0,
+          "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+          "grade": "C",
+          "note": "Parity crossing: 'Before June 2026, total agent runtime ... was still below that of total human labor.' Date approximate."
+        },
+        {
+          "date": "2026-08-15",
+          "value": 3.1,
+          "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+          "grade": "C",
+          "note": "Mid-August 2026; OpenAI declared its 'automated research intern' goal met (Sep 6, 2026)."
+        }
+      ],
+      "milestones": [
+        {
+          "value": 10,
+          "label": "Agents supply 10x human research labor"
+        }
+      ],
+      "caveat": "Different definition from the per-researcher series above; runtime is not research output."
+    },
+    {
+      "id": "openai_agent_spend",
+      "name": "OpenAI: agent spend per researcher per day (API list prices)",
+      "unit": "USD per day",
+      "org": "OpenAI",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2026-08-15",
+          "value": 600,
+          "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+          "grade": "C",
+          "note": "Median, mid-Aug: 'more than $600'. 90th percentile 'more than $7,000'."
+        },
+        {
+          "date": "2026-09-15",
+          "value": 1500,
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "grade": "C",
+          "note": "Median, September. 90th percentile $11,000. An Aug 21 harness change depressed recorded spend until reverted from Sep 10."
+        },
+        {
+          "date": "2026-10-15",
+          "value": 2400,
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "grade": "C",
+          "note": "Median, October (+62%). 90th percentile $23,000."
+        }
+      ],
+      "series_p90": [
+        {
+          "date": "2026-08-15",
+          "value": 7000,
+          "url": "https://openai.com/index/research-acceleration-view-inside-openai/",
+          "grade": "C"
+        },
+        {
+          "date": "2026-09-15",
+          "value": 11000,
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "grade": "C"
+        },
+        {
+          "date": "2026-10-15",
+          "value": 23000,
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "grade": "C"
+        }
+      ],
+      "milestones": [
+        {
+          "value": 1000,
+          "label": "~$250k/yr: roughly a researcher's cash salary"
+        },
+        {
+          "value": 10000,
+          "label": "$10k/day median"
+        }
+      ],
+      "caveat": "List-price value of tokens, not OpenAI's actual cost; the August point is understated by a logging change."
+    },
+    {
+      "id": "ai_code_share",
+      "name": "Share of code written by AI at big labs and tech companies",
+      "unit": "% of code",
+      "org": "Anthropic, Google, Microsoft",
+      "scale": "linear",
+      "points": [
+        {
+          "date": "2024-10-29",
+          "value": 25,
+          "url": "https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2024/",
+          "grade": "C",
+          "note": "Google: 'more than a quarter of all new code at Google is generated by AI, then reviewed and accepted by engineers' (Q3 2024 earnings)."
+        },
+        {
+          "date": "2025-04-29",
+          "value": 30,
+          "url": "https://www.cnbc.com/2025/04/29/satya-nadella-says-as-much-as-30percent-of-microsoft-code-is-written-by-ai.html",
+          "grade": "D",
+          "note": "Microsoft: Nadella, 'maybe 20%, 30% of the code that is inside of our repos' (LlamaCon). Upper bound plotted. Zuckerberg gave no Meta figure, predicting ~half within a year."
+        },
+        {
+          "date": "2026-01-28",
+          "value": 100,
+          "url": "https://x.com/_NathanCalvin/status/2049483212213121315",
+          "grade": "D",
+          "note": "Anthropic: Claude Code lead Boris Cherny, 'pretty much 100%' of code inside Anthropic AI-generated (as quoted by Axios; date approximate, late Jan 2026)."
+        },
+        {
+          "date": "2026-09-30",
+          "value": 90,
+          "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+          "grade": "C",
+          "note": "Anthropic S-1 (Sep 2026): 'over 90% of contributions to the codebase written by Claude'; per-engineer code volume >45x 2024 (via FRI)."
+        },
+        {
+          "date": "2026-10-13",
+          "value": 75,
+          "url": "https://forecastingresearch.org/research/recursive-self-improvement",
+          "grade": "C",
+          "note": "Google DeepMind: most production code '>75% AI-written' (Gemini 4 Argon report, undated; plotted at that model's release). Fully delegated PRs 11.9% in Sep 2026."
+        }
+      ],
+      "milestones": [
+        {
+          "value": 50,
+          "label": "Half of code AI-written"
+        },
+        {
+          "value": 90,
+          "label": "90% AI-written"
+        }
+      ],
+      "caveat": "Definitions differ by company (accepted suggestions vs commits vs contributions) and all are self-reported; code share says little about who decides what to build.",
+      "trend": false
+    },
+    {
+      "id": "max_parallel_agents",
+      "name": "Largest disclosed number of AI agents working at once",
+      "unit": "concurrent agents",
+      "org": "Cursor, Anthropic, OpenAI",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2026-01-14",
+          "value": 100,
+          "url": "https://cursor.com/blog/scaling-agents",
+          "grade": "C",
+          "note": "Cursor: 'hundreds of concurrent agents on a single project' (browser build). 100 plotted as a floor."
+        },
+        {
+          "date": "2026-02-05",
+          "value": 16,
+          "url": "https://www.anthropic.com/engineering/building-c-compiler",
+          "grade": "C",
+          "note": "Anthropic: 16 parallel Claude agents wrote a Rust C compiler (single project, not a platform count)."
+        },
+        {
+          "date": "2026-08-01",
+          "value": 30000,
+          "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+          "grade": "C",
+          "note": "Anthropic: ~30,000 agents doing research and engineering work at any one time on its most-used internal platform (Aug 2026; published Sep 2026)."
+        },
+        {
+          "date": "2026-09-08",
+          "value": 10000,
+          "url": "https://openai.com/index/navier-stokes-solution/",
+          "grade": "C",
+          "note": "OpenAI: 'on the order of 10,000 concurrent agents' on one math problem (Navier-Stokes), 130B output tokens, 88 h; credit for the result is disputed."
+        }
+      ],
+      "milestones": [
+        {
+          "value": 100000,
+          "label": "100,000 concurrent agents"
+        },
+        {
+          "value": 1000000,
+          "label": "1 million concurrent agents"
+        }
+      ],
+      "caveat": "Mixes single-project swarms with whole-platform counts; concurrency is a scale signal, not evidence the agents do useful research.",
+      "trend": false
+    },
+    {
+      "id": "frontier_compute",
+      "name": "Training compute of the largest AI models",
+      "unit": "FLOP",
+      "org": "Epoch AI",
+      "scale": "log",
+      "points": [
+        {
+          "date": "2023-03-15",
+          "value": 2.1e+25,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "GPT-4 (Mar 2023) (OpenAI); Epoch confidence: Likely; new record"
+        },
+        {
+          "date": "2023-12-06",
+          "value": 5.0000000001e+25,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "Gemini 1.0 Ultra (Google DeepMind); Epoch confidence: Speculative; new record"
+        },
+        {
+          "date": "2024-06-20",
+          "value": 2.700000000000001e+25,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "Claude 3.5 Sonnet (Anthropic); Epoch confidence: Speculative"
+        },
+        {
+          "date": "2024-07-23",
+          "value": 3.8e+25,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "Llama 3.1-405B (Meta AI); Epoch confidence: Confident"
+        },
+        {
+          "date": "2025-02-17",
+          "value": 3.5e+26,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "Grok 3 (xAI); Epoch confidence: Likely; new record"
+        },
+        {
+          "date": "2025-02-27",
+          "value": 3.8e+26,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "GPT-4.5 (OpenAI); Epoch confidence: Likely; new record"
+        },
+        {
+          "date": "2025-07-09",
+          "value": 5.0000000000001e+26,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "Grok 4 (xAI); Epoch confidence: Speculative; new record"
+        },
+        {
+          "date": "2025-08-07",
+          "value": 6.6e+25,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "GPT-5 (OpenAI); Epoch confidence: Speculative"
+        },
+        {
+          "date": "2026-09-03",
+          "value": 9.4e+26,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "A",
+          "note": "GPT-6 Astra (OpenAI); Epoch confidence: Likely; new record"
+        }
+      ],
+      "milestones": [
+        {
+          "value": 1e+27,
+          "label": "First 10^27 FLOP training run"
+        },
+        {
+          "value": 1e+28,
+          "label": "10^28 FLOP"
+        }
+      ],
+      "caveat": "Epoch estimates from hardware and timing (most frontier labs disclose nothing; Anthropic and Google 2025-26 models have no estimate), and compute measures inputs, not AI-driven R&D."
+    },
+    {
+      "id": "months_per_10_eci",
+      "name": "Months for the AI frontier to gain 10 capability points (ECI)",
+      "unit": "months",
+      "org": "Epoch AI (derived)",
+      "scale": "linear",
+      "points": [
+        {
+          "date": "2024-05-13",
+          "value": 14.0,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 128.13 on 2024-05-13; it first reached 118.13 on 2023-03-14"
+        },
+        {
+          "date": "2024-06-20",
+          "value": 15.2,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 130.0 on 2024-06-20; it first reached 120.0 on 2023-03-14"
+        },
+        {
+          "date": "2024-09-12",
+          "value": 6.4,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 135.43 on 2024-09-12; it first reached 125.43 on 2024-02-29"
+        },
+        {
+          "date": "2024-12-17",
+          "value": 3.2,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 141.27 on 2024-12-17; it first reached 131.27 on 2024-09-12"
+        },
+        {
+          "date": "2025-03-31",
+          "value": 6.6,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 144.09 on 2025-03-31; it first reached 134.09 on 2024-09-12"
+        },
+        {
+          "date": "2025-04-16",
+          "value": 3.9,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 147.01 on 2025-04-16; it first reached 137.01 on 2024-12-17"
+        },
+        {
+          "date": "2025-06-10",
+          "value": 5.7,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 147.38 on 2025-06-10; it first reached 137.38 on 2024-12-17"
+        },
+        {
+          "date": "2025-08-07",
+          "value": 7.7,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 150.0 on 2025-08-07; it first reached 140.0 on 2024-12-17"
+        },
+        {
+          "date": "2025-10-07",
+          "value": 6.2,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 151.34 on 2025-10-07; it first reached 141.34 on 2025-03-31"
+        },
+        {
+          "date": "2025-11-18",
+          "value": 7.6,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 152.98 on 2025-11-18; it first reached 142.98 on 2025-03-31"
+        },
+        {
+          "date": "2025-12-11",
+          "value": 6.0,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 157.36 on 2025-12-11; it first reached 147.36 on 2025-06-10"
+        },
+        {
+          "date": "2026-03-05",
+          "value": 4.9,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 160.32 on 2026-03-05; it first reached 150.32 on 2025-10-07"
+        },
+        {
+          "date": "2026-04-23",
+          "value": 5.1,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 162.83 on 2026-04-23; it first reached 152.83 on 2025-11-18"
+        },
+        {
+          "date": "2026-06-09",
+          "value": 5.9,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 164.02 on 2026-06-09; it first reached 154.02 on 2025-12-11"
+        },
+        {
+          "date": "2026-07-24",
+          "value": 7.4,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 164.4 on 2026-07-24; it first reached 154.4 on 2025-12-11"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 8.7,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 166.36 on 2026-09-01; it first reached 156.36 on 2025-12-11"
+        },
+        {
+          "date": "2026-09-03",
+          "value": 6.0,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 169.14 on 2026-09-03; it first reached 159.14 on 2026-03-05"
+        },
+        {
+          "date": "2026-11-09",
+          "value": 6.6,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 172.51 on 2026-11-09; it first reached 162.51 on 2026-04-23"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 3.3,
+          "url": "https://epoch.ai/benchmarks/eci",
+          "grade": "A",
+          "note": "Derived: frontier reached 174.7 on 2026-12-11; it first reached 164.7 on 2026-09-01"
+        }
+      ],
+      "milestones": [
+        {
+          "value": 1.2,
+          "label": "~5x faster than the 2024-26 norm (~6 months): OpenAI 'Critical' self-improvement style threshold"
+        }
+      ],
+      "caveat": "Our derivation from Epoch's frontier records; jumpy because frontier releases are lumpy, and a falling value means faster progress from any cause, not just AI-driven R&D."
+    },
+    {
+      "id": "gen_gap_months",
+      "name": "Months between major model generations (OpenAI, Anthropic, Google)",
+      "unit": "months",
+      "org": "OpenAI, Anthropic, Google",
+      "scale": "linear",
+      "points": [
+        {
+          "date": "2024-03-04",
+          "value": 7.8,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "Anthropic: Claude 2 (2023-07-11) to Claude 3 Opus (2024-03-04); release dates from Epoch"
+        },
+        {
+          "date": "2024-12-11",
+          "value": 12.2,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "Google: Gemini 1.0 Ultra (2023-12-06) to Gemini 2.0 (2024-12-11); release dates from Epoch"
+        },
+        {
+          "date": "2025-05-22",
+          "value": 14.6,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "Anthropic: Claude 3 Opus (2024-03-04) to Claude Opus 4 (2025-05-22); release dates from Epoch"
+        },
+        {
+          "date": "2025-08-07",
+          "value": 28.8,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "OpenAI: GPT-4 (2023-03-14) to GPT-5 (2025-08-07); release dates from Epoch"
+        },
+        {
+          "date": "2025-11-18",
+          "value": 11.2,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "Google: Gemini 2.0 (2024-12-11) to Gemini 3 Pro (2025-11-18); release dates from Epoch"
+        },
+        {
+          "date": "2026-06-09",
+          "value": 12.6,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "Anthropic: Claude Opus 4 (2025-05-22) to Claude Fable 5 (2026-06-09); release dates from Epoch"
+        },
+        {
+          "date": "2026-09-03",
+          "value": 12.9,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "OpenAI: GPT-5 (2025-08-07) to GPT-6 Astra (2026-09-03); release dates from Epoch"
+        },
+        {
+          "date": "2026-10-13",
+          "value": 10.8,
+          "url": "https://epoch.ai/data/notable-ai-models",
+          "grade": "B",
+          "note": "Google: Gemini 3 Pro (2025-11-18) to Gemini 4 Argon (2026-10-13); release dates from Epoch"
+        }
+      ],
+      "milestones": [
+        {
+          "value": 6,
+          "label": "A new major generation every 6 months"
+        }
+      ],
+      "caveat": "Version numbers are marketing choices and point releases now carry much of the progress (Epoch lists 8 Opus/Fable releases from Anthropic in 2026), so this undercounts cadence; compare with the ECI-normalized series."
+    }
+  ],
+  "external_forecasts": [
+    {
+      "name": "OpenAI: automated AI researcher",
+      "claim": "OpenAI targets a fully automated AI researcher by March 2028; it says its interim 'automated research intern' goal was met in Sep 2026.",
+      "date": "2026-09-06",
+      "url": "https://openai.com/index/research-acceleration-view-inside-openai/"
+    },
+    {
+      "name": "AI Futures Project: AI 2027 scenario",
+      "claim": "Superhuman coder March 2027; superhuman AI researcher August 2027.",
+      "date": "2025-04-03",
+      "url": "https://ai-2027.com/"
+    },
+    {
+      "name": "Daniel Kokotajlo (AI Futures Project) update",
+      "claim": "'Let's say May 2027 for SAR median' (superhuman AI researcher); ~50% chance AI does the whole research process by end of 2028 (Sep 2026).",
+      "date": "2026-11-01",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Eli Lifland (AI Futures Project) update",
+      "claim": "Superhuman AI researcher median August 2027; TED-AI median September 2028.",
+      "date": "2026-11-01",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Forecasting Research Institute: 'fast year' review",
+      "claim": "Chance the ECI frontier rises 30+ points within 12 months: 35.8% by end-2027 and 60.5% by end-2030 (LLM ensemble); trend model 12% / 38%. If it happens, 76% chance AI R&D automation caused it.",
+      "date": "2026-11-24",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "METR naive extrapolation",
+      "claim": "At a 3.6-month doubling, the 50% time horizon reaches 200 hours (the longest scorable task) around July 2027; public evidence 'insufficient to rule out drastic AI R&D acceleration in the next couple of years'.",
+      "date": "2026-11-20",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "name": "Wildeford dashboard (trend extrapolation, via FRI)",
+      "claim": "Medians: AL5 (full autonomy) for 90% of tasks Sep 2027; METR 50% horizon of 174 h May 2027; CoBench 85% Apr 2027; OpenAI experiment velocity 10x 2025 by May 2028.",
+      "date": "2026-11-20",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Metaculus (via FRI)",
+      "claim": "Weakly general AI median Aug 2027; general AI median Jun 2030; 88% that an AI-authored paper is accepted at NeurIPS/ICML/ICLR before 2028; Anthropic reaches ASL-4 median Mar 2028.",
+      "date": "2026-11-20",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Prediction markets (via FRI)",
+      "claim": "Kalshi: OpenAI or Anthropic announces RSI by end-2026 / 2027 / 2028 at 18% / 69% / 62% (non-monotonic); Polymarket: 11% by Dec 31, 2026.",
+      "date": "2026-11-20",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Anthropic staff poll",
+      "claim": "Median expectation that AI does 80% of frontier-model work by end-2027 and 95% by end-2030.",
+      "date": "2026-08-01",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Jack Clark (Anthropic)",
+      "claim": "'I now think it's more likely we'll see full RSI become possible in 2027' (Oct 2026); earlier (May 2026) expected that by end-2028 an AI could be told to build a better version of itself and do so autonomously.",
+      "date": "2026-10-01",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "Dario Amodei (Anthropic)",
+      "claim": "Recursive self-improvement 'is starting to happen across the industry'.",
+      "date": "2026-09-01",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    },
+    {
+      "name": "AI Impacts expert survey (ESPAI)",
+      "claim": "Median date for full automation of AI researcher work: 2052.",
+      "date": "2024-12-01",
+      "url": "https://forecastingresearch.org/research/recursive-self-improvement"
+    }
+  ]
+}

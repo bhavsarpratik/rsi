@@ -1,0 +1,67 @@
+{
+  "id": "kilo-code",
+  "name": "Kilo Code",
+  "url": "https://kilo.ai",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Scott Breitenother (CEO; founded Brooklyn Data), Sid Sijbrandij (exec chair; ex-CEO GitLab)",
+  "category": "AI-native product",
+  "target": "product",
+  "domain": "Coding",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Kilo Code is an open-source coding agent that routes to 500+ models and says it processes over 6 trillion tokens a month. The team says it uses Kilo to build Kilo and tracks this on an internal adoption dashboard, but gives no percentage. Product loop on others' models; not RSI.",
+    "missing": "A share of Kilo's own merged code written by Kilo, and any revenue figure.",
+    "watch_for": "A first ARR disclosure or a Series A."
+  },
+  "one_liner": "Open-source coding agent from GitLab's ex-CEO; says it builds Kilo with Kilo, no share given. No revenue disclosed.",
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 8000000,
+      "date": "2025-12-10",
+      "url": "https://blog.kilo.ai/p/kilo-raised-8-million-seed-round",
+      "grade": "B",
+      "note": "Seed led by Cota Capital"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-12",
+        "value": 8000000,
+        "url": "https://blog.kilo.ai/p/kilo-raised-8-million-seed-round",
+        "grade": "B"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Kilo says its team uses Kilo to develop Kilo and measures this with an AI adoption dashboard; no percentage given.",
+      "source": "Kilo",
+      "url": "https://blog.kilo.ai/p/kilo-raised-8-million-seed-round",
+      "date": "2025-12-10"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Kilo Code is a released open-source agent; company says 750K+ downloads and 6T+ tokens a month, #1 on OpenRouter.",
+      "source": "Kilo",
+      "url": "https://blog.kilo.ai/p/kilo-raised-8-million-seed-round",
+      "date": "2025-12-10"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No revenue, paying-customer or retention figures have been disclosed; token volume is not revenue.",
+      "source": "Kilo",
+      "url": "https://blog.kilo.ai/p/kilo-raised-8-million-seed-round",
+      "date": "2025-12-10"
+    }
+  ]
+}

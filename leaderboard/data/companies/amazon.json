@@ -1,0 +1,150 @@
+{
+  "id": "amazon",
+  "name": "Amazon",
+  "url": "https://www.amazon.com",
+  "listed": true,
+  "ticker": "AMZN",
+  "exchange": "NASDAQ",
+  "hq": "Seattle, US",
+  "region": "US",
+  "founded": "1994",
+  "founders": "Jeff Bezos",
+  "category": "Big tech",
+  "target": "product",
+  "domain": "Compute & infra",
+  "lists": [],
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "rsi_note": {
+    "verdict": "Amazon uses AI agents to build its own software and sells the chips and models others train on, but nothing it has disclosed loops back into improving its own AI. The best evidence is Andy Jassy's claim that six engineers using its Kiro coding agent built Bedrock's new inference engine in 76 days, work he says would take 40 people a year. Trainium chips are human-designed custom silicon and Nova models carry no AI-built claim, so this is AI-assisted productivity, not recursive self-improvement.",
+    "missing": "A company-wide figure for AI-written code, or evidence that AI agents design Trainium, its kernels, or Nova models.",
+    "watch_for": "Jassy's April 2027 shareholder letter and whether it quantifies agent-built software or AI-designed Trainium work."
+  },
+  "one_liner": "Six engineers with the Kiro agent built Bedrock's inference engine in 76 days, Jassy says; no loop back into Amazon's own AI.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 797460000000,
+      "date": "2026-09",
+      "url": "https://stockanalysis.com/stocks/amzn/revenue/",
+      "grade": "B",
+      "note": "TTM to Sep 30, 2026 from 10-K/10-Q, via stockanalysis.com"
+    },
+    "headcount": {
+      "value": 1576000,
+      "date": "2025-12",
+      "url": "https://stockanalysis.com/stocks/amzn/employees/",
+      "grade": "B",
+      "note": "Dec 31, 2025, from 10-K via stockanalysis.com; mostly warehouse and logistics staff"
+    },
+    "market_cap_usd": {
+      "value": 2860000000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/amzn/statistics/",
+      "grade": "C",
+      "note": "Rounded to $0.01T at Dec 18, 2026 close"
+    },
+    "stock_1y_pct": {
+      "value": 19.48,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/amzn/statistics/",
+      "grade": "C",
+      "note": "52-week price change; excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 513980000000,
+        "url": "https://stockanalysis.com/stocks/amzn/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-12",
+        "value": 574790000000,
+        "url": "https://stockanalysis.com/stocks/amzn/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-12",
+        "value": 637960000000,
+        "url": "https://stockanalysis.com/stocks/amzn/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-12",
+        "value": 716920000000,
+        "url": "https://stockanalysis.com/stocks/amzn/revenue/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2026-09",
+        "value": 797460000000,
+        "url": "https://stockanalysis.com/stocks/amzn/revenue/",
+        "grade": "B",
+        "note": "TTM to Sep 30, 2026 (10-K/10-Q), via stockanalysis.com"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 1541000,
+        "url": "https://stockanalysis.com/stocks/amzn/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2023-12",
+        "value": 1525000,
+        "url": "https://stockanalysis.com/stocks/amzn/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2024-12",
+        "value": 1556000,
+        "url": "https://stockanalysis.com/stocks/amzn/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      },
+      {
+        "date": "2025-12",
+        "value": 1576000,
+        "url": "https://stockanalysis.com/stocks/amzn/employees/",
+        "grade": "B",
+        "note": "Annual Form 10-K figure, compiled by stockanalysis.com"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Jassy: six engineers building on Kiro delivered Bedrock's new inference engine, Mantle, in 76 days; normally ~40 people for a year.",
+      "source": "Amazon shareholder letter",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+      "date": "2026-04-09"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Jassy expects extensive AI use and agents to reduce Amazon's total corporate workforce over the next few years.",
+      "source": "Amazon",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-on-generative-ai",
+      "date": "2025-06-17"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The letter gives Trainium price-performance gains but no company-wide AI-code figure and no claim that AI designs Trainium or Nova.",
+      "source": "Amazon shareholder letter",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+      "date": "2026-04-09"
+    }
+  ]
+}

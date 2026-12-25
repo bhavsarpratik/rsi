@@ -1,0 +1,42 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "sambanova",
+  "name": "SambaNova",
+  "url": "https://sambanova.ai",
+  "hq": "Palo Alto, US",
+  "region": "US",
+  "founded": "2017",
+  "founders": "Rodrigo Liang (CEO), Kunle Olukotun, Chris Re (Stanford)",
+  "category": "Semiconductors",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "one_liner": "RDU inference chips; Intel's ~$1.6B buyout talks collapsed and became a partnership plus 8.2% stake. No AI loop.",
+  "rsi_note": {
+    "verdict": "SambaNova sells reconfigurable dataflow chips and an inference cloud. After Intel's acquisition talks fell through in early 2026, it moved to a Xeon partnership and Intel investment. It is a hardware supplier with no evidence of self-improvement.",
+    "missing": "Not applicable as RSI.",
+    "watch_for": "Launch of the joint GPU-Xeon-RDU system planned for second half 2026."
+  },
+  "metrics": {},
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Intel acquisition talks (~$1.6B incl. debt) collapsed; replaced by a Xeon collaboration and Series E participation.",
+      "source": "Intel Newsroom",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/data-center/intel-and-sambanova-planning-multi-year-collaboration-for-xeon-based-ai-inference.html",
+      "date": "2026-02"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "US antitrust clearance lifted Intel's stake in SambaNova to 8.2% from 6.8%.",
+      "source": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/sectors/technology/articles/intel-investment-sambanova-gets-us-080234028.html",
+      "date": "2026-05"
+    }
+  ]
+}

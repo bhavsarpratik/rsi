@@ -1,0 +1,90 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "harmonic",
+  "name": "Harmonic",
+  "url": "https://harmonic.fun",
+  "hq": "Palo Alto",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Vlad Tenev (Robinhood CEO), Tudor Achim",
+  "category": "AI for science",
+  "target": "science",
+  "domain": "Science",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Aristotle writes Lean-verified proofs; helped settle Erdős #728, the first Erdős problem regarded as solved autonomously by AI.",
+  "rsi_note": {
+    "verdict": "Harmonic's Aristotle produces mathematical proofs that a proof checker (Lean) verifies, so every output is machine-checked rather than judged by people. That gives a clean automated evaluate step and lets it work on open problems, including Erdős #728 together with GPT-5.2 Pro. It is AI doing math research, not AI improving Aristotle itself; there is no public evidence the verified proofs train the next Aristotle.",
+    "missing": "Disclosure that Aristotle's own verified proofs drive its retraining, with gains across versions.",
+    "watch_for": "A new Aristotle version with published benchmark gains over the last one."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 1450000000,
+      "date": "2025-11-25",
+      "url": "https://www.businesswire.com/news/home/20251125727962/en",
+      "grade": "B",
+      "note": "Series C led by Ribbit Capital"
+    },
+    "funding_usd": {
+      "value": 295000000,
+      "date": "2025-11-25",
+      "url": "https://www.cbinsights.com/company/harmonic-4",
+      "grade": "D"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-07",
+        "value": 175000000,
+        "url": "https://sacra.com/c/harmonic",
+        "grade": "D"
+      },
+      {
+        "date": "2025-11",
+        "value": 295000000,
+        "url": "https://www.cbinsights.com/company/harmonic-4",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.ideate",
+      "grade": "B",
+      "text": "Erdős #728 resolved by GPT-5.2 Pro plus Aristotle with a Lean proof; preprint calls it the first fully autonomous AI resolution.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2601.07421v5",
+      "date": "2026-01-12"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "B",
+      "text": "Every Aristotle proof is checked by the Lean 4 proof assistant, so results are machine-verified, not human-judged.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/01/15/nvidias-nventures-backs-harmonic-ai-series-c-mathematical-superintelligence/",
+      "date": "2026-01-15"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Unveiled an agent that works for up to 24 hours without assistance (March 2026 report).",
+      "source": "AOL",
+      "url": "https://www.aol.com/articles/robinhood-ceo-vlad-tenev-touts-043106802.html",
+      "date": "2026-03"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Some AI-solved Erdős problems were later found already solved in the literature; 'open' often meant obscure, not hard.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/01/14/ai-models-are-starting-to-crack-high-level-math-problems/",
+      "date": "2026-01-14"
+    }
+  ]
+}

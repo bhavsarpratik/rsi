@@ -1,0 +1,160 @@
+{
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "listed": true,
+  "region": "China",
+  "lists": [],
+  "id": "minimax",
+  "name": "MiniMax",
+  "url": "https://www.minimax.io",
+  "ticker": "0100",
+  "exchange": "HKEX",
+  "hq": "Shanghai, China",
+  "founded": "2021",
+  "founders": "Yan Junjie (ex-SenseTime vice president)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "rsi_note": {
+    "verdict": "MiniMax builds the open-weight M-series models plus consumer apps (Hailuo, Talkie). It says its models now do much of its own work: M2.5 wrote 80% of newly committed code, and M2.7 handled 30-50% of its RL research workflow, running 100+ rounds of self-directed scaffold changes for a 30% gain on internal evals. That is a real but partial loop on harness and code, measured only by the company.",
+    "missing": "Independent or reproducible evidence that a model's own changes fed into the next model's weights, and how much of a full training run it ran.",
+    "watch_for": "The next M-series release and whether its report quantifies model-led work on training, plus 2026 annual results in March 2027."
+  },
+  "one_liner": "Says M2.5 wrote 80% of its new code and M2.7 ran 30-50% of its RL research workflow, +30% on internal evals.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 165180000,
+      "date": "2026-06",
+      "url": "https://stockanalysis.com/quote/hkg/0100/financials/",
+      "grade": "B",
+      "note": "TTM to Jun 30, 2026; reported in USD"
+    },
+    "headcount": {
+      "value": 568,
+      "date": "2026-06",
+      "url": "https://stockanalysis.com/quote/hkg/0100/employees/",
+      "grade": "B",
+      "note": "S&P Global data via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 9887179487,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/quote/hkg/0100/statistics/",
+      "grade": "C",
+      "note": "HK$77.12B at HK$218.80. Converted at 7.80 HKD/USD"
+    },
+    "stock_since_ipo_pct": {
+      "value": 32.6,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/quote/hkg/0100/statistics/",
+      "grade": "C",
+      "note": "Listed Jan 9, 2026, so not a full 12 months: change from HK$165 IPO price to HK$218.80"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2023-12",
+        "value": 3460000,
+        "url": "https://saranormous.github.io/filing-websites/minimax/",
+        "grade": "B",
+        "note": "Prospectus, reported in USD; 2022 revenue was nil"
+      },
+      {
+        "date": "2024-12",
+        "value": 30523000,
+        "url": "https://saranormous.github.io/filing-websites/minimax/",
+        "grade": "B",
+        "note": "Prospectus, reported in USD"
+      },
+      {
+        "date": "2025-12",
+        "value": 79038000,
+        "url": "https://www.minimax.io/news/minimax-global-announces-full-year-2025-financial-results",
+        "grade": "A",
+        "note": "FY2025 results, up 158.9%"
+      },
+      {
+        "date": "2026-06",
+        "value": 165180000,
+        "url": "https://stockanalysis.com/quote/hkg/0100/financials/",
+        "grade": "B",
+        "note": "TTM; H1 2026 revenue was US$116.6M, up 283.1%"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2025-09",
+        "value": 385,
+        "url": "https://www.globaltimes.cn/page/202512/1351218.shtml",
+        "grade": "C",
+        "note": "Prospectus figure as reported Dec 22, 2025; exact as-of date not stated"
+      },
+      {
+        "date": "2025-12",
+        "value": 428,
+        "url": "https://m.jiemian.com/article/14058847.html",
+        "grade": "C",
+        "note": "Full-time employees at Dec 31, 2025 per annual results (S&P lists 415)"
+      },
+      {
+        "date": "2026-06",
+        "value": 568,
+        "url": "https://stockanalysis.com/quote/hkg/0100/employees/",
+        "grade": "B",
+        "note": "S&P Global data via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Says M2.5 autonomously completes 30% of company tasks and M2.5-generated code is 80% of newly committed code.",
+      "source": "MiniMax",
+      "url": "https://www.minimax.io/news/minimax-m25",
+      "date": "2026-02-12"
+    },
+    {
+      "signal": "stage.experiment",
+      "grade": "C",
+      "text": "Says M2.7 handles 30-50% of its RL research workflow; ran 100+ rounds of edit-evaluate-keep/revert on scaffolds for +30% on internal evals.",
+      "source": "MiniMax",
+      "url": "https://www.minimax.io/news/minimax-m27-en",
+      "date": "2026-03-18"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Says most internal tasks and workspaces were turned into RL training environments, hundreds of thousands so far.",
+      "source": "MiniMax",
+      "url": "https://www.minimax.io/news/minimax-m25",
+      "date": "2026-02-12"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "M3 released with promised open weights: SWE-Bench Pro 59.0%, 1M context at ~1/20 the per-token compute of its previous generation.",
+      "source": "MiniMax",
+      "url": "https://minimax.io/blog/minimax-m3",
+      "date": "2026-06-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "M2.7's 30% gain is on internal eval sets only, and no method is given for the 80% committed-code figure.",
+      "source": "MiniMax",
+      "url": "https://www.minimax.io/news/minimax-m27-en",
+      "date": "2026-03-18"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "On PostTrainBench (fully autonomous data-train-eval loop) M3 scores 0.37, behind Opus 4.7 (0.42) and GPT-5.5 (0.39).",
+      "source": "MiniMax",
+      "url": "https://minimax.io/blog/minimax-m3",
+      "date": "2026-06-01"
+    }
+  ]
+}

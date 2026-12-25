@@ -1,0 +1,76 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "micro1",
+  "name": "micro1",
+  "url": "https://www.micro1.ai",
+  "region": "US",
+  "founded": "2022",
+  "founders": "Ali Ansari (CEO)",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Data & evals",
+  "one_liner": "Expert data vendor that went from $7M ARR in early 2025 to a claimed $1B run rate in Oct 2026, profitably.",
+  "rsi_note": {
+    "verdict": "micro1 started as an AI recruiter and became a supplier of expert-generated training data for labs, with one of the steepest revenue curves on the board. It sells data and environments that feed other labs' training loops; it does not improve its own models, so it is a supplier to RSI, not RSI.",
+    "missing": "Not applicable as RSI; audited or net revenue would test the run-rate claims.",
+    "watch_for": "Disclosed Series B size and customer mix."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 4000000000,
+      "date": "2026-10-12",
+      "url": "https://fourweekmba.com/ai-micro1-passes-1b-run-rate-prices-series-b-at-4b-valuation/",
+      "grade": "C",
+      "note": "Series B led by Dream Ventures; size undisclosed (Forbes: $100M+)"
+    },
+    "arr_usd": {
+      "value": 1000000000,
+      "date": "2026-10-12",
+      "url": "https://fourweekmba.com/ai-micro1-passes-1b-run-rate-prices-series-b-at-4b-valuation/",
+      "grade": "C",
+      "note": "Company says $1B annual run rate while profitable"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2025-01",
+        "value": 7000000,
+        "url": "https://www.forbes.com.au/news/uncategorized/this-25-year-old-raised-us100-million-for-his-ai-startup-at-a-us4-billion-valuation/",
+        "grade": "C"
+      },
+      {
+        "date": "2025-12",
+        "value": 100000000,
+        "url": "https://techcrunch.com/2025/12/04/micro1-a-scale-ai-competitor-touts-crossing-100m-arr",
+        "grade": "C"
+      },
+      {
+        "date": "2026-09",
+        "value": 500000000,
+        "url": "https://www.forbes.com.au/news/uncategorized/this-25-year-old-raised-us100-million-for-his-ai-startup-at-a-us4-billion-valuation/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-10",
+        "value": 1000000000,
+        "url": "https://fourweekmba.com/ai-micro1-passes-1b-run-rate-prices-series-b-at-4b-valuation/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Run-rate and ARR are company figures with shifting definitions; Forbes put ARR above $500M weeks before the $1B claim.",
+      "source": "Forbes Australia",
+      "url": "https://www.forbes.com.au/news/uncategorized/this-25-year-old-raised-us100-million-for-his-ai-startup-at-a-us4-billion-valuation/",
+      "date": "2026-09"
+    }
+  ]
+}

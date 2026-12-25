@@ -1,0 +1,70 @@
+{
+  "id": "noeri",
+  "name": "Noeri",
+  "listed": false,
+  "hq": "Palo Alto (and Zurich)",
+  "region": "US",
+  "founded": "2026-05",
+  "founders": "Yejin Choi, Carlos Guestrin (Stanford)",
+  "category": "Continual learning",
+  "target": "ai",
+  "domain": "AI research",
+  "lists": [
+    "sibuilders.io RSI map"
+  ],
+  "rsi_note": {
+    "verdict": "Noeri builds 'living' AI systems for companies that rewrite their own prompts, tools, evaluations and sometimes models while they work, with each change sent to a human as a reviewable pull request. That is a real self-modification loop at the system level, but humans approve every step and the main result (GPU kernels beating a contest's top human entry) comes from a podcast. It had no public product at launch.",
+    "missing": "A public product or written results showing the loop improving a system over many rounds.",
+    "watch_for": "Its first product launch and any write-up of the kernel-contest result."
+  },
+  "one_liner": "Builds 'living' AI that rewrites its prompts, tools, evals and sometimes models on the job, with each change sent to a human as a PR.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 110000000,
+      "date": "2026-11-16",
+      "url": "https://siliconangle.com/2026/11/16/noeri-raises-110m-to-help-companies-build-living-ai-systems-that-self-improve-over-time/",
+      "grade": "B",
+      "note": "Led by Menlo Ventures; valuation undisclosed"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-11",
+        "value": 110000000,
+        "url": "https://siliconangle.com/2026/11/16/noeri-raises-110m-to-help-companies-build-living-ai-systems-that-self-improve-over-time/",
+        "grade": "B",
+        "note": "Led by Menlo Ventures"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "Guestrin says its loop wrote GPU kernels that beat the top human entry on a kernel contest after 50 iterations (podcast claim).",
+      "source": "StartupHub",
+      "url": "https://www.startuphub.ai/ai-news/ai-research/2026/noeri-loop-beats-top-human-at-gpu-kernel-task",
+      "date": "2026-12-16"
+    },
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "The loop rewrites instructions, tools, model routing, evals and sometimes models; humans approve every change.",
+      "source": "GeekWire",
+      "url": "https://geekwire.com/2026/former-uw-ai-researchers-yejin-choi-and-carlos-guestrin-raise-110m-for-ai-startup-noeri",
+      "date": "2026-11-16"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "No public product as of November 2026: the website had only a contact form. The key result comes from a podcast.",
+      "source": "Tool Directory",
+      "url": "https://tooldirectory.ai/tools/noeri",
+      "date": "2026-11"
+    }
+  ]
+}

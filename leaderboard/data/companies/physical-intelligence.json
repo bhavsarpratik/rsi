@@ -1,0 +1,64 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "physical-intelligence",
+  "name": "Physical Intelligence",
+  "url": "https://www.pi.website",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2024",
+  "founders": "Karol Hausman (CEO, ex-Google DeepMind), Sergey Levine, Chelsea Finn (Berkeley/Stanford), Brian Ichter, Lachy Groom",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Robotics",
+  "one_liner": "Robot foundation models that improve from their own deployment experience (RECAP); reported $20.6B valuation.",
+  "rsi_note": {
+    "verdict": "Physical Intelligence trains general robot brains (the pi models). Its RECAP method lets a deployed model learn from its own autonomous attempts plus human corrections, and the paper reports throughput more than doubling on hard tasks. That is a real, peer-reviewed self-improvement loop on robot policy, but humans still design the method and pick what ships.",
+    "missing": "Evidence that the experience loop runs at fleet scale and produces successive model generations with less human input.",
+    "watch_for": "Official confirmation of the reported $1.5B round and pi1 results from external users of the Pi API."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 1500000000,
+      "date": "2026-12-16",
+      "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/",
+      "grade": "C",
+      "note": "Reuters-sourced; company had not announced; led by Avenir and Lux"
+    },
+    "valuation_usd": {
+      "value": 20600000000,
+      "date": "2026-12-16",
+      "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/",
+      "grade": "C"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "B",
+      "text": "RECAP trains pi*0.6 on its own autonomous experience and corrections; throughput more than doubled and failures halved on hard tasks.",
+      "source": "arXiv / RSS 2026",
+      "url": "https://arxiv.org/abs/2511.14759",
+      "date": "2025-11-17"
+    },
+    {
+      "signal": "gen.capability",
+      "grade": "B",
+      "text": "pi*0.6 with RECAP outperforms the base pi0.6 on espresso, box assembly and laundry folding.",
+      "source": "Physical Intelligence blog",
+      "url": "https://pi.website/blog/pistar06",
+      "date": "2025-11-17"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "RECAP still relies on human teleoperated corrections and human-designed rewards; the loop improves policy, not the research process.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/html/2511.14759v2",
+      "date": "2025-11"
+    }
+  ]
+}

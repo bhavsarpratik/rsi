@@ -1,0 +1,61 @@
+{
+  "listed": false,
+  "category": "AI-native product",
+  "target": "product",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "hippocratic-ai",
+  "name": "Hippocratic AI",
+  "url": "https://www.hippocraticai.com",
+  "hq": "Palo Alto, US",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Munjal Shah (founded Health IQ)",
+  "domain": "Healthcare",
+  "lists": [],
+  "one_liner": "Safety-focused voice agents for non-diagnostic patient calls, tested by a network of nurses and doctors. No revenue or loop disclosed.",
+  "rsi_note": {
+    "verdict": "Hippocratic AI builds voice agents that handle non-diagnostic patient tasks such as follow-ups and reminders, and tests them with a large network of clinicians. Human clinician review is the core of its safety story, which is the opposite of an autonomous improvement loop. No revenue figures or evidence of AI building AI are public.",
+    "missing": "Revenue disclosure, and any evidence that agent evaluation or retraining is automated rather than clinician-led.",
+    "watch_for": "A next funding round with revenue figures."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 3500000000,
+      "date": "2025-11",
+      "url": "https://sacra.com/c/hippocratic-ai/",
+      "grade": "C",
+      "note": "$126M Series C led by Avenir Growth"
+    },
+    "funding_usd": {
+      "value": 404000000,
+      "date": "2025-11",
+      "url": "https://sacra.com/c/hippocratic-ai/",
+      "grade": "C"
+    },
+    "headcount": {
+      "value": 400,
+      "date": "2026-12-14",
+      "url": "https://www.tipranks.com/private-companies/hippocratic-ai",
+      "grade": "D"
+    }
+  },
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-01",
+        "value": 278000000,
+        "url": "https://sacra.com/c/hippocratic-ai/",
+        "grade": "C"
+      },
+      {
+        "date": "2025-11",
+        "value": 404000000,
+        "url": "https://sacra.com/c/hippocratic-ai/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": []
+}

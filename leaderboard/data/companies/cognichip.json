@@ -1,0 +1,67 @@
+{
+  "id": "cognichip",
+  "name": "Cognichip",
+  "founded": "2024",
+  "founders": "Faraj Aalaei (CEO; ex-CEO of Aquantia), Ehsan Kamalinejad (CTO), Simon Sabato (Chief Architect)",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "one_liner": "A foundation model trained on chip-design data, pitched as AI designing the chips that power AI. No chip or customer named yet.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 93000000,
+      "date": "2026-04-01",
+      "url": "https://techcrunch.com/2026/04/01/cognichip-wants-ai-to-design-the-chips-that-power-ai-and-just-raised-60m-to-try",
+      "grade": "B",
+      "note": "Includes a $60M Series A led by Seligman Ventures"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Claims more than 75% lower chip development cost and timelines cut by more than half.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/04/01/cognichip-wants-ai-to-design-the-chips-that-power-ai-and-just-raised-60m-to-try",
+      "date": "2026-04-01"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "TechCrunch notes no publicly identified chip designed with its system and no named customers.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/04/01/cognichip-wants-ai-to-design-the-chips-that-power-ai-and-just-raised-60m-to-try",
+      "date": "2026-04-01"
+    }
+  ],
+  "listed": false,
+  "hq": "San Francisco Bay Area, US",
+  "region": "US",
+  "domain": "Chips & hardware",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-05-15",
+        "value": 33000000,
+        "url": "https://siliconangle.com/2025/05/15/cognichip-raises-33m-speed-chip-development-ai/",
+        "grade": "B",
+        "note": "Seed co-led by Lux Capital and Mayfield"
+      },
+      {
+        "date": "2026-04-01",
+        "value": 93000000,
+        "url": "https://techcrunch.com/2026/04/01/cognichip-wants-ai-to-design-the-chips-that-power-ai-and-just-raised-60m-to-try",
+        "grade": "B",
+        "note": "$60M Series A led by Seligman Ventures"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Cognichip is training a foundation model on chip-design data, pitched as AI that designs the chips that power AI. If that worked, better chips would mean better AI and so better chip designers, which is the hardware half of a self-improvement loop. Today there is no public evidence the loop runs at all: no chip designed with its system and no named customer, as TechCrunch noted when it raised $60M in April 2026. Its claims of 75% lower cost and halved timelines are its own.",
+    "missing": "A publicly identified chip designed with its model, ideally an AI accelerator, or a named customer that reports results.",
+    "watch_for": "A named customer tapeout or published benchmark from its enterprise product."
+  }
+}

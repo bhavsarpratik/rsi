@@ -1,0 +1,86 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "moonshot-ai",
+  "name": "Moonshot AI",
+  "hq": "Beijing",
+  "region": "China",
+  "founded": "2023",
+  "founders": "Yang Zhilin (ex-Google Brain, Meta AI)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Maker of open-weight Kimi models; ARR went from $100M in March to over $1B in August 2026. No public automated-R&D claim.",
+  "rsi_note": {
+    "verdict": "Moonshot ships the open-weight Kimi line (K2.5, K2.6, then the 2.8T-parameter K3) and grew revenue about tenfold in five months of 2026. Fast generations are not by themselves evidence of AI building AI, and Moonshot has published nothing showing its models run its research. It sits on the watchlist as a fast-scaling lab with unusually good revenue data.",
+    "missing": "A technical report showing models writing training code, generating training environments or selecting experiments for the next Kimi.",
+    "watch_for": "Its planned Hong Kong IPO prospectus, which would disclose revenue and headcount."
+  },
+  "metrics": {
+    "valuation_usd": {
+      "value": 20000000000,
+      "date": "2026-05-07",
+      "url": "https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets",
+      "grade": "C",
+      "note": "Later reports of raising at ~$50B unconfirmed"
+    },
+    "arr_usd": {
+      "value": 1000000000,
+      "date": "2026-08",
+      "url": "https://dealroom.co/news/150291-moonshot-ai-eyes-2b-annualized-revenue-as-kimi-k3-lifts-sales/",
+      "grade": "C",
+      "note": "Via Bloomberg"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2026-03",
+        "value": 100000000,
+        "url": "https://thenextweb.com/news/moonshot-ai-20bn-valuation-kimi-meituan-china-mobile",
+        "grade": "C"
+      },
+      {
+        "date": "2026-04",
+        "value": 200000000,
+        "url": "https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets",
+        "grade": "C"
+      },
+      {
+        "date": "2026-06",
+        "value": 300000000,
+        "url": "https://dealroom.co/news/150291-moonshot-ai-eyes-2b-annualized-revenue-as-kimi-k3-lifts-sales/",
+        "grade": "C"
+      },
+      {
+        "date": "2026-08",
+        "value": 1000000000,
+        "url": "https://dealroom.co/news/150291-moonshot-ai-eyes-2b-annualized-revenue-as-kimi-k3-lifts-sales/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "B",
+      "text": "Fast open-weight generations (K2.5, K2.6, then K3 in July 2026), but no claim they were built by an AI loop.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets",
+      "date": "2026-05-07"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Anthropic has accused Moonshot of covertly routing user requests to Claude; no published automated-R&D evidence.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/150291-moonshot-ai-eyes-2b-annualized-revenue-as-kimi-k3-lifts-sales/",
+      "date": "2026-09-11"
+    }
+  ]
+}

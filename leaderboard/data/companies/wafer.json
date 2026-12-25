@@ -1,0 +1,56 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "wafer",
+  "name": "Wafer",
+  "url": "https://www.ycombinator.com/companies/wafer",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2025",
+  "founders": "Emi Andere, Steven Arellano",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "domain": "Chips & hardware",
+  "one_liner": "AI agents optimize GPU kernels so AMD chips serve models cheaply; claims MI355X hits 80% of B200 throughput at half the cost.",
+  "rsi_note": {
+    "verdict": "Wafer uses agents to write and tune GPU kernels, then sells the resulting inference. That is AI improving the software layer AI runs on, the same family as Standard Kernel. The flagship claim (AMD MI355X at 80% of Nvidia B200 throughput for under half the cost) is the company's own and has not been checked independently.",
+    "missing": "Independent benchmarks of its agent-written kernels and disclosure of what share of its production kernels agents wrote.",
+    "watch_for": "Third-party throughput tests on its AMD serving stack."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 40000000,
+      "date": "2026-09-01",
+      "url": "https://cryptobriefing.com/wafer-raises-40m-200m-valuation/",
+      "grade": "B",
+      "note": "Series A co-led by Marathon and Chemistry; ~$44M total"
+    },
+    "valuation_usd": {
+      "value": 200000000,
+      "date": "2026-09-01",
+      "url": "https://cryptobriefing.com/wafer-raises-40m-200m-valuation/",
+      "grade": "C"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "C",
+      "text": "Agents optimize GPU kernels; claims AMD MI355X reaches 80% of B200 throughput at under half the cost on a fine-tuned GLM-5.2.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/amd-nvidia-performance-wafer-ai-optimization/",
+      "date": "2026-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Pivoted from a coding-agent subscription to enterprise inference; benchmark is self-reported and model-specific.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/wafer-raises-40m-200m-valuation/",
+      "date": "2026-09-01"
+    }
+  ]
+}

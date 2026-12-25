@@ -1,0 +1,119 @@
+{
+  "id": "poetiq",
+  "name": "Poetiq",
+  "founded": "2025-06",
+  "founders": "Shumeet Baluja, Ian Fischer (co-CEOs; ex-Google DeepMind)",
+  "category": "Research automation",
+  "target": "ai",
+  "one_liner": "Six-person team whose meta-system builds and tunes agents; its ARC-AGI-2 result was verified by the ARC Prize Foundation.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 45800000,
+      "date": "2026-01-30",
+      "url": "https://siliconangle.com/2026/01/30/poetiq-nabs-45-8m-seed-funding-llm-enhancing-meta-system/",
+      "grade": "B"
+    },
+    "valuation_usd": {
+      "value": 183000000,
+      "date": "2026-01",
+      "url": "https://dealroom.co/companies/poetiq/",
+      "grade": "D",
+      "note": "Aggregator only; undisclosed per Puck"
+    },
+    "headcount": {
+      "value": 7,
+      "date": "2026-12-20",
+      "url": "https://poetiq.ai/",
+      "grade": "C",
+      "note": "Team listed on company site; Puck said six in Jan 2026"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.ship",
+      "grade": "B",
+      "text": "Agents built by its meta-system topped Gemini 3 Deep Think on ARC-AGI-2's semi-private set, scored by the ARC Prize Foundation.",
+      "source": "Built In",
+      "url": "https://builtin.com/articles/ai-meta-system-developer-poetiq-raises-45m-20260130",
+      "date": "2025-12"
+    },
+    {
+      "signal": "stage.implement",
+      "grade": "C",
+      "text": "The meta-system generates an agent per problem from a few hundred examples; the company says it used RSI to build its ARC agents.",
+      "source": "Built In",
+      "url": "https://builtin.com/articles/ai-meta-system-developer-poetiq-raises-45m-20260130",
+      "date": "2026-01-30"
+    },
+    {
+      "signal": "stage.evaluate",
+      "grade": "C",
+      "text": "The meta-system then scores and improves each agent's accuracy and cost.",
+      "source": "Built In",
+      "url": "https://builtin.com/articles/ai-meta-system-developer-poetiq-raises-45m-20260130",
+      "date": "2026-01-30"
+    },
+    {
+      "signal": "gen.compute",
+      "grade": "C",
+      "text": "Beat Gemini 3 Deep Think on ARC-AGI-2 at about half the cost per task (cross-industry comparison).",
+      "source": "Built In",
+      "url": "https://builtin.com/articles/ai-meta-system-developer-poetiq-raises-45m-20260130",
+      "date": "2025-12"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Gains are benchmark-specific, can be erased by base-model upgrades, and depend on other companies' models.",
+      "source": "Simplify",
+      "url": "https://simplify.jobs/c/Poetiq",
+      "date": "2026-01-30"
+    },
+    {
+      "signal": "critique",
+      "grade": "B",
+      "text": "By Dec 2026 frontier models alone score 95.8% on ARC-AGI-2 on the ARC Prize leaderboard, far past the Dec 2025 state of the art Poetiq beat.",
+      "source": "ARC Prize",
+      "url": "https://arcprize.org/leaderboard",
+      "date": "2026-12-11"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "AI research",
+  "url": "https://poetiq.ai",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2026-01",
+        "value": 45800000,
+        "url": "https://siliconangle.com/2026/01/30/poetiq-nabs-45-8m-seed-funding-llm-enhancing-meta-system/",
+        "grade": "B"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2026-01",
+        "value": 6,
+        "url": "https://puck.news/ai/2026/1/how-poetiqs-six-person-team-beat-google-at-ai",
+        "grade": "C"
+      },
+      {
+        "date": "2026-12",
+        "value": 7,
+        "url": "https://poetiq.ai/",
+        "grade": "C",
+        "note": "Seven people listed on the company site"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Poetiq is a tiny team of ex-Google researchers whose 'meta-system' automatically builds and tunes an AI agent for each new problem on top of other companies' models. In December 2025 agents it built beat Google's Gemini 3 Deep Think on the ARC-AGI-2 puzzle test at about half the cost, a result checked by the ARC Prize Foundation. This is AI improving agents, not AI improving the models underneath, so it sits below the labs that train their own models, and its edge shrinks each time base models improve.",
+    "missing": "A second, independently scored win on a different benchmark, or evidence the meta-system improves itself and not just the agents it builds.",
+    "watch_for": "The free product the company says is coming 'in a few months', and any new verified ARC Prize or other leaderboard entry."
+  }
+}

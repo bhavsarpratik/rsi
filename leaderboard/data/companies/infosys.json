@@ -1,0 +1,129 @@
+{
+  "id": "infosys",
+  "name": "Infosys",
+  "url": "https://www.infosys.com",
+  "listed": true,
+  "ticker": "INFY",
+  "exchange": "NYSE (ADR); NSE",
+  "hq": "Bengaluru, India",
+  "region": "Asia",
+  "founded": "1981",
+  "founders": "N. R. Narayana Murthy and six co-founders",
+  "category": "IT services",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "Infosys delivers outsourced IT work with a very large workforce; revenue grew 5.4% a year from fiscal 2022 to 2026 while headcount ended near where it was in fiscal 2023, leaving revenue per employee near $0.06M, per its 20-F filings. It sells AI services but shows no sign of AI changing its own economics yet. Markets treat firms like it as exposed to AI coding agents.",
+    "missing": "Revenue growth with falling headcount attributed to AI-led delivery.",
+    "watch_for": "Q4 fiscal 2027 results (April 2027): headcount and revenue guidance."
+  },
+  "one_liner": "Indian IT services; 328,594 staff and revenue per head ~$0.06M, nearly flat since FY2023. Stock down ~28% in 2026.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 20158000000,
+      "date": "2026-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm",
+      "grade": "A"
+    },
+    "headcount": {
+      "value": 328594,
+      "date": "2026-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm",
+      "grade": "A"
+    },
+    "market_cap_usd": {
+      "value": 48640000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/infosys/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -28.3,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/INFY/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-03",
+        "value": 16311000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000156459022023521/infy-20f_20220331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-03",
+        "value": 18212000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017023028187/infy-20230331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-03",
+        "value": 18562000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017024076649/infy-20240331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-03",
+        "value": 19277000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/infy-20250331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-03",
+        "value": 20158000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm",
+        "grade": "A"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-03",
+        "value": 314015,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000156459022023521/infy-20f_20220331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-03",
+        "value": 343234,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017023028187/infy-20230331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-03",
+        "value": 317240,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017024076649/infy-20240331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-03",
+        "value": 323578,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/infy-20250331.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-03",
+        "value": 328594,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm",
+        "grade": "A"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Headcount rose to 328,594 in fiscal 2026 as revenue grew 4.6%; delivery still scales with people.",
+      "source": "Infosys FY2026 Form 20-F",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm",
+      "date": "2026-06-15"
+    }
+  ]
+}

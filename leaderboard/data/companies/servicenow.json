@@ -1,0 +1,130 @@
+{
+  "id": "servicenow",
+  "name": "ServiceNow",
+  "url": "https://www.servicenow.com",
+  "listed": true,
+  "ticker": "NOW",
+  "exchange": "NYSE",
+  "hq": "Santa Clara, USA",
+  "region": "US",
+  "founded": "2004",
+  "founders": "Fred Luddy",
+  "category": "Enterprise software",
+  "target": "product",
+  "domain": "Enterprise IT",
+  "lists": [],
+  "rsi_note": {
+    "verdict": "ServiceNow sells AI agents for IT and HR workflows. Revenue grew 83% from 2022 to 2025 while headcount grew 43%, so revenue per employee is rising steadily but not sharply, per its 10-Ks. There is no public evidence that AI builds ServiceNow's own platform, and the stock roughly halved over the year to mid-December 2026.",
+    "missing": "Disclosure that AI agents do most of ServiceNow's engineering or support with falling headcount.",
+    "watch_for": "The fiscal 2026 10-K (late January 2027): headcount growth versus revenue growth."
+  },
+  "one_liner": "Workflow platform selling AI agents; revenue per head rising slowly (~$0.35M to $0.45M, 2022-25). Stock fell ~50% in 2026.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "revenue_usd": {
+      "value": 15431000000,
+      "date": "2026-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm",
+      "grade": "A",
+      "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+    },
+    "headcount": {
+      "value": 29187,
+      "date": "2025-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+      "grade": "A",
+      "note": "Full-time employees"
+    },
+    "market_cap_usd": {
+      "value": 82500000000,
+      "date": "2026-12-20",
+      "url": "https://companiesmarketcap.com/servicenow/marketcap/",
+      "grade": "C",
+      "note": "Market data aggregator (price x shares); USD"
+    },
+    "stock_1y_pct": {
+      "value": -49.5,
+      "date": "2026-12-15",
+      "url": "https://finance.yahoo.com/quote/NOW/history/",
+      "grade": "C",
+      "note": "Total return from dividend-adjusted closes, 2025-12-15 to 2026-12-15 (Yahoo Finance)"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-12",
+        "value": 7245000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371523000035/now-20221231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2023-12",
+        "value": 8971000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2024-12",
+        "value": 10984000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2025-12",
+        "value": 13278000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+        "grade": "A"
+      },
+      {
+        "date": "2026-09",
+        "value": 15431000000,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm",
+        "grade": "A",
+        "note": "Trailing 12 months: last fiscal year + current YTD - prior YTD (10-Q)"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-12",
+        "value": 20433,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371523000035/now-20221231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2023-12",
+        "value": 22668,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2024-12",
+        "value": 26293,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      },
+      {
+        "date": "2025-12",
+        "value": 29187,
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+        "grade": "A",
+        "note": "Full-time employees"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Full-time staff grew from 26,293 to 29,187 in 2025 (+11%) as revenue grew 21%; growth still needs hiring.",
+      "source": "ServiceNow 2025 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+      "date": "2026-01-29"
+    }
+  ]
+}

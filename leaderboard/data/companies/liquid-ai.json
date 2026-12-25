@@ -1,0 +1,75 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "id": "liquid-ai",
+  "name": "Liquid AI",
+  "url": "https://www.liquid.ai",
+  "hq": "Cambridge, MA",
+  "region": "US",
+  "founded": "2023",
+  "founders": "Ramin Hasani, Mathias Lechner, Alexander Amini, Daniela Rus (MIT CSAIL)",
+  "category": "Frontier lab",
+  "target": "ai",
+  "domain": "Foundation models",
+  "lists": [
+    "NEA: AI neolab market map 2026"
+  ],
+  "one_liner": "Uses automated evolutionary search (STAR) to design model architectures; its LFM2 backbone came from hardware-in-the-loop search.",
+  "rsi_note": {
+    "verdict": "Liquid AI is one of the few labs where an automated search, not people, picks the model architecture: its STAR system evolves and recombines candidate designs against quality, memory and latency targets, and the LFM2 report says a hardware-in-the-loop search selected the shipped hybrid design. That automates one stage (architecture design) with a classic search algorithm rather than an AI agent, and there is no sign the resulting models improve the search. Strongest evidence: the open-weight LFM2 family and its technical report.",
+    "missing": "Evidence that LFM models themselves drive the search, or that STAR produced successive generations (LFM2 to LFM3) with measured gains.",
+    "watch_for": "An LFM3 technical report stating how its architecture was found."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 250000000,
+      "date": "2024-12-13",
+      "url": "https://www.liquid.ai/blog/we-raised-250m-to-scale-capable-and-efficient-general-purpose-ai",
+      "grade": "B",
+      "note": "Series A led by AMD; aggregators put the total at $287M–$297M"
+    },
+    "valuation_usd": {
+      "value": 2350000000,
+      "date": "2024-12-13",
+      "url": "https://theprint.in/tech/liquid-ai-closes-250-million-early-stage-funding-round-led-by-amd/2402906",
+      "grade": "D",
+      "note": "Never published by the company"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.experiment",
+      "grade": "B",
+      "text": "STAR evolves and recombines architecture 'genomes' with gradient-free search, optimizing quality and efficiency; paper with method.",
+      "source": "Liquid AI blog",
+      "url": "https://www.liquid.ai/blog/automated-architecture-synthesis-via-targeted-evolution.md",
+      "date": "2024-12"
+    },
+    {
+      "signal": "stage.ship",
+      "grade": "C",
+      "text": "LFM2 technical report: a hardware-in-the-loop architecture search selected the released hybrid conv/attention design.",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2511.23404",
+      "date": "2025-11"
+    },
+    {
+      "signal": "gen.repeat",
+      "grade": "C",
+      "text": "LFM3 shipped in Oct 2026 as the next generation; no public statement that the same search produced it.",
+      "source": "Latent Space wiki",
+      "url": "https://latent.space/wiki/liquid-ai-7ebae2f8/",
+      "date": "2026-10-27"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "The search is an evolutionary algorithm over a fixed design space, not an AI agent doing research; link from STAR to LFM2 is implied, not stated.",
+      "source": "LFM2 blog",
+      "url": "https://www.liquid.ai/blog/liquid-foundation-models-v2-our-second-series-of-generative-ai-models",
+      "date": "2025-07"
+    }
+  ]
+}

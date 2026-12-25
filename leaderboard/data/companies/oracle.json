@@ -1,0 +1,164 @@
+{
+  "id": "oracle",
+  "name": "Oracle",
+  "url": "https://www.oracle.com",
+  "ticker": "ORCL",
+  "exchange": "NYSE",
+  "hq": "Austin, US",
+  "founded": "1977",
+  "founders": "Larry Ellison, Bob Miner, Ed Oates",
+  "category": "Big tech",
+  "target": "product",
+  "domain": "Compute & infra",
+  "rsi_note": {
+    "verdict": "Oracle's AI story is infrastructure: it rents data-center capacity to model builders, including a reported $300 billion OpenAI contract under Stargate. It builds the machines others use to improve AI, but there is no public evidence that AI is improving Oracle's own software, databases or models. Evidence for a loop is weak; the clearest change is that revenue grew while headcount fell about 13% in fiscal 2026, and Oracle has not tied that to AI.",
+    "missing": "Any disclosed figure on AI-written code or AI-built features in Oracle's own products, or an Oracle-trained model improving itself.",
+    "watch_for": "Oracle's fiscal 2027 10-K (due mid-2027): headcount, and whether it discloses AI's role in building its software."
+  },
+  "one_liner": "Rents AI compute to OpenAI and others; no public evidence AI improves Oracle's own products. Headcount fell 13% as revenue rose.",
+  "metrics": {
+    "revenue_usd": {
+      "value": 77810000000,
+      "date": "2026-11",
+      "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+      "grade": "B",
+      "note": "TTM to 2026-11-30, via StockAnalysis"
+    },
+    "headcount": {
+      "value": 141000,
+      "date": "2026-05",
+      "url": "https://stockanalysis.com/stocks/orcl/employees/",
+      "grade": "B",
+      "note": "Fiscal year end 2026-05-31, from the 10-K via StockAnalysis"
+    },
+    "market_cap_usd": {
+      "value": 378180000000,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/orcl/statistics/",
+      "grade": "C",
+      "note": "StockAnalysis, priced at the 2026-12-18 close"
+    },
+    "stock_1y_pct": {
+      "value": -32.5,
+      "date": "2026-12-18",
+      "url": "https://stockanalysis.com/stocks/orcl/statistics/",
+      "grade": "C",
+      "note": "52-week price change, StockAnalysis; price only, excludes dividends"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2022-05",
+        "value": 42440000000,
+        "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2023-05",
+        "value": 49950000000,
+        "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2024-05",
+        "value": 52960000000,
+        "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2025-05",
+        "value": 57400000000,
+        "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2026-05",
+        "value": 67360000000,
+        "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2026-11",
+        "value": 77810000000,
+        "url": "https://stockanalysis.com/stocks/orcl/revenue/",
+        "grade": "B",
+        "note": "TTM to 2026-11-30, via StockAnalysis"
+      }
+    ],
+    "headcount": [
+      {
+        "date": "2022-05",
+        "value": 143000,
+        "url": "https://stockanalysis.com/stocks/orcl/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2023-05",
+        "value": 164000,
+        "url": "https://stockanalysis.com/stocks/orcl/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2024-05",
+        "value": 159000,
+        "url": "https://stockanalysis.com/stocks/orcl/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2025-05",
+        "value": 162000,
+        "url": "https://stockanalysis.com/stocks/orcl/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      },
+      {
+        "date": "2026-05",
+        "value": 141000,
+        "url": "https://stockanalysis.com/stocks/orcl/employees/",
+        "grade": "B",
+        "note": "Annual figure from the 10-K, via StockAnalysis"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Signed a reported $300B, 4.5 GW, five-year compute contract with OpenAI: Oracle supplies the hardware others use to improve AI.",
+      "source": "Wikipedia (Oracle Corporation)",
+      "url": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+      "date": "2025-09"
+    },
+    {
+      "signal": "critique",
+      "grade": "A",
+      "text": "Annual filing shows 141,000 staff in May 2026, down ~21,000 from 162,000; Oracle has not said AI replaced the work.",
+      "source": "Wikipedia (citing Oracle 10-K)",
+      "url": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+      "date": "2026-05-31"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "No public statement found that Oracle uses AI agents or code generation to build its own software, databases or apps.",
+      "source": "Wikipedia (Oracle Corporation)",
+      "url": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+      "date": "2026-12-20"
+    }
+  ],
+  "listed": true,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "region": "US",
+  "lists": []
+}

@@ -1,0 +1,72 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "crusoe",
+  "name": "Crusoe",
+  "url": "https://www.crusoe.ai",
+  "hq": "San Francisco, US",
+  "region": "US",
+  "founded": "2018",
+  "founders": "Chase Lochmiller (CEO), Cully Cavness",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "Vertically integrated AI data centers and cloud, valued at $30.9B; supplies compute and power, no self-improving loop.",
+  "rsi_note": {
+    "verdict": "Crusoe builds power-first AI data centers (including the Abilene site used for OpenAI's Stargate) and runs a GPU cloud. It is the physical layer under other companies' loops. There is no public evidence of AI improving Crusoe's own systems in a loop.",
+    "missing": "Not applicable as RSI; audited revenue would firm up the trajectory.",
+    "watch_for": "Final close of the Series F and delivery of its $13B Jane Street cloud contract."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 3900000000,
+      "date": "2026-09-17",
+      "url": "https://siliconangle.com/2026/09/17/ai-data-center-builder-crusoe-valued-at-30-9b-in-3-9b-round/",
+      "grade": "B",
+      "note": "Initial close of Series F, co-led by Atreides, Mubadala Capital and Valor"
+    },
+    "valuation_usd": {
+      "value": 30900000000,
+      "date": "2026-09-17",
+      "url": "https://siliconangle.com/2026/09/17/ai-data-center-builder-crusoe-valued-at-30-9b-in-3-9b-round/",
+      "grade": "B"
+    }
+  },
+  "series": {
+    "revenue_usd": [
+      {
+        "date": "2024",
+        "value": 276000000,
+        "url": "https://sacra.com/c/crusoe/",
+        "grade": "D"
+      },
+      {
+        "date": "2025",
+        "value": 400000000,
+        "url": "https://www.cbinsights.com/company/crusoe-energy-systems/financials",
+        "grade": "D"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Says platform annualized revenue grew 20x+ in a year and managed inference passed $100M contracted ARR.",
+      "source": "TNW",
+      "url": "https://thenextweb.com/news/crusoe-3-9-billion-series-f-30-9-billion-valuation-spark",
+      "date": "2026-09-17"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "2025 revenue estimates disagree ($400M CB Insights vs ~$500M Sacra projection); no audited figures.",
+      "source": "CB Insights",
+      "url": "https://www.cbinsights.com/company/crusoe-energy-systems/financials",
+      "date": "2026"
+    }
+  ]
+}

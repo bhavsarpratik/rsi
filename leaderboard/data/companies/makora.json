@@ -1,0 +1,59 @@
+{
+  "id": "makora",
+  "name": "Makora",
+  "hq": "New York (Cornell Tech)",
+  "founders": "Waleed Atallah (CEO), Mohamed Abdelfattah (Cornell Tech professor)",
+  "category": "Hardware loop",
+  "target": "hardware",
+  "one_liner": "Cornell Tech spinout; its own paper says its kernel agent solves 97% of KernelBench, 2.1x over TorchInductor. No production use shown.",
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "metrics": {
+    "funding_usd": {
+      "value": 8500000,
+      "date": "2025-08",
+      "url": "https://www.news.cornell.edu/stories/2025/08/mako-faculty-led-startup-based-cornell-tech-raises-85-million",
+      "grade": "B",
+      "note": "Seed led by M13; no 2026 round found"
+    }
+  },
+  "evidence": [
+    {
+      "signal": "stage.hardware",
+      "grade": "B",
+      "text": "Paper by its founders: fine-tuned GPT-5 kernel agent solves up to 97.4% of expanded KernelBench, 2.12x mean speedup vs TorchInductor. Benchmark only.",
+      "source": "arXiv",
+      "url": "https://www.arxiv.org/abs/2602.11000",
+      "date": "2026-02-11"
+    },
+    {
+      "signal": "critique",
+      "grade": "C",
+      "text": "Results are the authors' own; field audits found kernel speedups inflated by weak baselines, and no production training use is public.",
+      "source": "Towards Data Science",
+      "url": "https://towardsdatascience.com/ai-agents-beat-pytorch-writing-faster-cuda-kernels/",
+      "date": "2026-06"
+    }
+  ],
+  "listed": false,
+  "region": "US",
+  "domain": "Compute & infra",
+  "lists": [],
+  "series": {
+    "funding_usd": [
+      {
+        "date": "2025-08",
+        "value": 8500000,
+        "url": "https://www.news.cornell.edu/stories/2025/08/mako-faculty-led-startup-based-cornell-tech-raises-85-million",
+        "grade": "B",
+        "note": "Seed led by M13"
+      }
+    ]
+  },
+  "rsi_note": {
+    "verdict": "Makora, a small Cornell Tech spinout, builds an AI agent that writes GPU kernels, the low-level code that AI training and serving run on. Faster kernels mean more useful compute for the next model, so this is one of the shortest paths from AI back into AI. Its strongest evidence is a February 2026 paper by its founders reporting that their agent solves up to 97.4% of an expanded KernelBench suite. But that is a benchmark result, not kernels running in anyone's training jobs, so it is not a closed loop.",
+    "missing": "Kernels from its agent deployed in a named customer's production training or inference, with measured speedups checked by someone else.",
+    "watch_for": "A named customer deployment or a priced round beyond its $8.5M seed."
+  }
+}

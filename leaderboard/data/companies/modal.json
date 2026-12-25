@@ -1,0 +1,79 @@
+{
+  "listed": false,
+  "status": "active",
+  "added": "2026-12-20",
+  "last_reviewed": "2026-12-20",
+  "lists": [],
+  "id": "modal",
+  "name": "Modal",
+  "url": "https://modal.com",
+  "hq": "New York, US",
+  "region": "US",
+  "founded": "2021",
+  "founders": "Erik Bernhardsson (CEO, ex-Spotify, Better), Akshat Bubna",
+  "category": "AI infrastructure",
+  "target": "product",
+  "domain": "Compute & infra",
+  "one_liner": "Serverless GPU cloud that went from ~$50M to $1B+ run rate in 2026 on AI coding and RL workloads; no loop of its own.",
+  "rsi_note": {
+    "verdict": "Modal rents serverless GPUs and sandboxes to developers, including RL and coding-agent workloads that are themselves pieces of other companies' self-improvement loops. Its own revenue growth is extreme: from roughly $50M run rate in February 2026 to over $1B by October, per reports and the company. It is a picks-and-shovels supplier, not an RSI company.",
+    "missing": "Evidence that its own platform is built or tuned by AI agents in a measured loop.",
+    "watch_for": "Whether the October run-rate claim holds up in a later round or filing."
+  },
+  "metrics": {
+    "funding_usd": {
+      "value": 750000000,
+      "date": "2026-10-14",
+      "url": "https://siliconangle.com/2026/10/14/ai-cloud-startup-modal-raises-750m-at-15-75b-valuation/",
+      "grade": "B",
+      "note": "Series D"
+    },
+    "valuation_usd": {
+      "value": 15750000000,
+      "date": "2026-10-14",
+      "url": "https://siliconangle.com/2026/10/14/ai-cloud-startup-modal-raises-750m-at-15-75b-valuation/",
+      "grade": "B"
+    },
+    "arr_usd": {
+      "value": 1000000000,
+      "date": "2026-10-14",
+      "url": "https://siliconangle.com/2026/10/14/ai-cloud-startup-modal-raises-750m-at-15-75b-valuation/",
+      "grade": "C",
+      "note": "Company says annualized revenue more than tripled since May to over $1B"
+    }
+  },
+  "series": {
+    "arr_usd": [
+      {
+        "date": "2026-02",
+        "value": 50000000,
+        "url": "https://dealroom.co/news/125917-modal-labs-nears-2-5b-valuation-four-months-after-1-1b-as-arr-hits-50m/",
+        "grade": "D"
+      },
+      {
+        "date": "2026-10",
+        "value": 1000000000,
+        "url": "https://siliconangle.com/2026/10/14/ai-cloud-startup-modal-raises-750m-at-15-75b-valuation/",
+        "grade": "C"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "signal": "claim",
+      "grade": "C",
+      "text": "Valuation went $1.1B to $4.65B (May) to $15.75B (Oct 2026) as AI coding and agent workloads drove usage.",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/05/21/serverless-ai-infrastructure-startup-modal-labs-seals-355m-funding-round/",
+      "date": "2026-05-21"
+    },
+    {
+      "signal": "critique",
+      "grade": "D",
+      "text": "Early ARR figures are unconfirmed reports from sources; growth is customer demand, not an internal improvement loop.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/125917-modal-labs-nears-2-5b-valuation-four-months-after-1-1b-as-arr-hits-50m/",
+      "date": "2026-02-16"
+    }
+  ]
+}
